@@ -2,61 +2,82 @@ window.VANLAB_PROJECTS = [
   {
     slug: "vina-design-storexmoidien",
     name: "Vina Design Store × Moidien",
-    client: "Vina Design Store x MoiDien",
-    category: { vi: "Chiến dịch mạng xã hội", en: "Social Campaign" },
-    technology: "Art Direction, Production Design",
+    client: "Vina Design Store × Moidien",
     year: 2026,
-    objective: {
-      en: "Social Campaign",
-      vi: "Chiến dịch mạng xã hội",
-    },
+    industry: { en: "Hobby & Lifestyle", vi: "Sở thích và phong cách sống" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Production Design", vi: "Thiết kế mỹ thuật" },
+    technology: "Art Direction, Set Design",
+    objective: { en: "New Product Launch", vi: "Ra mắt sản phẩm mới" },
+    concept: "MÃ",
     scopeOfWork: {
-      en: ["Art Direction", "Production Design"],
-      vi: ["Art Direction", "Production Design"],
+      en: ["Art Direction","Set Design"],
+      vi: ["Chỉ đạo nghệ thuật","Thiết kế bối cảnh"],
     },
     description: {
-      en: `**"MÃ" Collection: A Contemporary Ritual**
+      en: `Rooted in ritual. Reimagined through fashion.
 
-To mark the Year of the Horse, this project explores the linguistic and cultural duality of **"Mã"**—referencing both the zodiac and giấy mã (joss paper).
+**Situation**
+To celebrate the Year of the Horse, Vina Design Store and Moi Dien launched “MÃ”, a collection exploring Vietnamese heritage through contemporary product and fashion. Its name plays on the double meaning of “Mã”, referencing both the zodiac and giấy mã — traditional ceremonial paper offerings.
+As advocates of Vietnam’s contemporary creative culture, both brands saw the collaboration as an opportunity to look at tradition differently. The challenge: reimagine familiar cultural symbols through a modern, playful lens without compromising their original meaning.
 
-The creative direction honors the craftsmanship of ceremonial artifacts, where paper serves as a vessel for the beliefs and wishes of the living. Designed to appear lavish yet crafted from the ephemeral, the collection embodies a quiet paradox: fragile in material, but profound in meaning. By reinterpreting these shimmering, patterned sheets, the visual narrative navigates the space between the sacred and the everyday.
-
-In collaboration with **Vina Design Store** and **Moi Dien**, the campaign recontextualizes the ornate beauty of joss paper through a contemporary, high-fashion lens—transforming tradition into a modern visual statement.`,
-      vi: `**"MÃ" Collection: Nghi thức đương đại**
-
-Nhân dịp năm Ngọ, dự án khai thác tính lưỡng nghĩa trong ngôn ngữ và văn hóa của **"Mã"**—vừa gợi nhắc con giáp, vừa liên hệ đến giấy mã (giấy hóa vàng).
-
-Định hướng sáng tạo tôn vinh kỹ nghệ chế tác vật phẩm nghi lễ, nơi giấy trở thành chất liệu chuyên chở niềm tin và ước nguyện của người sống. Dù được tạo tác cầu kỳ và lộng lẫy, bản chất chất liệu vẫn mong manh, tạo nên một nghịch lý tinh tế: mỏng nhẹ về vật chất nhưng sâu sắc về ý nghĩa. Thông qua việc tái diễn giải những lớp hoa văn ánh kim, câu chuyện thị giác đặt truyền thống trong vùng giao thoa giữa thiêng liêng và đời sống thường nhật.
-
-Hợp tác cùng **Vina Design Store** và **Moi Dien**, chiến dịch tái ngữ cảnh hóa vẻ đẹp cầu kỳ của giấy mã qua lăng kính thời trang đương đại—chuyển hóa giá trị truyền thống thành một tuyên ngôn thị giác hiện đại.`,
+**Idea — A Contemporary Ritual**
+We took the double meaning of “MÃ” as the starting point for our creative direction, drawing directly from the materials and objects of everyday Vietnamese spiritual rituals.
+Rather than simply referencing tradition, we made these familiar materials the building blocks of the set design. Through shifts in scale, material composition and spatial arrangement, we gave traditional objects an unexpected visual expression.
+The result is a visual world that bridges ritual and fashion — contemporary, playful and distinctly Vietnamese.`,
+      vi: `Nhân năm Ngọ, Vina Design Store và Moi Điên cùng khai thác hai lớp nghĩa của “Mã”, vừa là con ngựa trong hệ con giáp, vừa là giấy mã trong nghi lễ Việt. Chúng tôi thay đổi tỷ lệ và cách sắp đặt những vật phẩm quen thuộc để đưa hoa văn, sắc ánh kim và sự mong manh của giấy vào hình ảnh thời trang.`,
     },
     deliverable: {
       en: {
-        lead: "5 Bespoke Set Design Environments, including:",
+        lead: "",
         groups: [
           {
-            title: "",
-            items: [
-              "**The Mountain of Vàng Mã:** A large-scale sculptural installation.",
-              "**The Vàng Mã Monolith:** A 6m² architectural paper wall.",
-              "**The Firecracker Path:** 25 meters of traditional Vietnamese firecracker installations.",
-            ],
-          },
+            "title": "Production Design for 05 bespoke set environments, translating Vietnamese ceremonial aesthetics into sculptural forms and immersive fashion imagery",
+            "items": [
+              "The Ancestral Offering — A ceremonial table setting designed for product photography, drawing inspiration from traditional Vietnamese ancestral offerings.",
+              "The Mountain of Vàng Mã — A large-scale sculptural installation, standing 3m high and 4m wide, exploring the visual language of ceremonial abundance.",
+              "The Vàng Mã Monolith — Two set environments: a 1m² product photography set and a 6m² architectural installation, transforming ornate ceremonial paper into monumental visual surfaces.",
+              "The Firecracker Path — A 25-meter installation reinterpreting the symbolic and visual language of traditional Vietnamese firecrackers through a contemporary spatial composition."
+            ]
+          }
         ],
       },
-      vi: {
-        lead: "5 bối cảnh set design bespoke, gồm:",
-        groups: [
-          {
-            title: "",
-            items: [
-              "**The Mountain of Vàng Mã:** Sắp đặt điêu khắc quy mô lớn.",
-              "**The Vàng Mã Monolith:** Tường giấy kiến trúc 6m².",
-              "**The Firecracker Path:** 25 mét sắp đặt pháo truyền thống Việt Nam.",
-            ],
-          },
-        ],
-      },
+      vi: { lead: "5 bối cảnh gồm bàn lễ chụp sản phẩm, núi vàng mã cao 3 m và rộng 4 m, hai bối cảnh khối giấy mã (1 m² và 6 m²) cùng đường pháo dài 25 m.", groups: [] },
+    },
+    credits: `Invisible Space Team
+Producer: Khôi Nguyễn
+DOP: Phan Phước Minh
+Art Director: Vian Nguyễn
+Art Director Assistant: Phoebe Lâm
+PA: Lộc Huỳnh
+Make up: T A N
+Focus Puller: Hoàng
+Gaffer: Thái Cường
+Camera & Lighting Equipment: HD Equipment
+
+Vina Design & Môi Điên Team
+Creative Strategist: Duy Anh Nguyễn
+Creative Director:  Lê Minh
+Director, editor & colorist: Chương Phạm
+Fashion Design Consultant: Tom Trần
+Designer: Kim Sang Yoo, Tú Táo Tợn, Lê Minh , Kim Anh, Duy Anh Nguyễn
+Marketing Lead: Hải Anh Nguyễn`,
+    frameRatios: {
+      "cover.jpg": "1080 / 1351",
+      "detail-01.jpg": "1080 / 1351",
+      "detail-02.jpg": "1080 / 1350",
+      "detail-03.jpg": "1080 / 1350",
+      "detail-04.mp4": "960 / 720",
+      "detail-05.jpg": "1080 / 1350",
+      "detail-06.jpg": "1080 / 1350",
+      "detail-07.mp4": "960 / 720",
+      "detail-08.jpg": "1080 / 1351",
+      "detail-09.jpg": "1080 / 1350",
+      "detail-10.jpg": "1080 / 1350",
+      "detail-11.jpg": "1080 / 1350",
+      "detail-12.mp4": "1080 / 1350",
+      "detail-13.mp4": "800 / 1422",
+      "detail-14.mp4": "960 / 720",
     },
     coverPath: "assets/projects/vina-design-storexmoidien/cover.jpg",
     coverWebpPath: "assets/projects/vina-design-storexmoidien/cover.webp",
@@ -71,7 +92,7 @@ Hợp tác cùng **Vina Design Store** và **Moi Dien**, chiến dịch tái ng�
         "",
         "\"Hài\" lighter case",
         "Chà đồng ngày Tết",
-        "4m² wall made from joss paper",
+        "6m² wall made from joss paper",
         "",
         "",
         "",
@@ -88,7 +109,7 @@ Hợp tác cùng **Vina Design Store** và **Moi Dien**, chiến dịch tái ng�
         "",
         "Hộp quẹt \"Hài\"",
         "Chà đồng ngày Tết",
-        "Bức tường 4m² làm từ giấy mã",
+        "Bức tường 6m² làm từ giấy mã",
         "",
         "",
         "",
@@ -118,48 +139,84 @@ Hợp tác cùng **Vina Design Store** và **Moi Dien**, chiến dịch tái ng�
     slug: "downy-luxe",
     name: "Downy Luxe",
     client: "P&G Downy",
-    category: { vi: "Chiến dịch mạng xã hội", en: "Social Campaign" },
-    technology: "Creative Consult, Art Direction, Set Design, Video Production",
     year: 2026,
-    objective: {
-      en: "Social Campaign",
-      vi: "Chiến dịch mạng xã hội",
-    },
+    industry: { en: "FMCG", vi: "Hàng tiêu dùng nhanh" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Video Production", vi: "Sản xuất video" },
+    technology: "Set Design",
+    objective: { en: "New Product Launch", vi: "Ra mắt sản phẩm mới" },
+    concept: "Drift your senses to a scented garden",
     scopeOfWork: {
-      en: ["Creative Consult", "Art Direction", "Set Design", "Video Production"],
-      vi: ["Tư vấn sáng tạo", "Art Direction", "Thiết kế set", "Sản xuất video"],
+      en: ["Set Design"],
+      vi: ["Thiết kế bối cảnh"],
     },
     description: {
-      en: `Created for **Downy**, this project is a multi-sensory journey told through a series of six brand films.
+      en: `**Situation**
+With the launch of Downy Luxe, the brand set out to elevate everyday fabric care into a more refined sensory experience.
+The challenge: move beyond conventional product demonstrations and translate functional benefits into something more desirable and emotionally engaging. How can we communicate fragrance and softness through a medium that allows the audience to neither smell nor touch?
 
-With the launch of **Downy Luxe**, the challenge was to translate functional product benefits into an elevated, sensorial visual language that stands apart in the market. Rather than illustrating features literally, the direction evokes them—allowing the brand experience to unfold through feeling.
-
-Light, texture, movement, and flora serve as the core storytellers. By capturing the way elements react and transform, the art direction distills softness and diffusion into a tactile, emotional experience. The visuals navigate the space between precision and poetry, ensuring performance is not only shown, but sensed. The result is a series that blurs the line between product and atmosphere, connecting with the audience through memory and subtle emotion.`,
-      vi: `Được thực hiện cho **Downy**, dự án là một hành trình đa giác quan được kể qua sáu phim thương hiệu.
-
-Trong bối cảnh ra mắt **Downy Luxe**, bài toán đặt ra là chuyển hóa lợi ích công năng của sản phẩm thành một ngôn ngữ hình ảnh giàu cảm giác, cao cấp và khác biệt trên thị trường. Thay vì mô tả tính năng theo lối trực diện, định hướng sáng tạo ưu tiên gợi mở—để trải nghiệm thương hiệu được cảm nhận bằng cảm xúc.
-
-Ánh sáng, chất liệu, chuyển động và hệ thực vật trở thành những lớp kể chuyện chủ đạo. Việc ghi lại cách các yếu tố tương tác và chuyển hóa giúp cô đọng cảm nhận về độ mềm và độ khuếch tán thành một trải nghiệm vừa xúc giác vừa cảm xúc. Ngôn ngữ thị giác vận hành giữa độ chính xác và chất thơ, để hiệu năng không chỉ được nhìn thấy mà còn được cảm nhận rõ rệt. Kết quả là một chuỗi phim làm mờ ranh giới giữa sản phẩm và bầu không khí, kết nối khán giả qua ký ức và những rung động tinh tế.`,
+**Idea — Drift Your Senses to a Scented Garden**
+We built the visual direction around the sensory experience of a scented garden, using light, texture, movement and botanical elements as the core visual storytellers.
+Through the interplay of delicate floral forms, tactile materials and fluid movements, we brought the intangible qualities of fragrance and softness to life. Each set was designed to express a product benefit through its own composition, material and atmosphere, while maintaining a consistent visual language across the campaign.
+The result is a visual world that bridges product performance and sensory pleasure — refined, immersive and expressive, where fragrance is not simply seen, but almost felt.`,
+      vi: `Làm thế nào để người xem cảm nhận được hương thơm và độ mềm của vải qua màn hình? Với Downy Luxe, chúng tôi dùng ánh sáng, chuyển động và kết cấu của hoa lá để mỗi bối cảnh trong khu vườn gợi lên một đặc tính riêng của sản phẩm.`,
     },
     deliverable: {
       en: {
-        lead: "Deliverables",
-        groups: [
-          {
-            title: "",
-            items: ["6 High-Sensory Brand Films"],
-          },
-        ],
+        lead: "Lead Set Design for 06 sensory-driven brand films — A cohesive series translating distinct product benefits into a connected sensory journey.",
+        groups: [],
       },
-      vi: {
-        lead: "Sản phẩm bàn giao gồm",
-        groups: [
-          {
-            title: "",
-            items: ["6 phim thương hiệu High-Sensory"],
-          },
-        ],
-      },
+      vi: { lead: "Phụ trách thiết kế bối cảnh cho 6 phim thương hiệu.", groups: [] },
+    },
+    credits: `Project manager: Khôi Nguyễn
+Art director & Copy writer: Đăng Nguyễn
+Designers: Tú Lê, Xuân Mai
+
+Creative Director & Video Director: Kai Nguyễn
+Storyboard artist:  Phương Đỗ
+1st AD: Barack Huy
+2nd AD: Thế Anh Nguyễn
+
+DOP: Phan Phước Minh
+CamOp: Benism, Tuấn Anh Nguyễn
+Focus: Jacob the Bear, Hoàng
+Gaffer Thái Cường
+Rental HD Equipment
+
+Set designer: Vian Nguyễn
+Table top stylist: Mia Phùng
+Set designer assistant: Phoebie Nguyễn
+Props master: Thái Nhứt
+Production assistant: Kaiden, Đặng Phan Cẩm Vân
+Talent: Xuân
+Animal talent unit: Kokubo studio, Lepidoptera research
+Stylist: Chen Võ
+MUAH: T A N
+
+Editor: Sói Phạm
+Color grading & DIT: Thế Anh Nguyễn
+VFX: Seva Markov
+
+BTS Photographer: Lộc Huỳnh
+Documentation: Phoebie Lâm,  Kai Nguyễn, Tú Lê,  Anh Đức`,
+    frameRatios: {
+      "cover.jpg": "1080 / 1920",
+      "detail-01.mp4": "1080 / 1920",
+      "detail-02.jpg": "2160 / 3840",
+      "detail-03.mp4": "1080 / 1350",
+      "detail-04.mp4": "1080 / 1920",
+      "detail-05.jpg": "1080 / 1920",
+      "detail-06.mp4": "1080 / 1920",
+      "detail-07.jpg": "1080 / 1920",
+      "detail-08.mp4": "1080 / 1350",
+      "detail-09.jpg": "1080 / 1920",
+      "detail-10.mp4": "1080 / 1080",
+      "detail-11.jpg": "1080 / 1920",
+      "detail-12.mp4": "1080 / 1920",
+      "detail-13.jpg": "1080 / 1920",
+      "detail-14.mp4": "1080 / 1920",
+      "detail-15.jpg": "1080 / 1920",
+      "detail-16.mp4": "1080 / 1920",
     },
     coverPath: "assets/projects/downy-2025/cover.jpg",
     coverWebpPath: "assets/projects/downy-2025/cover.webp",
@@ -225,62 +282,77 @@ Trong bối cảnh ra mắt **Downy Luxe**, bài toán đặt ra là chuyển h�
   },
   {
     slug: "ps-iris",
-    name: "PS iris",
+    name: "P/S Iris",
     client: "P/S",
-    category: { vi: "Chiến dịch mạng xã hội", en: "Social Campaign" },
-    technology: "Art Direction, Production Design, Photography",
-    year: 2026,
-    objective: {
-      en: "Social Campaign",
-      vi: "Chiến dịch mạng xã hội",
-    },
+    agency: "ZEE Agency",
+    year: 2025,
+    industry: { en: "FMCG", vi: "Hàng tiêu dùng nhanh" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Video Production, Production Design", vi: "Sản xuất video, Thiết kế mỹ thuật" },
+    technology: "Art Direction, Set Design",
+    objective: { en: "New Product Launch", vi: "Ra mắt sản phẩm mới" },
+    concept: "Endless Softness",
     scopeOfWork: {
-      en: ["Art Direction", "Production Design", "Photography"],
-      vi: ["Art Direction", "Production Design", "Nhiếp ảnh"],
+      en: ["Art Direction","Set Design"],
+      vi: ["Chỉ đạo nghệ thuật","Thiết kế bối cảnh"],
     },
     description: {
-      en: `**PS iris**
+      en: `**Situation**
+With the launch of P/S Iris, a new toothbrush line, P/S set out to introduce oral care as an integral part of a modern health and beauty routine.
+Working with three lifestyle influencers, the campaign explores different perspectives on self-care, from active wellness and curiosity about product innovation to beauty-conscious living.
+The challenge: develop a distinct visual environment for each personality while maintaining a consistent brand aesthetic across the commercial series.
 
-In collaboration with **ZEE Agency**, I led the art direction and set design for the social launch of **P/S Gum Expert** - a specialized solution focused on gentle, restorative gum care.
+**Idea — Personal Spaces, Shared Values**
+We built the production design around the individual lifestyles of the three influencers, translating their personalities, interests and daily routines into six bespoke set environments.
+A clean, fresh and modern aesthetic became the foundation of the visual direction. Pink & purple accents, soft textures and curved forms were integrated throughout the sets, connecting oral care with the familiar visual language of beauty and wellness.
+Each personality was expressed through a distinct spatial approach:
+- Relief Seeker — Warm, contemporary interiors with natural wellness elements, reflecting an active and balanced lifestyle.
+- Technology & Ingredient Curious — Functional spaces, structured compositions and clean geometric forms, reflecting curiosity, precision and mindful care.
+- Beauty Seeker — Soft textures, refined details and dreamy compositions, presenting beauty as an everyday lifestyle.
+The result is a cohesive visual world that celebrates different expressions of self-care while integrating P/S Iris naturally into everyday life.
 
-The campaign's visual strategy was built upon three narrative pillars: **The Relief Seeker**, **The Ingredient & Tech Curious**, and **The Beauty Seeker**. To bring these to life, I developed bespoke art treatments for a series of high-profile influencers and KOLs. This required a delicate balance - integrating the product's clinical precision with the personal aesthetic of each collaborator.
-
-By crafting environments that felt both lifestyle-oriented and scientifically credible, the campaign successfully bridged the gap between daily oral care and premium wellness.`,
-      vi: `**PS iris**
-
-Hợp tác cùng **ZEE Agency**, tôi phụ trách art direction và set design cho chiến dịch social ra mắt **P/S Gum Expert** - giải pháp chuyên biệt hướng đến chăm sóc nướu dịu nhẹ và phục hồi.
-
-Chiến lược thị giác của chiến dịch được xây dựng trên ba trụ cột tự sự: **The Relief Seeker**, **The Ingredient & Tech Curious** và **The Beauty Seeker**. Để hiện thực hóa từng trụ cột, tôi phát triển các art treatment riêng cho nhóm influencer và KOL trọng điểm, đồng thời giữ thế cân bằng tinh tế giữa độ chuẩn xác mang tính lâm sàng của sản phẩm và bản sắc thẩm mỹ cá nhân của từng cộng tác viên.
-
-Thông qua việc kiến tạo các bối cảnh vừa mang tính lifestyle vừa giữ độ tin cậy khoa học, chiến dịch đã kết nối hiệu quả giữa thói quen chăm sóc răng miệng hằng ngày và tinh thần wellness cao cấp.`,
+**Role & scope of work**
+Production Design — Developing spatial concepts, colour palettes, material treatments, furniture selection and prop styling tailored to each influencer’s lifestyle, from initial visual development to physical execution.`,
+      vi: `Với P/S Iris, chúng tôi thiết kế không gian riêng cho ba gương mặt đại diện. Chất liệu tự nhiên, đường nét hình học và chi tiết mềm mại thể hiện ba góc nhìn về chăm sóc bản thân. Các sắc hồng, tím kết nối cả ba câu chuyện.`,
     },
     deliverable: {
       en: {
-        lead: "Deliverables & Services",
+        lead: "",
         groups: [
           {
-            title: "",
-            items: [
-              "**Art Direction:** Developing distinct visual identities for various influencer content pillars.",
-              "**Set Design & Production:** Creating versatile, high-end environments for KOL photography and video.",
-              "**Strategic Integration:** Harmonizing product technology with lifestyle-focused storytelling.",
-            ],
-          },
+            "title": "06 Bespoke Set Environments for 03 Influencer-led Commercials",
+            "items": [
+              "03 Personalised Bathroom Sets.",
+              "03 Personalised Lifestyle Sets."
+            ]
+          }
         ],
       },
-      vi: {
-        lead: "Bàn giao & Dịch vụ",
-        groups: [
-          {
-            title: "",
-            items: [
-              "**Art Direction:** Phát triển hệ nhận diện thị giác riêng cho từng trụ cột nội dung influencer.",
-              "**Set Design & Production:** Thiết kế và triển khai bối cảnh linh hoạt, cao cấp cho ảnh và video KOL.",
-              "**Strategic Integration:** Đồng bộ công nghệ sản phẩm với storytelling định hướng lifestyle.",
-            ],
-          },
-        ],
-      },
+      vi: { lead: "6 bối cảnh cho 3 phim quảng cáo, gồm 3 phòng tắm và 3 không gian sinh hoạt.", groups: [] },
+    },
+    credits: `Director: Kai Nguyễn
+DP: Phan Phước Minh
+1st AD: Hiếu Nguyễn
+2nd AD: Chương Phạm
+Gaffer: anh Cường
+Lighting: HD Equipment
+Producer: Trúc Mai
+PA: Linh
+Set Design: Vian Nguyen, Phoebie Lâm
+Stylist: Chen Võ
+Make Up: T A N
+
+Talent: Amardine, Chị Ba Trà My, Tròn Mama
+Editor & Color: Sói Phạm`,
+    frameRatios: {
+      "cover.jpg": "1224 / 1776",
+      "detail-01.jpg": "1137 / 1896",
+      "detail-02.jpg": "1366 / 2048",
+      "detail-03.jpg": "1137 / 1896",
+      "detail-04.jpg": "1137 / 1896",
+      "tiktok-thumb-01.jpg": "1198 / 2134",
+      "tiktok-thumb-02.jpg": "1204 / 2138",
+      "tiktok-thumb-03.jpg": "1204 / 2138",
     },
     coverPath: "assets/projects/ps/cover.jpg",
     coverWebpPath: "assets/projects/ps/cover.webp",
@@ -298,63 +370,83 @@ Thông qua việc kiến tạo các bối cảnh vừa mang tính lifestyle vừ
   {
     slug: "vinamilk-sure",
     name: "Vinamilk Sure",
-    client: "Vinamilk",
-    category: { vi: "Chiến dịch mạng xã hội", en: "Social Campaign" },
-    technology: "Art Direction, Production Design, Photography",
+    client: "Vinamilk Sure",
     year: 2026,
-    objective: {
-      en: "Social Campaign for Re-branding Launch",
-      vi: "Chiến dịch mạng xã hội cho tái định vị thương hiệu",
-    },
+    industry: { en: "FMCG", vi: "Hàng tiêu dùng nhanh" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Photography", vi: "Nhiếp ảnh" },
+    technology: "Assistant Art Direction, Set Design",
+    objective: { en: "New Packaging Launch", vi: "Ra mắt bao bì mới" },
+    concept: "Hoàng Kim Rực Rỡ (Golden Age)",
     scopeOfWork: {
-      en: ["Art Direction", "Production Design", "Photography"],
-      vi: ["Art Direction", "Production Design", "Nhiếp ảnh"],
-    },
-    role: {
-      en: "Lead Set Designer",
-      vi: "Lead Set Designer",
+      en: ["Assistant Art Direction","Set Design"],
+      vi: ["Hỗ trợ chỉ đạo nghệ thuật","Thiết kế bối cảnh"],
     },
     description: {
-      en: `**"Hoang Kim Ruc Ro" - The Golden Age**
+      en: `**Situation**
+As a nutrition brand dedicated to older adults, Vinamilk set out to refresh the product line "Sure"  brand image through a more positive and inspiring perspective on ageing.
+The challenge: move beyond conventional health-focused communication and position ageing as a stage of life filled with energy, joy and new possibilities.
 
-Partnering with **Sure Vinamilk**, a nutrition brand dedicated to the elderly, I led the set design for a rebranding campaign centered on a "Young at Heart" philosophy. The art direction celebrates life and vitality, utilizing a luminous, golden visual palette to symbolize the "Golden Age" of the audience.
-
-Drawing inspiration from Vietnamese cultural heritage, the creative direction showcases a diverse range of activities and age groups. My role as Lead Set Designer was to craft authentic environments that seamlessly integrated the product into everyday scenes, ensuring the atmosphere felt both aspirational and deeply rooted in local tradition. The result is a vibrant, health-forward narrative that redefines aging through a lens of joy and spirited energy.`,
-      vi: `**"Hoang Kim Ruc Ro" - The Golden Age**
-
-Hợp tác cùng **Sure Vinamilk**, thương hiệu dinh dưỡng dành cho người cao tuổi, tôi phụ trách lead set design cho chiến dịch re-branding lấy triết lý "Young at Heart" làm trung tâm. Art direction tôn vinh sức sống và tinh thần lạc quan thông qua bảng màu vàng rực, tượng trưng cho "thời kỳ hoàng kim" của nhóm đối tượng.
-
-Lấy cảm hứng từ di sản văn hóa Việt Nam, định hướng sáng tạo khắc họa đa dạng hoạt động và nhiều nhóm tuổi khác nhau. Ở vai trò Lead Set Designer, tôi tập trung kiến tạo các bối cảnh chân thực, tích hợp sản phẩm tự nhiên vào đời sống thường nhật để tổng thể vừa mang tính truyền cảm hứng, vừa bám rễ trong chất liệu bản địa. Kết quả là một tự sự thị giác giàu năng lượng, định hướng sức khỏe và tái định nghĩa hành trình lão hóa bằng niềm vui cùng tinh thần trẻ trung.`,
+**Idea — The Golden Age**
+Building on the “Young at Heart” philosophy, we approached the golden years as a celebration of life and vitality. A luminous golden palette became the visual anchor of the campaign, reflecting both the warmth and energy of its audience.
+Drawing from Vietnamese cultural heritage, we built a series of set environments around familiar activities, cultural details and everyday moments across generations. Through considered spatial composition, lighting and material choices, we integrated the product naturally into each scene while creating an atmosphere that feels both authentic and aspirational.
+The result is a visual world that celebrates ageing through a different lens — vibrant, optimistic and deeply rooted in Vietnamese culture.`,
+      vi: `Để giới thiệu bao bì mới của Vinamilk Sure, chúng tôi kể câu chuyện về tuổi vàng qua những khoảnh khắc đời thường đầy năng lượng. Ánh sáng vàng ấm và các chi tiết văn hóa Việt gắn kết nhiều thế hệ trong cùng một bộ ảnh.`,
     },
     deliverable: {
       en: {
-        lead: "Deliverable",
+        lead: "",
         groups: [
           {
-            title: "",
-            items: [
-              "**Lead Set Design:** Conceptualization and spatial execution of all campaign environments, leading the art team of four.",
-              "**Photography Series:** 21 High-fidelity brand assets.",
-              "**Set Design:** Cultural motif integration and lighting strategy.",
-              "**Art Direction Assistance:** Supported the overarching visual narrative and brand alignment.",
-            ],
-          },
+            "title": "",
+            "items": [
+              "Art Direction Assistant — Maintaining visual consistency and alignment with the overarching campaign concept.",
+              "Lead Set Design — Concept development and spatial execution of all campaign environments, leading a four-member art team.",
+              "Photography Series — 21 brand photography assets.",
+              "Visual Development — Set composition, cultural motifs and lighting direction."
+            ]
+          }
         ],
       },
-      vi: {
-        lead: "Bàn giao",
-        groups: [
-          {
-            title: "",
-            items: [
-              "**Lead Set Design:** Xây dựng ý niệm và triển khai không gian cho toàn bộ bối cảnh chiến dịch, dẫn dắt đội art gồm 4 thành viên.",
-              "**Photography Series:** 21 brand assets độ trung thực cao.",
-              "**Set Design:** Tích hợp họa tiết văn hóa và chiến lược ánh sáng.",
-              "**Art Direction Assistance:** Hỗ trợ định hướng tự sự thị giác tổng thể và độ nhất quán thương hiệu.",
-            ],
-          },
-        ],
-      },
+      vi: { lead: "Hỗ trợ chỉ đạo nghệ thuật, phụ trách thiết kế bối cảnh và phát triển hình ảnh cho 21 ảnh thương hiệu.", groups: [] },
+    },
+    credits: `Producer: Khôi Nguyễn
+Line Producer: Hiển
+Photographer: Lộc Huỳnh, Mắt Bét
+Lighting Director: Hải Nom Lighting
+Product Photographer: Khang
+DI Artist: @artist_mdnad
+
+Art Director: Kai Nguyễn
+Assistant Art Director: Vian Nguyễn
+Set Designer : Vian Nguyễn, Phoebie Lâm
+Assistant Set Designer: Mia Phung, Hao Tang, Joe Huynh, Gum Pham
+
+Stylist: Trúc Mai, Chen Võ
+Make Up: T A N
+Talent: Chú Tới, Danny, Tú Lê, Vian Nguyen, Cô Tâm, Madame Lan`,
+    frameRatios: {
+      "cover.jpg": "1518 / 1897",
+      "detail-01.jpg": "1301 / 1978",
+      "detail-02.jpg": "1319 / 1978",
+      "detail-03.jpg": "1319 / 1978",
+      "detail-04.jpg": "1344 / 2025",
+      "detail-05.jpg": "1346 / 2025",
+      "detail-06.jpg": "1346 / 2025",
+      "detail-07.jpg": "1346 / 2025",
+      "detail-08.jpg": "1346 / 2025",
+      "detail-09.jpg": "1349 / 2025",
+      "detail-10.jpg": "1350 / 2025",
+      "detail-11.jpg": "1336 / 2025",
+      "detail-12.jpg": "1346 / 2025",
+      "detail-13.jpg": "1350 / 2025",
+      "detail-14.jpg": "1582 / 1978",
+      "detail-15.jpg": "1350 / 2025",
+      "detail-16.jpg": "1328 / 2025",
+      "detail-17.jpg": "1349 / 2025",
+      "detail-18.jpg": "1307 / 2025",
+      "detail-19.jpg": "1582 / 2025",
+      "detail-20.jpg": "1346 / 2025",
     },
     coverPath: "assets/projects/vinamilk-sure/cover.jpg",
     coverWebpPath: "assets/projects/vinamilk-sure/cover.webp",
@@ -385,55 +477,60 @@ Lấy cảm hứng từ di sản văn hóa Việt Nam, định hướng sáng t�
   {
     slug: "vinamilk-scu",
     name: "Vinamilk SCU",
-    client: "Vinamilk",
-    category: { vi: "Social Ads", en: "Social Ads" },
-    technology: "Art Direction, Set Design, Food Styling, Production",
+    client: "Vinamilk Green Farm - SCU",
+    agency: "Dentsu",
     year: 2025,
-    objective: {
-      en: "Social Ads",
-      vi: "Quảng cáo mạng xã hội",
-    },
+    industry: { en: "FMCG", vi: "Hàng tiêu dùng nhanh" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Video Production", vi: "Sản xuất video" },
+    technology: "Art Direction",
+    objective: { en: "New Product Launch", vi: "Ra mắt sản phẩm mới" },
+    concept: "Elevated Naturalism",
     scopeOfWork: {
-      en: ["Art Direction", "Set Design", "Food Styling", "Production"],
-      vi: ["Art Direction", "Set Design", "Food Styling", "Production"],
+      en: ["Art Direction"],
+      vi: ["Chỉ đạo nghệ thuật"],
     },
     description: {
-      en: `Building on the success of the Green Farm debut, I led the art direction and production for a series of social campaigns introducing two new premium flavor profiles.
+      en: `**Situation**
+Building on the success of its debut, Green Farm expanded its premium product range with two new flavours, creating an opportunity to further develop the brand's visual identity.
+The challenge: Introduce distinct flavour profiles while maintaining a consistent brand image that reflects Green Farm’s natural freshness and premium quality.
 
-In collaboration with **Densu Render**, the visual strategy focused on "elevated naturalism." By utilizing the raw, organic ingredients of the product as primary design elements, I bridged the gap between food styling and fine art. The set design was engineered to feel light, airy, and premium, reinforcing the brand's commitment to sustainable quality. Every frame was crafted to highlight the delicate textures and freshness that define the Green Farm experience.
-
-**Campaign Performance** A short-form social advertisements optimized for a high-impact, two-month flight across Social Media Platform.`,
-      vi: `Tiếp nối thành công từ lần ra mắt Green Farm, tôi phụ trách art direction và production cho chuỗi social campaign giới thiệu hai hương vị cao cấp mới.
-
-Hợp tác cùng **Densu Render**, chiến lược thị giác tập trung vào tinh thần "elevated naturalism." Bằng cách sử dụng chính các nguyên liệu hữu cơ, thô mộc của sản phẩm làm thành phần thiết kế chủ đạo, tôi kết nối food styling với ngôn ngữ mỹ thuật đương đại. Set design được xây dựng theo hướng nhẹ, thoáng và cao cấp, qua đó củng cố cam kết về chất lượng bền vững của thương hiệu. Mỗi khung hình đều được trau chuốt để làm nổi bật kết cấu tinh tế và độ tươi mới đặc trưng của trải nghiệm Green Farm.
-
-**Campaign Performance** Chuỗi social ads định dạng ngắn được tối ưu để tạo tác động cao trong đợt triển khai kéo dài hai tháng trên các nền tảng mạng xã hội.`,
+**Idea — Elevated Naturalism**
+In collaboration with Densu Render, we built the visual direction around the natural beauty of the product’s ingredients, using them as the primary elements of the set design.
+We experimented with food styling, exploring the ingredients’ colours, textures and organic forms through more artistic compositions. A light, airy atmosphere, refined lighting and carefully balanced arrangements brought a premium sensibility to the natural elements.
+The result is a visual language that bridges food styling and fine art — fresh, refined and rooted in nature, while allowing each flavour to express its own character.`,
+      vi: `Khi Green Farm ra mắt hai hương vị mới, chúng tôi cùng Densu Render lấy nguyên liệu làm chủ thể của bối cảnh. Ánh sáng nhẹ và bố cục thoáng làm nổi bật sắc màu, đường nét và kết cấu tự nhiên của từng thành phần.`,
     },
     deliverable: {
       en: {
-        lead: "Deliverables & Services",
+        lead: "",
         groups: [
           {
-            title: "",
-            items: [
-              "**Art Direction:** Establishing a consistent visual evolution for the sub-brand's expansion.",
-              "**Set Design & Food Styling:** Crafting organic, ingredient-focused compositions.",
-            ],
-          },
+            "title": "",
+            "items": [
+              "Art Direction & Production Lead — Developing a consistent visual direction for the expansion of Green Farm’s product range.",
+              "Set Design & Food Styling — Creating ingredient-led compositions that highlight natural textures and product freshness."
+            ]
+          }
         ],
       },
-      vi: {
-        lead: "Bàn giao & Dịch vụ",
-        groups: [
-          {
-            title: "",
-            items: [
-              "**Art Direction:** Thiết lập tiến trình phát triển thị giác nhất quán cho mở rộng sub-brand.",
-              "**Set Design & Food Styling:** Xây dựng bố cục hữu cơ, lấy nguyên liệu làm trung tâm.",
-            ],
-          },
-        ],
-      },
+      vi: { lead: "Chỉ đạo nghệ thuật và sản xuất, thiết kế bối cảnh và tạo hình món ăn.", groups: [] },
+    },
+    credits: `Director: Kai Nguyễn
+DP: Phan Phước Minh
+1st AD: Nguyễn Thuỳ Trang
+Gaffer: anh Cường
+Lighting: HD Equipment
+Producer: Khôi Nguyễn
+PA: Linh, Mai
+Set Design & Food Stylist: Vian Nguyen, Cẩm Tku
+Stylist: Chen Võ
+Make Up: T A N
+
+Talent: Như Xuân
+Editor & Color: Chương Phạm`,
+    frameRatios: {
+      "cover.jpg": "2160 / 3840",
     },
     coverPath: "assets/projects/vinamilk-scu/cover.jpg",
     coverWebpPath: "assets/projects/vinamilk-scu/cover.webp",
@@ -447,44 +544,45 @@ Hợp tác cùng **Densu Render**, chiến lược thị giác tập trung vào 
     slug: "cheese-coffee",
     name: "Cheese Coffee",
     client: "Cheese Coffee",
-    category: { vi: "Chiến dịch theo mùa", en: "Seasonal Campaign" },
-    technology: "Art Direction, Table-top Set Design",
     year: 2024,
-    objective: {
-      en: "Seasonal Campaign",
-      vi: "Chiến dịch theo mùa",
-    },
+    industry: { en: "Food & Beverage", vi: "Ẩm thực và đồ uống" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Photography, Video Production", vi: "Nhiếp ảnh, Sản xuất video" },
+    technology: "Art Direction, Set Design",
+    objective: { en: "Seasonal New Product Launch", vi: "Ra mắt sản phẩm mới theo mùa" },
+    concept: "Happy 8 Together",
     scopeOfWork: {
-      en: ["Art Direction", "Table-top Set Design"],
-      vi: ["Art Direction", "Table-top Set Design"],
+      en: ["Art Direction","Set Design"],
+      vi: ["Chỉ đạo nghệ thuật","Thiết kế bối cảnh"],
     },
     description: {
-      en: `For Cheese Coffee's seasonal campaign, I developed a visual narrative centered on a **"Mystical & Classic"** aesthetic to launch the brand's signature Galaxy-inspired glassware. The art direction utilizes a sophisticated palette of warm, earthy neutrals - creating a grounded, timeless backdrop that allows the iridescent "hero" product to truly shine.
+      en: `**Situation**
+For its Christmas campaign, Cheese Coffee set out to introduce a new collection of galaxy-inspired cups, extending the brand experience beyond its signature beverages.
+The challenge: capture the mystical qualities of the Galaxy concept while maintaining a timeless, refined aesthetic that highlights the distinctive beauty of the collection.
 
-To elevate the campaign's allure, I engineered a high-contrast lighting strategy, utilizing precision spotlights and subtle "sparkle" accents to mimic a starlit atmosphere. This interplay of deep shadows and shimmering highlights enhances the transparency and premium texture of the glass, transforming a functional object into a mystical centerpiece.`,
-      vi: `Cho chiến dịch theo mùa của Cheese Coffee, tôi phát triển một tự sự thị giác xoay quanh thẩm mỹ **"Mystical & Classic"** nhằm ra mắt dòng ly lấy cảm hứng từ ngân hà của thương hiệu. Art direction sử dụng bảng màu trung tính ấm, thiên về sắc đất để tạo nền thị giác vững và vượt thời gian, giúp sản phẩm "hero" ánh ngũ sắc thực sự nổi bật.
-
-Để tăng sức hút cho chiến dịch, tôi xây dựng chiến lược ánh sáng tương phản cao với spotlight chính xác và các điểm nhấn "sparkle" tinh tế, mô phỏng bầu không khí đầy sao. Sự tương tác giữa mảng tối sâu và vùng sáng lấp lánh làm nổi bật độ trong suốt cùng bề mặt cao cấp của chất liệu kính, chuyển hóa một vật dụng chức năng thành tâm điểm giàu chất huyền ảo.`,
+**Idea — Mystical & Classic**
+We built the visual direction around the contrast between a grounded, classic aesthetic and the iridescent qualities of the glassware.
+A winter palette let the colours and transparency of the glassware take centre stage. Through directional spotlights, deep shadows and subtle shimmering highlights, we recreated the atmosphere of a starlit sky.
+Lighting became the key visual element, bringing out the material qualities of the glass while introducing a sense of mystery and depth.
+The result is a visual world that balances understated elegance with celestial beauty — timeless in composition, mystical in atmosphere and distinctly product-focused.`,
+      vi: `Bộ sưu tập ly mùa Giáng sinh của Cheese Coffee lấy cảm hứng từ dải ngân hà. Trên nền tối, ánh sáng định hướng tạo những điểm lấp lánh như sao, làm nổi bật màu sắc và độ trong của thủy tinh.`,
     },
     deliverable: {
       en: {
-        lead: "Deliverable",
-        groups: [
-          {
-            title: "",
-            items: ["**2 Hero Key Visuals:** Premium assets designed for seasonal digital and in-store promotion."],
-          },
-        ],
+        lead: "02 Hero Key Visuals — Premium product imagery for seasonal digital communication and in-store promotion.",
+        groups: [],
       },
-      vi: {
-        lead: "Bàn giao",
-        groups: [
-          {
-            title: "",
-            items: ["**2 Hero Key Visuals:** Bộ hình ảnh cao cấp cho truyền thông mùa vụ trên digital và tại cửa hàng."],
-          },
-        ],
-      },
+      vi: { lead: "2 hình ảnh chủ đạo cho truyền thông số và cửa hàng.", groups: [] },
+    },
+    credits: `Creative Director: Kai Nguyễn
+Producer: Khôi Nguyễn
+Art Director & Product Stylist: Vian Nguyen
+Photography: Lộc Huỳnh
+Photographer Assistant + DI: Hải Nom`,
+    frameRatios: {
+      "cover.jpg": "1350 / 2025",
+      "detail-01.jpg": "1350 / 2025",
+      "detail-02.jpg": "1350 / 2025",
     },
     coverPath: "assets/projects/cheese-coffee/cover.jpg",
     coverWebpPath: "assets/projects/cheese-coffee/cover.webp",
@@ -497,45 +595,69 @@ To elevate the campaign's allure, I engineered a high-contrast lighting strategy
   {
     slug: "pizza-hut",
     name: "Pizza Hut",
-    client: "Pizza Hut Vietnam",
-    category: { vi: "Ra mắt sản phẩm mới", en: "New Product Launch" },
-    technology: "Art Direction, Set Design",
+    client: "Pizza Hut",
     year: 2025,
-    objective: {
-      en: "New Product Launch",
-      vi: "Ra mắt sản phẩm mới",
-    },
+    industry: { en: "Food & Beverage", vi: "Ẩm thực và đồ uống" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Video Production, Production Design", vi: "Sản xuất video, Thiết kế mỹ thuật" },
+    technology: "Art Direction, Set Design",
+    objective: { en: "New Product Launch", vi: "Ra mắt sản phẩm mới" },
+    concept: "Silently Goodddd",
     scopeOfWork: {
-      en: ["Art Direction", "Set Design"],
-      vi: ["Art Direction", "Set Design"],
+      en: ["Art Direction","Set Design"],
+      vi: ["Chỉ đạo nghệ thuật","Thiết kế bối cảnh"],
     },
     description: {
-      en: `Pizza Hut Vietnam approached us to craft a bold, stylized visual world for their **"Ngon Mới Thế"** product launch - a campaign designed to spotlight premium toppings, artisanal dough, and elevated flavor profiles.
+      en: `**Situation**
+Following its rebrand, Pizza Hut Vietnam introduced a new brand identity and communication platform under the slogan “Ngon Mới Thếeeeeee”. Embracing this renewed energy, the campaign set out to showcase an elevated pizza experience through premium toppings, artisanal dough and new flavour profiles.
+The challenge: bring the new brand identity to life beyond conventional fast-food advertising, highlighting the craftsmanship behind the product in a way that feels fresh, distinctive and premium, while staying true to Pizza Hut’s playful spirit.
 
-In collaboration with the Director, I translated this "newness" into a quirky, cinematic "tasting-room" universe. By moving away from traditional fast-food tropes, we utilized theatrical production design and a "stylized-realism" palette to celebrate the craftsmanship behind the ingredients. Every element - from the saturated set textures to the high-fidelity food cinematography - was engineered to reposition the brand through a lens of curated, premium-forward dining.`,
-      vi: `Pizza Hut Vietnam tìm đến chúng tôi để xây dựng một thế giới thị giác táo bạo, giàu tính tạo hình cho chiến dịch ra mắt sản phẩm **"Ngon Mới Thế"** - chiến dịch nhấn mạnh topping cao cấp, đế bánh thủ công và trải nghiệm hương vị nâng tầm.
-
-Phối hợp cùng Director, tôi chuyển hóa tinh thần "mới" này thành một vũ trụ "tasting-room" vừa lạ vừa điện ảnh. Bằng cách rời xa các mô-típ fast-food quen thuộc, chúng tôi sử dụng production design mang tính sân khấu và bảng màu "stylized-realism" để tôn vinh sự chỉn chu phía sau từng nguyên liệu. Mỗi yếu tố - từ bề mặt set đậm sắc độ đến ngôn ngữ quay food cinematography giàu chi tiết - đều được thiết kế nhằm tái định vị thương hiệu theo hướng trải nghiệm ẩm thực tuyển chọn, cao cấp hơn.`,
+**Idea — Silently Goodddd**
+Working closely with the Director, we brought the concept of “Ngonnnnnnnnn” to life through a quirky, cinematic tasting-room universe, where food craftsmanship meets the world of food critics, told through playful, character-driven storytelling.
+We built the visual direction around stylised realism, combining theatrical set design, saturated colours and rich textures to give the scene a distinct personality. Paired with detailed food cinematography, the production design creates an engaging environment where the quality of the ingredients and the experience of tasting take centre stage.
+The result is a visual world that balances playful storytelling with premium food appeal — familiar in spirit, unexpected in execution.`,
+      vi: `Sau khi Pizza Hut Việt Nam làm mới thương hiệu, chúng tôi cùng đạo diễn dựng nên một phòng thử vị đậm chất điện ảnh. Những phản ứng hài hước của nhà phê bình ẩm thực đưa người xem đến gần hơn với cách làm đế bánh và lựa chọn nguyên liệu.`,
     },
     deliverable: {
       en: {
-        lead: "Deliverables & Services",
-        groups: [
-          {
-            title: "",
-            items: ["**5 Cinematic Social Films:** A series of short-form videos focused on character-driven storytelling and craft."],
-          },
-        ],
+        lead: "05 Cinematic Social Films — A series of short-form brand films combining character-driven storytelling, stylised production design and food craftsmanship.",
+        groups: [],
       },
-      vi: {
-        lead: "Bàn giao & Dịch vụ",
-        groups: [
-          {
-            title: "",
-            items: ["**5 Cinematic Social Films:** Chuỗi video ngắn tập trung vào storytelling theo nhân vật và tinh thần craft."],
-          },
-        ],
-      },
+      vi: { lead: "5 phim ngắn cho mạng xã hội.", groups: [] },
+    },
+    credits: `Creative director: Kai Nguyễn
+Assistant Director: Mia Phung
+
+Đạo diễn: Kai Nguyễn
+DP: Phan Phước Minh
+1st AD:  Nguyễn Thuỳ Trang
+Gaffer: anh Cường
+Lighting: HD Equipment
+
+Producer: Khôi Nguyễn
+Production assistant: Mia Phung
+Set design: Vian Nguyen, Mia Phung, Cẩm Tku
+Food stylist: Hà An, Uyên Nhi
+Stylist: Trang
+Make up: Tân
+Talent: Bé Khánh, Anh Tú, Fillip, Bé Tơ, Cô Quyên, Nhi
+Photographer: Lộc Huỳnh
+Lighting director: Hải Nom
+
+Editor & Color grading: Thế Anh`,
+    frameRatios: {
+      "cover.jpg": "2393 / 2991",
+      "detail-01.mp4": "1080 / 1920",
+      "detail-02.jpg": "2146 / 2682",
+      "detail-03.mp4": "1080 / 1920",
+      "detail-04.jpg": "2307 / 3246",
+      "detail-05.mp4": "1080 / 1920",
+      "detail-06.jpg": "2438 / 3657",
+      "detail-07.mp4": "1080 / 1920",
+      "detail-08.jpg": "2438 / 3657",
+      "detail-09.mp4": "1080 / 1920",
+      "detail-10.jpg": "2438 / 2438",
+      "detail-11.mp4": "1080 / 1920",
     },
     coverPath: "assets/projects/pizza-hut/cover.jpg",
     coverWebpPath: "assets/projects/pizza-hut/cover.webp",
@@ -558,54 +680,87 @@ Phối hợp cùng Director, tôi chuyển hóa tinh thần "mới" này thành 
     slug: "no-one-magazine",
     name: "No One Magazine",
     client: "No One Magazine",
-    category: { vi: "Chiến dịch mạng xã hội", en: "Social Campaign" },
-    technology: "Art Direction Assistant, Photography, Production",
     year: 2025,
-    objective: {
-      en: "Social Campaign",
-      vi: "Chiến dịch mạng xã hội",
-    },
+    industry: { en: "Art & Culture", vi: "Văn hóa và nghệ thuật" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Photography, Video Production, Production Design", vi: "Nhiếp ảnh, Sản xuất video, Thiết kế mỹ thuật" },
+    technology: "Set Design, Art Direction",
+    objective: { en: "New Edition Launch", vi: "Ra mắt ấn phẩm mới" },
+    concept: "Queer Nightlife & Identity",
     scopeOfWork: {
-      en: ["Art Direction Assistant", "Photography", "Production"],
-      vi: ["Hỗ trợ Art Direction", "Nhiếp ảnh", "Sản xuất"],
+      en: ["Set Design","Art Direction"],
+      vi: ["Thiết kế bối cảnh","Chỉ đạo nghệ thuật"],
     },
     description: {
-      en: `**Queer Nightlife & Identity**
+      en: `**Situation**
+In collaboration with Noone Magazine, the project set out to explore Vietnam’s queer nightlife culture, amplifying the voices of artists, organisers, historians and communities shaping the scene across Hanoi and Ho Chi Minh City.
+The challenge: capture the energy of queer nightlife beyond its visible expressions, while communicating the deeper connections between music, dance, identity and community.
 
-Created in collaboration with **Noone Magazine**, this community-driven campaign supports the queer collective by amplifying the voices of artists, organizers, historians, and nightlife contributors. Spanning the rooftop venues and hidden alleyways of Hanoi and Ho Chi Minh City, the project explores the intersection of electronic music, dance, and the layered expressions of queer identity.
-
-By weaving together essays, poetry, and cartography with intimate photo stories, the publication frames nightlife as an immersive, collective experience - something to be felt rather than told. The art direction navigates these diverse mediums to create a cohesive narrative that is raw, vibrant, and alive.
+**Idea — Nightlife as a Collective Experience**
+We built the visual direction around the idea of nightlife as something to be experienced rather than simply documented.
+Drawing from the energy of rooftop venues and hidden alleyways, the art direction brings together raw imagery, intimate moments and expressive compositions. From essays and poetry to cartography and photographic stories, the different mediums contribute to a shared narrative while allowing individual voices to retain their own character.
+The result is a visual language that reflects the spirit of the community — raw, vibrant and unapologetically expressive. Nightlife becomes more than a space for entertainment; it becomes a space for identity, connection and belonging.
 
 **Recognition**
-Featured on **It's Nice That**, the international platform for excellence in design and visual culture.`,
-      vi: `**Đời sống đêm queer & bản sắc**
-
-Được thực hiện cùng **Noone Magazine**, chiến dịch định hướng cộng đồng này đồng hành với tập thể queer bằng cách khuếch đại tiếng nói của nghệ sĩ, nhà tổ chức, sử gia và những cá nhân đóng góp cho đời sống đêm. Trải dài từ các rooftop đến những con hẻm khuất tại Hà Nội và TP.HCM, dự án khảo sát điểm giao giữa âm nhạc điện tử, chuyển động cơ thể và các lớp biểu đạt đa diện của bản sắc queer.
-
-Thông qua việc đan cài bài luận, thơ, bản đồ và phóng sự ảnh mang tính gần gũi, ấn phẩm định vị nightlife như một trải nghiệm tập thể có thể cảm nhận, hơn là chỉ được kể lại. Định hướng nghệ thuật kết nối đa chất liệu này thành một tự sự thống nhất, thô mộc, rực rỡ và giàu sức sống.
-
-**Ghi nhận**
-Dự án được giới thiệu trên **It's Nice That**, nền tảng quốc tế uy tín về thiết kế và văn hóa thị giác.`,
+Featured on It’s Nice That, an international platform celebrating creativity, design and visual culture.`,
+      vi: `Cùng Noone Magazine, chúng tôi khám phá mối liên hệ giữa âm nhạc điện tử, khiêu vũ và bản sắc queer ở Hà Nội và TP.HCM. Từ sân thượng đến những con hẻm, mỗi bối cảnh gợi lại cảm giác cùng hòa vào đám đông trên sàn nhảy.`,
     },
     deliverable: {
       en: {
-        lead: "Deliverables",
+        lead: "Video & Photography",
         groups: [
           {
-            title: "Video & photography",
-            items: ["3 Promotional Brand Videos", "35 Editorial Product Assets"],
-          },
+            "title": "",
+            "items": [
+              "03 Promotional Brand Videos",
+              "35 Editorial Product Assets"
+            ]
+          }
         ],
       },
-      vi: {
-        lead: "Sản phẩm bàn giao gồm",
-        groups: [
-          {
-            title: "Video & nhiếp ảnh",
-            items: ["3 video quảng bá", "35 ảnh sản phẩm"],
-          },
-        ],
-      },
+      vi: { lead: "3 video quảng bá và 35 hình ảnh sản phẩm cho ấn phẩm. Dự án được giới thiệu trên It’s Nice That.", groups: [] },
+    },
+    credits: `PHOTOGRAPHY:
+EP: Việt Hoàng, Jeremy Raider
+AD&PM: Nguyễn Thuỳ Trang
+Photographer: Lộc Huỳnh
+Set Design: Vian Nguyen
+Assistant Photographer: Thế Anh Nguyễn
+Sketch: Vian Nguyen
+
+VIDEO:
+Director: Kai Nguyen
+DOP: Nguyễn Lộc
+Cam OP: Lộc
+AD: Thế Anh Nguyễn
+Equipment Sponsor: Tuấn Vũ Rental
+BTS Photographer: Lộc Huỳnh
+
+Editor: Lượng Trần
+Colorist: Thế Anh Nguyễn
+Music Unreleased Track by Trinhnu
+Sound design: Dân Ca Đì Trây
+
+Art Director: Vian Nguyen
+Stylist: Trang Dung
+Wardrobe sponsor: Homnimacgi, Ngài official
+
+Project Manager: Nguyễn Thuỳ Trang
+Producer: Khôi Nguyễn
+Location Manager: Lộc Huỳnh
+Talent coordinator: Hồng Khang
+Production Assistant: Jasminetyiee`,
+    frameRatios: {
+      "cover.jpg": "1620 / 2025",
+      "detail-01.jpg": "1620 / 2025",
+      "detail-02.jpg": "1620 / 2025",
+      "detail-03.jpg": "1620 / 911",
+      "detail-04.mp4": "1080 / 1440",
+      "detail-05.jpg": "1630 / 1978",
+      "detail-06.mp4": "1440 / 2560",
+      "detail-07.jpg": "1620 / 2025",
+      "detail-08.jpg": "1620 / 2025",
+      "detail-09.mp4": "1080 / 810",
     },
     coverPath: "assets/projects/no-one-magazine/cover.jpg",
     coverWebpPath: "assets/projects/no-one-magazine/cover.webp",
@@ -655,52 +810,64 @@ Dự án được giới thiệu trên **It's Nice That**, nền tảng quốc t
     slug: "lofficiel-beauty-award",
     name: "L'Officiel Beauty Award 2025",
     client: "L'Officiel Vietnam",
-    category: { vi: "Chiến dịch Beauty Award", en: "Beauty Award Campaign" },
-    technology: "Art Direction, Photography, Production",
     year: 2025,
-    objective: {
-      en: "Beauty Award Campaign",
-      vi: "Chiến dịch Beauty Award",
-    },
+    industry: { en: "Art & Culture", vi: "Văn hóa và nghệ thuật" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Photography", vi: "Nhiếp ảnh" },
+    technology: "Art Direction, Set Design",
+    objective: { en: "Beauty Award Campaign", vi: "Chiến dịch giải thưởng làm đẹp" },
+    concept: "Crystal Age",
     scopeOfWork: {
-      en: ["Art Direction", "Photography", "Production"],
-      vi: ["Art Direction", "Nhiếp ảnh", "Sản xuất"],
+      en: ["Art Direction","Set Design"],
+      vi: ["Chỉ đạo nghệ thuật","Thiết kế bối cảnh"],
     },
     description: {
-      en: `In collaboration with **L'Officiel**, I led the visual development of a photography series for the annual **Beauty Choice Awards**, centered on the year's most distinguished beauty innovations.
+      en: `**Situation**
+As L’Officiel Vietnam’s signature annual beauty event, the Beauty Choice Awards celebrate innovation and excellence across more than 150 products from prestigious local and international brands.
+In partnership with L’Officiel Vietnam, Invisible Space set out to develop a visual direction that brings the “Crystal Age” theme to life.
+The challenge: Create a cohesive visual language across diverse beauty categories, highlighting each product’s distinctive qualities while reflecting the intersection of technology, art and timeless beauty.
 
-Expanding on the core concept of the **"Crystal Age,"** I developed a visual language that merges minimal purity with an explorative, lab-inspired aesthetic. The direction balances scientific rigor with artistic minimalism - utilizing glass, transparency, and fluid forms to express clarity and timeless sophistication. Controlled lighting was introduced to provide warmth and depth, ensuring the technical precision remained emotive.
+**Idea — Crystal Age**
+Building on the concept of “Crystal Age”, we developed a visual direction that balances scientific precision with artistic minimalism, drawing inspiration from the clean, exploratory aesthetic of a laboratory.
+Glass became the core material of the set design. Through transparency, reflection and fluid forms, we explored the qualities of purity, clarity and sophistication. Clean compositions, controlled colour grading and subtle lighting introduced warmth and depth, creating an atmosphere that feels refined rather than clinical.
+The result is a cohesive editorial series showcasing over 50 beauty, skincare and makeup products — where scientific innovation meets artistic expression.
 
-**Production Excellence** Managed within a streamlined four-week cycle - encompassing two weeks of preparation, a high-intensity two-day shoot, and one week of meticulous post-production - resulting in 59 final layouts.
+**Role & scope of work**
+- Visual Direction & Production Management
+- Visual Development — Developing the visual concept, material direction, lighting and composition across product categories.
+- Production Management — Overseeing a four-week production cycle, from two weeks of preparation and a two-day shoot to one week of post-production.
+- Quality Control — Maintaining visual consistency and editorial quality across all final layouts.
 
-**Featured In** [L'OFFICIEL Beauty Choice Awards](http://lofficielvietnam.com/beauty/l-officiel-beauty-choice-awards-2025-ton-vinh-tuyet-tac-lam-dep-ky-nguyen-crystal).`,
-      vi: `Hợp tác cùng **L'Officiel**, tôi phụ trách phát triển hình ảnh cho chuỗi nhiếp ảnh thuộc **Beauty Choice Awards** thường niên, tập trung vào những đổi mới nổi bật của ngành làm đẹp trong năm.
+**Featured In** [L'OFFICIEL Beauty Choice Awards](http://lofficielvietnam.com/beauty/l-officiel-beauty-choice-awards-2025-ton-vinh-tuyet-tac-lam-dep-ky-nguyen-crystal)`,
+      vi: `Với Beauty Choice Awards 2025 của L’Officiel Vietnam, chúng tôi lấy cảm hứng từ phòng thí nghiệm. Kính trong suốt, đường cong và ánh sáng ấm giúp mỗi sản phẩm hiện rõ hình khối, đồng thời giữ sự nhất quán giữa các ngành hàng.
 
-Mở rộng từ ý niệm trung tâm **"Crystal Age,"** tôi xây dựng một ngôn ngữ thị giác kết hợp sự tinh khiết tối giản với cảm hứng khám phá từ môi trường phòng thí nghiệm. Định hướng này giữ thế cân bằng giữa tính chuẩn xác khoa học và tối giản nghệ thuật - sử dụng chất liệu kính, độ trong và hình khối chất lỏng để diễn đạt sự rõ nét cùng vẻ tinh tế vượt thời gian. Hệ ánh sáng được kiểm soát chặt chẽ nhằm bổ sung độ ấm và chiều sâu cảm xúc, giúp tính kỹ thuật vẫn giàu tính biểu đạt.
-
-**Năng lực triển khai** Dự án được vận hành trong chu trình bốn tuần tinh gọn - gồm hai tuần chuẩn bị, hai ngày chụp cường độ cao và một tuần hậu kỳ chi tiết - hoàn thiện 59 layout cuối cùng.
-
-**Xuất hiện trên** [L'OFFICIEL Beauty Choice Awards](http://lofficielvietnam.com/beauty/l-officiel-beauty-choice-awards-2025-ton-vinh-tuyet-tac-lam-dep-ky-nguyen-crystal).`,
+**Xuất hiện trên** [L'OFFICIEL Beauty Choice Awards](http://lofficielvietnam.com/beauty/l-officiel-beauty-choice-awards-2025-ton-vinh-tuyet-tac-lam-dep-ky-nguyen-crystal)`,
     },
     deliverable: {
       en: {
-        lead: "Deliverables",
-        groups: [
-          {
-            title: "",
-            items: ["59 High-End Editorial Layouts", "Visual Direction & Production Management"],
-          },
-        ],
+        lead: "59 High-end Editorial Photography Layouts",
+        groups: [],
       },
-      vi: {
-        lead: "Sản phẩm bàn giao gồm",
-        groups: [
-          {
-            title: "Nhiếp ảnh & layout",
-            items: ["59 layout hoàn chỉnh", "2 tuần chuẩn bị, 2 ngày quay, 1 tuần hậu kỳ"],
-          },
-        ],
-      },
+      vi: { lead: "59 bố cục ảnh biên tập. Phụ trách định hướng hình ảnh, quản lý sản xuất trong 4 tuần và kiểm soát chất lượng.", groups: [] },
+    },
+    credits: `Photographer: Lộc Huỳnh
+Producer: Khôi Nguyễn
+Art Director & Set Designer: Vian Nguyễn
+Set Designer Assistant: Thu, Mia Phùng
+Lighting Director: Hải Nam`,
+    frameRatios: {
+      "cover.jpg": "1620 / 2025",
+      "detail-01.jpg": "1620 / 2025",
+      "detail-02.jpg": "1620 / 2025",
+      "detail-03.jpg": "1620 / 2025",
+      "detail-04.jpg": "1620 / 2025",
+      "detail-05.jpg": "1582 / 1978",
+      "detail-06.jpg": "1582 / 1978",
+      "detail-07.jpg": "1582 / 1978",
+      "detail-08.mp4": "1080 / 1350",
+      "detail-09.jpg": "4272 / 2200",
+      "detail-10.jpg": "1620 / 2025",
+      "detail-11.jpg": "1620 / 2025",
     },
     coverPath: "assets/projects/lofficiel-beauty-award-2025/cover.jpg",
     coverWebpPath: "assets/projects/lofficiel-beauty-award-2025/cover.webp",
@@ -711,8 +878,8 @@ Mở rộng từ ý niệm trung tâm **"Crystal Age,"** tôi xây dựng một 
         vi: "Glimpse of the work in the L'O BW2025",
       },
       "detail-09.jpg": {
-        en: "59 editorial photo in 2 days",
-        vi: "59 editorial photo in 2 days",
+        en: "59 editorial layouts in two days",
+        vi: "59 editorial layouts in two days",
       },
     },
     detailDisplayMode: {
@@ -729,7 +896,7 @@ Mở rộng từ ý niệm trung tâm **"Crystal Age,"** tôi xây dựng một 
         "",
         "",
         "glimpse of the work in the L'O BW2025",
-        "59 editorial photo in 2 days",
+        "59 editorial layouts in two days",
         "",
         "",
       ],
@@ -743,7 +910,7 @@ Mở rộng từ ý niệm trung tâm **"Crystal Age,"** tôi xây dựng một 
         "",
         "",
         "glimpse of the work in the L'O BW2025",
-        "59 editorial photo in 2 days",
+        "59 editorial layouts in two days",
         "",
         "",
       ],
@@ -765,53 +932,93 @@ Mở rộng từ ý niệm trung tâm **"Crystal Age,"** tôi xây dựng một 
   {
     slug: "vinamilk-green-farm",
     name: "Vinamilk Green Farm",
-    client: "Vinamilk",
-    category: { vi: "Ra mắt sản phẩm mới", en: "New Product Launch" },
-    technology: "Art Assistant, Set Design, Food Styling, Photography, Video Production",
+    client: "Vinamilk Green Farm",
     year: 2025,
-    objective: {
-      en: "New Product Launch",
-      vi: "Ra mắt sản phẩm mới",
-    },
+    industry: { en: "FMCG", vi: "Hàng tiêu dùng nhanh" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Photography, Video Production, Production Design", vi: "Nhiếp ảnh, Sản xuất video, Thiết kế mỹ thuật" },
+    technology: "Assistant Art Direction, Set Design",
+    objective: { en: "New Product Launch", vi: "Ra mắt sản phẩm mới" },
+    concept: "Taste of Wonders",
     scopeOfWork: {
-      en: ["Art Assistant", "Set Design", "Food Styling", "Photography", "Video Production"],
-      vi: ["Art Assistant", "Set Design", "Food Styling", "Nhiếp ảnh", "Sản xuất video"],
+      en: ["Assistant Art Direction","Set Design"],
+      vi: ["Hỗ trợ chỉ đạo nghệ thuật","Thiết kế bối cảnh"],
     },
     description: {
-      vi: `Hợp tác cùng **Vinamilk**, tôi đồng hành trong giai đoạn ra mắt **Green Farm**—dòng phụ cao cấp giới thiệu Sữa chua uống và Granola hương vị mới.
+      en: `**Situation**
+With the debut of Green Farm, Vinamilk set out to introduce a premium sub-brand rooted in sustainable dairy, launching its new Drinking Yogurt and Flavoured Granola product lines.
+The challenge: establish a distinctive visual identity that conveys natural freshness and premium quality to a modern, health-conscious audience.
 
-Xuất phát từ cam kết về ngành sữa hiện đại và bền vững, định hướng sáng tạo khám phá **mối cộng sinh giữa con người, thiên nhiên và cảm quan**. Tầm nhìn này được cô đọng thành ý niệm cốt lõi: **"Taste of Wonder"**. Hướng tới khách hàng tinh chọn và quan tâm sức khỏe, art direction chuyển tải tinh thần **"tươi mới"** qua một ngôn ngữ thị giác mềm mại, tinh luyện. Bằng cách cân bằng giữa sự chừng mực tối giản và các lớp chất liệu hữu cơ rực rỡ, chiến dịch định vị **Green Farm** như một tham chiếu đầy gợi mở cho trải nghiệm sữa gắn với ý thức sinh thái.`,
-      en: `In partnership with **Vinamilk**, I contributed to the debut of **Green Farm**—a premium sub-brand introducing their new Drinking Yogurt and Flavoured Granola lines.
-
-Rooted in a commitment to sustainable, modern dairy, the creative direction explores the **symbiosis of humanity, nature, and sensation**. This vision is distilled into the core concept: **"Taste of Wonder"**. To appeal to a discerning, health-conscious audience, the art direction translates the essence of "freshness" into a soft, refined visual language. By balancing minimalist poise with vibrant, organic textures, the campaign positions **Green Farm** as an evocative benchmark for eco-conscious dairy experiences.`,
+**Idea — Taste of Wonders**
+Building on the concept of “Taste of Wonders”, the creative direction explores the relationship between humanity, nature and the senses.
+We translated the essence of freshness into a soft, refined visual language. Through the interplay of organic textures, vibrant natural colours, soft lighting and minimal compositions, we brought out the natural qualities of the products while maintaining a premium aesthetic.
+The result is a visual world that balances simplicity with sensory richness — fresh, sophisticated and rooted in nature, reflecting Green Farm’s vision for a more sustainable and modern dairy experience.`,
+      vi: `Khi Vinamilk giới thiệu dòng Green Farm, chúng tôi khám phá cảm giác tươi mới qua mối liên hệ giữa con người và thiên nhiên. Ánh sáng dịu cùng kết cấu nguyên liệu gợi lên hương vị của sữa chua uống và granola.`,
     },
     deliverable: {
       en: {
-        lead: "Deliverables",
+        lead: "",
         groups: [
           {
-            title: "Video",
-            items: ["Three-part short video series"],
+            "title": "Video Production",
+            "items": [
+              "03 Short-form Brand Films for each product"
+            ]
           },
           {
-            title: "Photography",
-            items: ["3 Key Visuals & 29 Social Assets"],
-          },
+            "title": "Photography",
+            "items": [
+              "03 Key Visuals for each product",
+              "29 Social Media Assets"
+            ]
+          }
         ],
       },
-      vi: {
-        lead: "Sản phẩm bàn giao",
-        groups: [
-          {
-            title: "Video",
-            items: ["Chuỗi 3 video ngắn"],
-          },
-          {
-            title: "Nhiếp ảnh",
-            items: ["3 Key Visuals & 29 Social Assets"],
-          },
-        ],
-      },
+      vi: { lead: "3 phim ngắn và 3 hình ảnh chủ đạo cho mỗi sản phẩm, cùng 29 nội dung mạng xã hội.", groups: [] },
+    },
+    credits: `Creative director: Kai Nguyễn
+Creative planner: Nguyễn Thuỳ Trang
+
+Đạo diễn: Kai Nguyễn
+DP: Phan Phước Minh
+1st AD:  Thế Anh Nguyễn
+Gaffer: anh Cường
+Lighting: HD Equipment
+
+Producer: Khôi Nguyễn
+Production assistant: Cẩm Tku, Thanh Thanh Khánh Linh.
+Set design: Vian Nguyen, Mia Phung, Cẩm Tku
+Food stylist: Kai, Mia
+Stylist: Trang
+Make up: Hải
+Talent: Như Yến
+Photographer: Lộc Huỳnh
+Lighting director: Hải Nom
+
+Editor & Color grading: Thế Anh
+Retouch: Cáo Sến`,
+    frameRatios: {
+      "cover.jpg": "1620 / 2025",
+      "detail-01.mp4": "1080 / 1920",
+      "detail-02.jpg": "1620 / 2025",
+      "detail-03.mp4": "1080 / 1920",
+      "detail-04.jpg": "1620 / 2025",
+      "detail-05.mp4": "1080 / 1920",
+      "detail-06.jpg": "1620 / 2025",
+      "detail-07.jpg": "1620 / 2025",
+      "detail-08.jpg": "1620 / 2025",
+      "detail-09.jpg": "1620 / 2025",
+      "detail-10.jpg": "1620 / 2025",
+      "detail-11.jpg": "1620 / 2025",
+      "detail-12.jpg": "1620 / 2025",
+      "detail-13.jpg": "1620 / 2025",
+      "detail-14.jpg": "1620 / 2025",
+      "detail-15.jpg": "1620 / 2025",
+      "detail-16.jpg": "1620 / 2025",
+      "detail-17.jpg": "1620 / 2025",
+      "detail-18.jpg": "1620 / 2025",
+      "detail-19.jpg": "1620 / 2025",
+      "detail-20.jpg": "1620 / 2025",
     },
     coverPath: "assets/projects/vinamilk-green-farm/cover.jpg",
     coverAvifPath: "assets/projects/vinamilk-green-farm/cover.avif",
@@ -889,44 +1096,55 @@ Rooted in a commitment to sustainable, modern dairy, the creative direction expl
     slug: "color-key",
     name: "Color Key",
     client: "Color Key",
-    category: { vi: "Chiến dịch theo mùa", en: "Seasonal Campaign" },
-    technology: "Assistant Art Direction, Set Design, Table-top Set Design",
+    agency: "Tomochi Creative",
     year: 2025,
-    objective: {
-      en: "Seasonal Campaign",
-      vi: "Chiến dịch theo mùa",
-    },
+    industry: { en: "Beauty", vi: "Làm đẹp" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Photography", vi: "Nhiếp ảnh" },
+    technology: "Assistant Art Direction, Set Design",
+    objective: { en: "New Product Launch", vi: "Ra mắt sản phẩm mới" },
+    concept: "Sắc Son ColorKey",
     scopeOfWork: {
-      en: ["Assistant Art Direction", "Set Design", "Table-top Set Design"],
-      vi: ["Assistant Art Direction", "Set Design", "Table-top Set Design"],
+      en: ["Assistant Art Direction","Set Design"],
+      vi: ["Hỗ trợ chỉ đạo nghệ thuật","Thiết kế bối cảnh"],
     },
     description: {
-      en: `In collaboration with **Tomochi**, I supported the visual execution for the **ColorKey** Red Velvet lipstick collection. Centered on the theme **"Sắc son ColorKey,"** the creative direction draws inspiration from classical spring landscapes, translated through a modern, minimalist lens.
+      en: `**Situation**
+In collaboration with Tomochi, the campaign set out to introduce ColorKey’s Red Velvet lipstick collection through a visual direction inspired by classical spring landscapes.
+The challenge: reinterpret traditional spring motifs through a contemporary beauty aesthetic, bringing out the richness of the lipstick shades while maintaining a refined, minimalist look.
 
-The art direction utilizes floral elements as architectural accents to enhance the vibrant tones of the collection. To maintain a contemporary edge, we integrated a sophisticated gradient-based lighting strategy, creating a seamless transition between traditional spring motifs and sleek, modern layouts. My focus on **Table-top Set Design** ensured that the product remained the focal point, framed by a delicate balance of nature-inspired textures and clean, high-fashion aesthetics.`,
-      vi: `Hợp tác cùng **Tomochi**, tôi hỗ trợ triển khai hình ảnh cho bộ sưu tập son Red Velvet của **ColorKey**. Lấy chủ đề **"Sắc son ColorKey,"** định hướng sáng tạo khai thác cảm hứng từ phong cảnh mùa xuân cổ điển, được chuyển ngữ qua lăng kính hiện đại và tối giản.
-
-Art direction sử dụng các yếu tố hoa lá như điểm nhấn kiến trúc để tôn lên sắc độ rực rỡ của bộ sưu tập. Để giữ tinh thần đương đại, chúng tôi tích hợp chiến lược ánh sáng chuyển sắc tinh tế, tạo nhịp chuyển mượt mà giữa mô-típ xuân truyền thống và bố cục hiện đại, gọn gàng. Trọng tâm của tôi ở phần **Table-top Set Design** giúp sản phẩm luôn là điểm nhìn chính, được bao quanh bởi sự cân bằng giữa chất liệu lấy cảm hứng thiên nhiên và thẩm mỹ thời trang cao cấp.`,
+**Idea — Sắc Son ColorKey**
+We built the visual direction around the contrast between natural floral forms and clean, modern compositions.
+Floral elements became structural accents within the tabletop set design, complementing the vibrant colours of the collection without drawing attention away from the products. Gradient lighting introduced depth and smooth colour transitions, giving familiar spring motifs a more contemporary expression.
+The result is a visual language that balances the delicacy of spring with the sophistication of modern beauty imagery — vibrant, elegant and product-focused.`,
+      vi: `Cùng Tomochi, chúng tôi diễn giải phong cảnh mùa xuân qua những bối cảnh thu nhỏ cho dòng son Red Velvet. Hoa tạo nên đường nét kiến trúc, còn ánh sáng chuyển sắc làm nổi bật từng màu son.`,
     },
     deliverable: {
       en: {
-        lead: "Deliverables & Services",
+        lead: "",
         groups: [
           {
-            title: "",
-            items: ["**Photography Series:** 4 high-fidelity brand assets optimized for digital platforms."],
-          },
+            "title": "",
+            "items": [
+              "Photography Series — 05 beauty product photography assets for digital platforms.",
+              "03 Tabletop Set Design — Developing product-focused compositions through floral elements, material selection and spatial arrangement."
+            ]
+          }
         ],
       },
-      vi: {
-        lead: "Bàn giao & Dịch vụ",
-        groups: [
-          {
-            title: "",
-            items: ["**Photography Series:** 4 brand assets độ trung thực cao, tối ưu cho nền tảng số."],
-          },
-        ],
-      },
+      vi: { lead: "5 ảnh sản phẩm cho nền tảng số và 3 bối cảnh chụp trên bàn.", groups: [] },
+    },
+    credits: `Art Director: Kai Nguyễn
+Photographer: Lộc Huỳnh
+Producer: Khôi Nguyễn
+Assistant Art & Set Designer: Vian Nguyễn
+Lighting Director: Hải Nam`,
+    frameRatios: {
+      "cover.jpg": "1620 / 2025",
+      "detail-01.jpg": "1620 / 2025",
+      "detail-02.jpg": "1620 / 2025",
+      "detail-03.jpg": "1620 / 2025",
+      "detail-04.jpg": "1620 / 2025",
     },
     coverPath: "assets/projects/Color Key/cover.jpg",
     coverWebpPath: "assets/projects/Color Key/cover.webp",
@@ -940,46 +1158,63 @@ Art direction sử dụng các yếu tố hoa lá như điểm nhấn kiến tr�
   },
   {
     slug: "highland-mo-man",
-    name: "Highland Mơ Mận",
-    client: "Highland Coffee",
-    category: { vi: "Ra mắt sản phẩm mới", en: "New Product Launch" },
-    technology: "Art Direction, Photography, Set Design",
+    name: "Highlands Mơ Mận",
+    client: "Highlands Coffee",
     year: 2025,
-    objective: {
-      en: "New Product Launch",
-      vi: "Ra mắt sản phẩm mới",
-    },
+    industry: { en: "Food & Beverage", vi: "Ẩm thực và đồ uống" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Photography", vi: "Nhiếp ảnh" },
+    technology: "Art Direction, Set Design",
+    objective: { en: "Seasonal New Product Launch", vi: "Ra mắt sản phẩm mới theo mùa" },
+    concept: "Mộng Mơ Tây Bắc",
     scopeOfWork: {
-      en: ["Art Direction", "Photography", "Set Design"],
-      vi: ["Art Direction", "Nhiếp ảnh", "Set Design"],
+      en: ["Art Direction","Set Design"],
+      vi: ["Chỉ đạo nghệ thuật","Thiết kế bối cảnh"],
     },
     description: {
-      en: `As the definitive leader in Vietnam's coffee landscape, **Highlands Coffee** sought to redefine the seasonal experience for the Mid-Autumn Festival. Collaborating closely with the Creative Director, I spearheaded the creative direction and production for the launch of their signature Plum-based collection.
+      en: `**Situation**
+For the Mid-Autumn Festival, Highlands Coffee set out to refresh its seasonal offering with the launch of a new plum-based beverage collection.
+The challenge: move beyond familiar festive imagery and create a distinctive visual expression for Autumn, celebrating the richness of the ingredients while staying true to the brand’s accessible and energetic personality.
 
-The campaign centers on a concept of **liquid metamorphosis**, using surrealist compositions where the product appears to emerge organically from the fruit. By balancing hyper-realistic textures - the viscous glow of honey, the crystalline structure of crushed ice, and vibrant juice droplets - with an ethereal, diffused lighting strategy, we crafted a visual world that is both festive and modern.`,
-      vi: `Là thương hiệu dẫn đầu trong bức tranh cà phê tại Việt Nam, **Highlands Coffee** mong muốn tái định nghĩa trải nghiệm mùa vụ cho dịp Trung Thu. Phối hợp chặt chẽ cùng Creative Director, tôi phụ trách định hướng sáng tạo và sản xuất cho bộ sưu tập thức uống vị mơ mận.
+**Idea — Liquid Metamorphosis**
+Working closely with the Creative Director, we built the visual direction around the concept of liquid transformation, creating surreal compositions where the beverages appear to emerge directly from the fruit.
+Through hyper-realistic material treatments, we highlighted the rich texture and  the vibrant colours of the plum, the crystalline details of crushed ice. Soft, diffused lighting brought these elements together, adding depth and a sense of freshness to each composition.
+The result is a visual world that balances realistic product appeal with surreal imagination — refreshing, festive and contemporary.
 
-Chiến dịch xoay quanh ý niệm **liquid metamorphosis**, với các bố cục siêu thực nơi sản phẩm như trồi lên một cách tự nhiên từ trái cây. Bằng việc cân bằng chất liệu siêu thực - ánh mật sánh, kết cấu tinh thể của đá bào và các giọt nước ép rực sắc - cùng chiến lược ánh sáng khuếch tán, giàu chất thơ, chúng tôi kiến tạo một thế giới hình ảnh vừa lễ hội vừa hiện đại.`,
+**Role & scope of work**
+Creative Direction, Art Direction & Set Design — Leading the creative process from initial concept and visual development to set design and final execution.`,
+      vi: `Với bộ sưu tập đồ uống từ mận dịp Trung thu, chúng tôi hình dung thức uống của Highlands Coffee đang thành hình ngay từ trái cây. Ánh sáng tán xạ và bề mặt quả chân thực khiến khoảnh khắc biến đổi siêu thực trở nên gần gũi.`,
     },
     deliverable: {
       en: {
-        lead: "Deliverables & Services",
+        lead: "",
         groups: [
           {
-            title: "",
-            items: ["**3 Hero Key Visuals:** Premium assets for nationwide product launch and OOH."],
-          },
+            "title": "",
+            "items": [
+              "Art Direction & Production Lead — Developing the visual direction and overseeing creative execution from concept to final delivery.",
+              "03 Hero Key Visuals — Product-focused imagery for the nationwide seasonal launch and out-of-home advertising."
+            ]
+          }
         ],
       },
-      vi: {
-        lead: "Bàn giao & Dịch vụ",
-        groups: [
-          {
-            title: "",
-            items: ["**3 Hero Key Visuals:** Bộ hình ảnh cao cấp cho chiến dịch ra mắt toàn quốc và OOH."],
-          },
-        ],
-      },
+      vi: { lead: "Chỉ đạo nghệ thuật, thiết kế bối cảnh và phụ trách sản xuất 3 hình ảnh chủ đạo cho chiến dịch toàn quốc và quảng cáo ngoài trời.", groups: [] },
+    },
+    credits: `Producer: Khoi Nguyen
+
+Creative director: Kai Nguyen
+Art director: Vian Nguyen
+Photographer: Huỳnh Lộc
+Set design: Vian Nguyen
+Food Stylist: Lu Bu Food Styling Team - Văn Trường Nhựt, Nam Bui, Mỹ Linh, Hồng Tâm
+Lighting: Nguyễn Hải Nam - GrossNom Lighting & Rental
+DI: Khoa Nguyen`,
+    frameRatios: {
+      "cover.jpg": "1249 / 2025",
+      "detail-01.jpg": "1346 / 2025",
+      "detail-02.jpg": "1139 / 2025",
+      "detail-03.mp4": "864 / 1080",
+      "detail-04.jpg": "1346 / 2025",
     },
     coverPath: "assets/projects/highland-mo-man/cover.jpg",
     coverWebpPath: "assets/projects/highland-mo-man/cover.webp",
@@ -994,55 +1229,78 @@ Chiến dịch xoay quanh ý niệm **liquid metamorphosis**, với các bố c�
   {
     slug: "kfc-2025",
     name: "KFC Vietnam",
-    client: "The Friday Agency",
-    category: { vi: "Ra mắt sản phẩm mới", en: "New Product Launch" },
-    technology: "Art Direction, Production Design, Photography, Videography",
+    client: "KFC",
+    agency: "The Friday Agency",
     year: 2025,
-    objective: {
-      en: "New Product Launch",
-      vi: "Ra mắt sản phẩm mới",
-    },
+    industry: { en: "Food & Beverage", vi: "Ẩm thực và đồ uống" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Photography, Video Production, Production Design", vi: "Nhiếp ảnh, Sản xuất video, Thiết kế mỹ thuật" },
+    technology: "Art Direction, Set Design",
+    objective: { en: "New Product Launch", vi: "Ra mắt sản phẩm mới" },
+    concept: "Ngon Điên Ai Cũng Xin Miếng",
     scopeOfWork: {
-      en: ["Art Direction", "Production Design", "Photography", "Videography"],
-      vi: ["Art Direction", "Production Design", "Nhiếp ảnh", "Quay phim"],
+      en: ["Art Direction","Set Design"],
+      vi: ["Chỉ đạo nghệ thuật","Thiết kế bối cảnh"],
     },
     description: {
-      en: `As **KFC Vietnam** continues to lead the fast-food category through bold flavors and a distinct, youthful attitude, the launch of their spicy fried chicken line called for a high-impact visual campaign. Working alongside the creative director, we shaped work designed to resonate with Vietnam’s vibrant urban youth and flavor-driven consumers.
+      en: `**Situation**
+With the launch of its new spicy fried chicken range, KFC Vietnam set out to connect with a young, flavour-driven audience through a bold and energetic campaign.
+The challenge: bring the signature crunch and spice of the product to life through a visual language that feels irresistible, contemporary and true to KFC’s playful brand personality.
 
-The art direction amplifies the product’s signature heat and texture through a lens of kinetic energy. High-contrast, bold lighting and dynamic macro compositions translate **crunch** and **spice** into a tactile visual experience. The result is a flavor-forward narrative that balances commercial appeal with an energetic, modern aesthetic—positioning KFC as the ultimate destination for crave-worthy fast food.
+**Idea — "Xin Miếngggg"**
+Building on the concept of “Xin Miếng”, we worked closely with the Creative Director to turn the irresistible craving for a bite into a high-energy visual experience.
+We built the visual direction around bold lighting, strong contrasts and dynamic macro compositions, bringing the crispy textures and intensity of the spice into focus. Through exaggerated perspectives and rhythmic editing, we amplified the product’s sensory appeal while capturing the youthful energy of the campaign.
+The result is a visual world where flavour meets attitude — bold, playful and unapologetically appetising, capturing the simple desire behind “Xin Miếng”: something so good, you cannot resist asking for a bite.
 
-**Feature work on** [KFC Vietnam on YouTube](https://www.youtube.com/@KFCVietnam2011).`,
-      vi: `Khi **KFC Vietnam** tiếp tục dẫn dắt phân khúc fast-food bằng hương vị táo bạo và thái độ trẻ trung, đợt ra mắt dòng gà rán cay đòi hỏi một chiến dịch hình ảnh mạnh mẽ. Cùng creative director, chúng tôi phát triển ngôn ngữ thị giác hướng tới giới trẻ đô thị năng động và nhóm người tiêu dùng ưu tiên cảm nhận vị.
+**Feature work on** [KFC Vietnam on YouTube](https://www.youtube.com/@KFCVietnam2011)`,
+      vi: `Cảm giác muốn “xin một miếng” là điểm khởi đầu cho chiến dịch gà cay của KFC. Ánh sáng mạnh, tương phản cao và chuyển động nhanh nhấn vào độ giòn và vị cay của từng miếng gà.
 
-Art direction khuếch đại nhiệt độ và kết cấu đặc trưng của sản phẩm qua năng lượng chuyển động. Ánh sáng tương phản cao, quyết liệt cùng các bố cục macro động chuyển hóa **độ giòn** và **độ cay** thành trải nghiệm thị giác xúc giác. Kết quả là một tự sự hướng vị, cân bằng giữa sức hút thương mại và thẩm mỹ hiện đại, định vị KFC là điểm đến cho những trải nghiệm fast-food đầy khao khát.
-
-**Công việc nổi bật trên** [Kênh YouTube KFC Vietnam](https://www.youtube.com/@KFCVietnam2011).`,
+**Công việc nổi bật trên** [Kênh YouTube KFC Vietnam](https://www.youtube.com/@KFCVietnam2011)`,
     },
     deliverable: {
       en: {
-        lead: "Deliverables",
+        lead: "",
         groups: [
           {
-            title: "",
-            items: [
-              "**2 Key Visuals:** High-impact photography optimized for OOH and digital.",
-              "**3 Social Brand Videos:** Rhythmic, short-form edits designed for high-conversion engagement.",
-            ],
-          },
+            "title": "",
+            "items": [
+              "02 Hero Key Visuals — High-impact product photography for OOH and digital platforms.",
+              "03 Social Brand Films — Short-form videos combining dynamic product cinematography with energetic storytelling."
+            ]
+          }
         ],
       },
-      vi: {
-        lead: "Sản phẩm bàn giao",
-        groups: [
-          {
-            title: "",
-            items: [
-              "**2 key visual:** Nhiếp ảnh tác động mạnh, tối ưu cho OOH và digital.",
-              "**3 video thương hiệu cho social:** Phiên bản ngắn nhịp nhàng, hướng tới tương tác và chuyển đổi cao.",
-            ],
-          },
-        ],
-      },
+      vi: { lead: "2 hình ảnh chủ đạo cho quảng cáo ngoài trời và nền tảng số, cùng 3 phim ngắn cho mạng xã hội.", groups: [] },
+    },
+    credits: `Producer: Khôi Nguyễn
+Line Producer: Trúc Mai
+Photographer: Lộc Huỳnh
+Lighting Director: Hải Nom
+Product Photographer: Khang
+DI Artist: @artist_mdnad
+
+Art Director: Vian Nguyen
+Set Dresser : Hải Đăng, Phoebie Lâm
+Props Master: Saint6 Studios
+3D Artist: Zetsk
+Food Stylist: LuBu Team
+Stylist: Chen Võ
+Make Up: Tân
+Assistant Producer: Khánh Linh
+Talent: Như Yến,  Jinji, Thiện Vương, Tran Du Han`,
+    frameRatios: {
+      "cover.jpg": "1446 / 2025",
+      "detail-01.jpg": "1920 / 1280",
+      "detail-03.jpg": "1920 / 1098",
+      "detail-04.jpg": "1518 / 2025",
+      "detail-05.jpg": "1446 / 2025",
+      "detail-06.jpg": "1518 / 1821",
+      "detail-07.jpg": "1418 / 2025",
+      "detail-08.jpg": "1920 / 1080",
+      "detail-10.mp4": "1920 / 1280",
+      "detail-11.jpg": "1620 / 2025",
+      "detail-12.mp4": "1920 / 1280",
+      "detail-14.mp4": "864 / 1080",
     },
     coverPath: "assets/projects/kfc-2025/cover.jpg",
     coverWebpPath: "assets/projects/kfc-2025/cover.webp",
@@ -1106,30 +1364,89 @@ Art direction khuếch đại nhiệt độ và kết cấu đặc trưng của 
   },
   {
     slug: "one-plus",
-    name: "One Plus",
+    name: "OnePlus",
     client: "OnePlus",
-    category: { vi: "Ra mắt sản phẩm", en: "Product Launch" },
-    technology: "Art Direction, Production Design, Photography",
+    agency: "FromAnother",
     year: 2024,
-    objective: {
-      en: "Product Launch",
-      vi: "Ra mắt sản phẩm",
-    },
+    industry: { en: "Technology", vi: "Công nghệ" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Photography, Production Design", vi: "Nhiếp ảnh, Thiết kế mỹ thuật" },
+    technology: "Assistant Art Direction, Set Design",
+    objective: { en: "New Product Launch", vi: "Ra mắt sản phẩm mới" },
+    concept: "Perfection at Play",
     scopeOfWork: {
-      en: ["Art Direction", "Production Design", "Photography"],
-      vi: ["Art Direction", "Production Design", "Nhiếp ảnh"],
+      en: ["Assistant Art Direction","Set Design"],
+      vi: ["Hỗ trợ chỉ đạo nghệ thuật","Thiết kế bối cảnh"],
     },
     description: {
-      vi: `Hợp tác cùng **FromAnother**, dự án định nghĩa âm thanh như một trải nghiệm không gian và thị giác trong chiến dịch ra mắt OnePlus Gauss Earbuds.
+      en: `**Situation**
+For the launch of the OnePlus Buds Pro 3, we partnered with FromAnother to develop a visual language that brings the product’s advanced audio technology to life.
+The challenge: translate intangible features — noise cancellation, spatial audio, head tracking and battery endurance — into a compelling visual experience that balances technical precision with emotional appeal.
 
-Hệ nhận diện hình ảnh chuyển dịch các thuộc tính kỹ thuật - độ chính xác, độ rõ và tính nhập vai - thành một cấu trúc thị giác chặt chẽ. Thông qua bố cục kiểm soát và các lớp không gian, định hướng nghệ thuật cân bằng hiệu năng công nghệ với hài hòa thẩm mỹ. Kết quả là chuỗi tám key visual mang ngôn ngữ production design đương đại. Khi ranh giới giữa vật thể và môi trường được làm mờ, tổng thể giữ được độ chuẩn xác nhưng vẫn vô hình, có cấu trúc nhưng giàu tính đắm chìm.`,
-      en: `Partnering with **FromAnother**, this project defines sound as a spatial and visual experience for the launch of the OnePlus Gauss Earbuds.
-
-The visual identity translates technical attributes - precision, clarity, and immersion - into a rigorous structural system. Through controlled compositions and spatial layering, the art direction balances technical performance with aesthetic harmony. The result is a series of eight key visuals characterized by contemporary production design. By blurring the line between object and environment, the work remains precise yet intangible, structured yet deeply immersive.`,
+**Idea — Sound as a Spatial Experience**
+Together with FromAnother Love Creative, we built the visual direction around the idea of giving sound a physical presence. Drawing inspiration from minimalism and brutalist architecture, we translated sound waves into sculptural forms, structured compositions and layered environments.
+Through geometric repetition, controlled lighting and spatial arrangements, the production design creates a dialogue between the product and its surroundings, expressing the precision and immersive qualities of sound.
+This approach extends into the CGI-animated key visual for battery endurance, where particles form dynamic audio patterns around the charging case, placing music at the centre of the composition. The wider campaign film explores the transition from everyday noise to an immersive personal soundscape.
+The result is a cohesive visual world that bridges technology and artistic expression — precise in structure, minimal in form and immersive in experience.`,
+      vi: `Cùng FromAnother, chúng tôi biến sóng âm thành hình khối cho bộ ảnh ra mắt OnePlus Buds Pro 3. Những cấu trúc lặp lại và các lớp không gian lấy cảm hứng từ kiến trúc thô mộc gợi cảm giác âm thanh bao quanh người nghe.`,
     },
-    role: {
-      en: "Assistant Art Director",
-      vi: "Assistant Art Director",
+    deliverable: {
+      en: {
+        lead: "",
+        groups: [
+          {
+            "title": "",
+            "items": [
+              "08 Photography Key Visuals — Product and lifestyle imagery supporting the global launch campaign.",
+              "02 Bespoke Production Design Environments — Sculptural sets inspired by sound waves, minimalism and brutalist architecture."
+            ]
+          }
+        ],
+      },
+      vi: { lead: "8 hình ảnh chủ đạo và 2 bối cảnh điêu khắc.", groups: [] },
+    },
+    credits: `Creative Directors: Vicki Dang & Robin Mahieux (fromanother)
+Agency Producer: Kane Nguyen (fromanother)
+Graphic and Motion Designer: Nhon Lac Binh (fromanother)
+CGI Concept Artist: Tâm Bùi (fromanother)
+
+Director: Robin Mahieux
+Director of Photography: Gianpaolo Lupori
+
+Production House: ECHO Film & Ginger Shots
+Executive Producer: Yann Williot
+Producer: Thai Vu 1st Assistant Director: Alexander Nguyen
+
+Art Director: Kai Nguyễn
+Art Director Assistant: Vian Nguyễn
+3D Visualizer & Producer: Khôi Nguyễn
+Motion graphics: Thanh Hoà
+Props team Thái Nhứt
+Documentation: Vian Nguyen
+
+Main Cast: Josh Lamb
+Casting Manager of Main Cast: Jacob Jonas The Company
+Choreographer: Quyền Mạnh Nguyễn
+Dancers: Yogi, Iris, Neil, Maria, To Chau, Loc Phan, Tu Anh, Huong Giang, Linh Lep, Thanh Tai 
+Music Composer: Tennyso nmusic  
+Offline Editor: AMERIGO HILL
+Colorist: f m l i k
+VFX: Step One Studio & CG Record Studio
+SFX: Aurae Studios`,
+    frameRatios: {
+      "cover.jpg": "2000 / 1125",
+      "detail-12.jpg": "3420 / 1916",
+      "detail-01.jpg": "2000 / 1125",
+      "detail-02.jpg": "2000 / 1125",
+      "detail-03.jpg": "2000 / 1125",
+      "detail-04.jpg": "2000 / 1125",
+      "detail-05.jpg": "2000 / 1125",
+      "detail-06.jpg": "2000 / 1125",
+      "detail-07.jpg": "2000 / 1125",
+      "detail-08.jpg": "2000 / 1125",
+      "detail-09.jpg": "2920 / 2920",
+      "detail-10.jpg": "7172 / 4036",
+      "detail-11.mp4": "1920 / 1080",
     },
     coverPath: "assets/projects/one-plus/cover.jpg",
     coverWebpPath: "assets/projects/one-plus/cover.webp",
@@ -1186,76 +1503,77 @@ The visual identity translates technical attributes - precision, clarity, and im
     slug: "x3d-robot",
     name: "X3D Robot",
     client: "X3D Studio",
-    category: { vi: "3D Animation", en: "3D Animation" },
-    technology: "3D Pipeline, Motion",
-    year: 2023,
-    objective: {
-      en: "Studio Launch",
-      vi: "Ra mắt studio",
-    },
-    deliverableLabel: {
-      en: "Deliverables & Services",
-      vi: "Bàn giao & Dịch vụ",
+    year: 2024,
+    industry: { en: "Art & Culture", vi: "Văn hóa và nghệ thuật" },
+    category: { en: "Digital, Campaign", vi: "Kỹ thuật số, Chiến dịch" },
+    formats: { en: "Video Production", vi: "Sản xuất video" },
+    technology: "Character Design, Production Design",
+    objective: { en: "Studio Launch", vi: "Ra mắt studio" },
+    concept: "The Birth of Venus",
+    scopeOfWork: {
+      en: ["Character Design","Production Design"],
+      vi: ["Thiết kế nhân vật","Thiết kế mỹ thuật"],
     },
     description: {
-      vi: `Hợp tác cùng **X3D Studio** - đơn vị virtual production và ICVFX tại Singapore - tôi tham gia xây dựng tự sự hình ảnh cho phân đoạn hoạt hình của "Now Is Not The Time." Đây là sắp đặt nghệ thuật nhập vai của **Daniel Arsham** nhằm kỷ niệm 100 năm di sản của **Lee Kuan Yew**, nhà lập quốc của Singapore.
+      en: `**Situation**
+In collaboration with X3D Studio, a Singapore-based virtual production and ICVFX studio, we contributed to the animation sequence for “Now Is Not The Time”, an immersive art installation by Daniel Arsham commemorating the centenary of Singapore’s founding father, Lee Kuan Yew.
+Beyond showcasing the capabilities of virtual production, the project presented an opportunity to express X3D Studio’s creative philosophy — where imagination drives technological innovation.
+The challenge: translate the relationship between art and technology into a cinematic experience that demonstrates not only what technology can achieve, but what it can make us feel.
 
-Khai thác năng lực thời gian thực của **Unreal Engine**, dự án cho thấy tiềm năng chuyển đổi của virtual production trong ngôn ngữ điện ảnh đương đại. Tuyến truyện theo chân một nữ automaton mang tinh thần mid-century thức giấc sau giấc ngủ dài - hình tượng tổng hòa giữa di sản điện ảnh **Metropolis** và vẻ siêu thực mềm mại của **The Birth of Venus** (Botticelli).
-
-Thiết kế nhân vật với đường nét mềm và chuyển động có cấu trúc đóng vai trò ẩn dụ cho sự giao thoa giữa nghệ thuật và công nghệ. Trong nhịp điệu chuyển động gợi cảm hứng Mugler, bối cảnh khô cằn dần biến đổi thành một môi trường siêu thực, tượng trưng cho sức sống của tinh thần sáng tạo.
-
-**Ghi nhận** Nhân vật sau đó được chọn làm **linh vật chính thức của X3D Studio**, trở thành gương mặt đại diện lâu dài cho hệ nhận diện thương hiệu.`,
-      en: `In collaboration with **X3D Studio** - a Singapore-based virtual production and ICVFX house - I contributed to the visual narrative for the animation sequence of "Now Is Not The Time." This immersive art installation by **Daniel Arsham** commemorates the centenary of Singapore's founding father, **Lee Kuan Yew**.
-
-Leveraging the real-time capabilities of **Unreal Engine**, the project showcases the transformative potential of virtual production in modern filmmaking. The narrative follows a mid-century female automaton awakening from slumber - a figure designed to synthesize the cinematic legacy of **Metropolis** with the ethereal grace of Botticelli's **The Birth of Venus**.
-
-The character design features a fluid silhouette, serving as a metaphor for the fusion of art and technology. As she moves with a structured, Mugler-inspired poise, the barren landscape undergoes a metamorphosis, flourishing into an otherworldly environment that symbolizes the vitality of the creative spirit.
-
-**Recognition** The character was subsequently adopted as the **Official Mascot of X3D Studio**, serving as the permanent face of the brand's visual identity.`,
+**Idea — The Awakening**
+We built the visual narrative around the awakening of a mid-century female automaton, inspired by an era that marked a turning point in technological progress.
+Drawing from the cinematic legacy of Metropolis, the ethereal beauty of Botticelli’s The Birth of Venus and the sculptural elegance of Mugler, the character balances mechanical precision with organic fluidity.
+As she awakens in a desolate desert, each step brings life to her surroundings. The barren landscape gradually transforms into a flourishing, otherworldly environment — a visual metaphor for the transformative power of creativity.
+Through character design, environmental transformation and real-time visual development in Unreal Engine, we created a cinematic world that bridges the mechanical and the organic.
+The result embodies X3D Studio’s vision for a new era of filmmaking — where creativity leads technology, and technology gives imagination the power to come to life.`,
+      vi: `Trong phân đoạn hoạt hình của “Now Is Not The Time”, một người máy thức giấc giữa sa mạc. Từng bước chân đánh thức cảnh vật. Cùng X3D Studio, chúng tôi kết hợp chuyển động cơ khí với vẻ mềm mại của nhân vật lấy cảm hứng từ Metropolis, Botticelli và Mugler.`,
     },
+    deliverableLabel: { en: "Deliverables & services", vi: "Sản phẩm và dịch vụ" },
     deliverable: {
       en: {
-        lead: "Deliverables & Services",
+        lead: "",
         groups: [
           {
-            title: "Creative Development",
-            items: ["Storyboarding"],
-          },
-          {
-            title: "Character Design",
-            items: ['Conceptualizing the "Art-Tech" Automaton'],
-          },
-          {
-            title: "Environment Design",
-            items: ["Virtual landscape metamorphosis (Unreal Engine)"],
-          },
-          {
-            title: "Art Direction Assistance",
-            items: ["Production pipeline support"],
-          },
+            "title": "",
+            "items": [
+              "Art Direction Assistance — Supporting concept development, visual consistency and creative execution throughout the virtual production pipeline.",
+              "Creative Development — Developing visual narratives and storyboards for the animation sequence.",
+              "Character Design — Conceptual development of the female automaton, exploring the fusion of art and technology.",
+              "Environment Design — Collaborating with the virtual production team to develop the transforming digital landscape in Unreal Engine."
+            ]
+          }
         ],
       },
-      vi: {
-        lead: "Bàn giao & dịch vụ",
-        groups: [
-          {
-            title: "Phát triển sáng tạo",
-            items: ["Storyboard"],
-          },
-          {
-            title: "Thiết kế nhân vật",
-            items: ['Xây dựng nhân vật "Art-Tech" automaton'],
-          },
-          {
-            title: "Thiết kế môi trường",
-            items: ["Biến đổi cảnh quan ảo (Unreal Engine)"],
-          },
-          {
-            title: "Hỗ trợ Art Direction",
-            items: ["Hỗ trợ pipeline sản xuất"],
-          },
-        ],
-      },
+      vi: { lead: "Hỗ trợ chỉ đạo nghệ thuật, xây dựng kịch bản hình ảnh, thiết kế nhân vật và phát triển môi trường trong Unreal Engine.", groups: [] },
+    },
+    credits: `VP Executive Producer: Myke Brown
+VP Producer: Kim Phương
+VP Coordinator: Tran Pham
+Senior VP Art Director: Lac Hoang
+VP Art Director Assistant : Vian Nguyen
+Art Reseacher: Nguyễn Mai Phương
+VP Technical UE Director: Phước Lê
+VP Technical System Director: Nguyen Vi Bao, Trương Thành Hưng
+VP Technical UE Integrator: Dũng Đào
+VP Technical UE Artist: Phu Khac Nguyen
+VP Technical UE Artist Assistant: Tuấn Phan
+3D Artist:  Son Dao, Nguyễn Đức Anh, Nguyensy Des, Nguyễn Phúc Sang, Xuân Nguyễn
+VP Lighting Lead: Trần Thống
+Motion Graphics Designer: Nguyensy Des
+Motion Graphics Designer: Nguyễn Đức Anh
+VP System Engineering / Technician: Nguyen Qui Trung
+VP System Engineering / Technician: Nguyen Doan Duong`,
+    frameRatios: {
+      "cover.jpg": "1684 / 672",
+      "detail-01.jpg": "1280 / 720",
+      "detail-02.jpg": "1801 / 719",
+      "detail-03.mp4": "350 / 524",
+      "detail-04.jpg": "1277 / 955",
+      "detail-05.jpg": "1447 / 955",
+      "detail-06.jpg": "1460 / 955",
+      "detail-07.jpg": "1682 / 681",
+      "detail-08.jpg": "1684 / 672",
+      "detail-09.jpg": "2297 / 1292",
     },
     coverPath: "assets/projects/x3d-robot/cover.jpg",
     coverWebpPath: "assets/projects/x3d-robot/cover.webp",
@@ -1277,71 +1595,76 @@ The character design features a fluid silhouette, serving as a metaphor for the 
     slug: "invisible-space-studio",
     name: "Invisible Space Studio Profile",
     client: "Invisible Space Studio",
-    category: { vi: "Chiến dịch & hình ảnh studio", en: "Social campaign & studio assets" },
-    technology: "Creative Proposal, Art Direction, Production, Set Design",
     year: 2025,
-    summary: {
-      en: "Social campaign and website imagery: studio profiles rooted in Người Cầm Đèn and Quirkiness × Authenticity.",
-      vi: "Chiến dịch social và hình ảnh website: chuỗi profile studio bám triết lý Người Cầm Đèn và Quirkiness × Authenticity.",
-    },
-    objective: {
-      en: "Social Campaign + Image asset for Studio Website",
-      vi: "Chiến dịch mạng xã hội + Hình ảnh cho website studio",
-    },
+    industry: { en: "Creative Service", vi: "Dịch vụ sáng tạo" },
+    category: { en: "Campaign, Digital", vi: "Chiến dịch, Kỹ thuật số" },
+    formats: { en: "Photography", vi: "Nhiếp ảnh" },
+    technology: "Creative Direction, Art Direction, Set Design",
+    objective: { en: "Studio Introduction", vi: "Giới thiệu studio" },
+    concept: "Quirkiness × Authenticity",
     scopeOfWork: {
-      en: ["Creative Proposal", "Art Direction", "Production", "Set Design"],
-      vi: ["Đề xuất sáng tạo", "Art Direction", "Sản xuất", "Thiết kế set"],
+      en: ["Creative Direction","Art Direction","Set Design"],
+      vi: ["Chỉ đạo sáng tạo","Chỉ đạo nghệ thuật","Thiết kế bối cảnh"],
     },
     description: {
-      en: `**Quirkiness × Authenticity**
+      en: `**Situation**
+Rooted in the studio’s philosophy of “Người Cầm Đèn” — the light-bearing pioneer and storyteller — Invisible Space set out to capture the people and personalities behind its creative work.
+The challenge: move beyond conventional corporate portraits and develop a visual expression that reflects both the studio’s creative spirit and the individuality of its people.
 
-To honor the internal spirit of Invisible Space Studio, I developed a series of profiles centered on the philosophy of the **Người Cầm Đèn**—the lantern-bearing pioneer and storyteller.
-
-Moving beyond the clinical nature of traditional headshots, the creative direction embraces **Quirkiness × Authenticity**, utilizing a raw, effortless aesthetic to surface the unique personalities within the collective. By juxtaposing thoughtful styling with intentional imperfection, the art direction navigates the space between **the seen and the unseen**, crafting an emotionally resonant narrative that captures the team exactly as they are: expressive, visionary, and real.
-
-My role encompassed the end-to-end creative to art direction and set design, translating a deep-rooted studio philosophy into a human-centered visual identity.`,
-      vi: `**Quirkiness × Authenticity**
-
-Nhằm tôn vinh tinh thần nội tại của Invisible Space Studio, tôi phát triển một chuỗi profile xoay quanh triết lý **Người Cầm Đèn**—hình mẫu người tiên phong cầm đèn và kể chuyện.
-
-Vượt lên vẻ lạnh lẽo của headshot truyền thống, định hướng sáng tạo theo đuổi **Quirkiness × Authenticity**, với thẩm mỹ thô và nhẹ nhàng để làm nổi bật từng cá tính trong tập thể. Bằng cách đặt styling có chủ đích cạnh sự không hoàn hảo có chủ đích, art direction điều hướng khoảng giữa **hữu hình và vô hình**, dệt một câu chuyện đầy cảm xúc và ghi nhận đội ngũ đúng như họ vốn thế: biểu đạt, có tầm nhìn và chân thực.
-
-Vai trò của tôi trải dài từ creative toàn phần đến art direction và set design, chuyển hóa triết lý gốc rễ của studio thành một bản sắc thị giác lấy con người làm trung tâm.`,
+**Idea — Quirkiness × Authenticity**
+We built the creative direction around the balance between quirkiness and authenticity, exploring the space between the seen and the unseen.
+Rather than presenting a polished version of the team, we embraced individuality through expressive poses, unconventional styling, playful set design and intentional imperfections. Each portrait was designed to bring out the character of the individual while contributing to a shared visual identity.
+The result is a portrait series that captures the human side of Invisible Space — expressive, unconventional and authentic. A collective of distinct personalities brought together by a shared creative spirit.`,
+      vi: `Bộ ảnh giới thiệu Invisible Space Studio khám phá cá tính của từng thành viên qua những chi tiết bất ngờ trong cách tạo dáng và dàn dựng. Các chân dung riêng cùng kể câu chuyện về văn hóa làm việc của cả nhóm.`,
     },
     deliverable: {
       en: {
-        lead: "Deliverables",
+        lead: "A Photography Series",
         groups: [
           {
-            title: "Portraits",
-            items: ["11 Close-up Profiles", "11 Full-body Portraits with Set Design"],
+            "title": "Individual Portraits",
+            "items": [
+              "11 Close-up Profiles",
+              "11 Full-body Portraits with Bespoke Set Design"
+            ]
           },
           {
-            title: "Team & Culture",
-            items: ["3 Full-Team Assets", "1 Co-Founder Feature", "4 Departmental Portraits (PM, Production, Media, Graphic Design)"],
-          },
+            "title": "Team & Culture",
+            "items": [
+              "03 Full-team Photography Assets",
+              "01 Co-founder Feature",
+              "04 Departmental Portraits — Project Management, Production, Media and Graphic Design."
+            ]
+          }
         ],
       },
-      vi: {
-        lead: "41 ảnh, gồm",
-        groups: [
-          {
-            title: "Cá nhân",
-            items: ["Close-up profile: 11 ảnh", "Full-shot + thiết kế set: 11 ảnh"],
-          },
-          {
-            title: "Nhóm",
-            items: [
-              "Cả team: 3 ảnh",
-              "Co-founders: 1 ảnh",
-              "Team PM: 1 ảnh",
-              "Team production design: 1 ảnh",
-              "Team media: 1 ảnh",
-              "Team graphic design: 1 ảnh",
-            ],
-          },
-        ],
-      },
+      vi: { lead: "11 chân dung cận cảnh, 11 chân dung toàn thân, 3 ảnh tập thể, 1 ảnh các đồng sáng lập và 4 ảnh phòng ban.", groups: [] },
+    },
+    credits: `Creative Director: Kai Nguyen
+Producer: Hồng Khang
+Art & Set Design: Vian Nguyen
+Photography: Lộc Huỳnh
+Stylist: Kim Sang Yoo
+Hair: Thiện Nguyễn`,
+    frameRatios: {
+      "cover.jpg": "1699 / 1519",
+      "detail-01.jpg": "1699 / 1519",
+      "detail-02.mp4": "864 / 1080",
+      "detail-03.jpg": "1620 / 2025",
+      "detail-04.jpg": "1620 / 2025",
+      "detail-05.jpg": "1620 / 2025",
+      "detail-06.jpg": "1620 / 2025",
+      "detail-07.jpg": "1620 / 2025",
+      "detail-08.jpg": "1620 / 2025",
+      "detail-09.jpg": "1620 / 2025",
+      "detail-10.jpg": "1620 / 2025",
+      "detail-11.jpg": "1620 / 2025",
+      "detail-12.jpg": "1620 / 2025",
+      "detail-13.jpg": "1620 / 2025",
+      "detail-14.jpg": "1620 / 2025",
+      "detail-15.jpg": "1620 / 2025",
+      "detail-16.jpg": "1620 / 2025",
+      "detail-17.mp4": "720 / 960",
     },
     coverPath: "assets/projects/invisible-space-studio/cover.jpg",
     coverWebpPath: "assets/projects/invisible-space-studio/cover.webp",
@@ -1414,48 +1737,60 @@ Vai trò của tôi trải dài từ creative toàn phần đến art direction 
     slug: "an-mien",
     name: "An Miên Cafe",
     client: "An Miên Cafe",
-    category: { vi: "Ra mắt sản phẩm mới", en: "New product launch" },
-    technology: "Set Design, Art Direction, Visual Storytelling",
     year: 2025,
-    summary: {
-      en: "Set design direction for a new product launch rooted in Peace & Stillness.",
-      vi: "Dẫn dắt set design cho chiến dịch ra mắt sản phẩm mới với tinh thần Peace & Stillness.",
-    },
-    objective: {
-      en: "New Product Launch",
-      vi: "Ra mắt sản phẩm mới",
-    },
+    industry: { en: "Food & Beverage", vi: "Ẩm thực và đồ uống" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Photography", vi: "Nhiếp ảnh" },
+    technology: "Set Design",
+    objective: { en: "New Product Launch", vi: "Ra mắt sản phẩm mới" },
     scopeOfWork: {
-      en: ["Lead Set Design"],
-      vi: ["Lead Set Design"],
+      en: ["Set Design"],
+      vi: ["Thiết kế bối cảnh"],
     },
     description: {
-      en: `Continuing the evolution of the **An Miên** brand identity, I led the set design for a launch centered on the core philosophy of "Peace & Stillness." Inspired by the brand’s iconography, the harmony between hand and leaf, the creative direction focuses on the equilibrium between humanity and the natural world.
+      en: `**Situation**
+Building on the existing visual identity of An Miên, the campaign continues to explore the brand’s core philosophy of peace and stillness, inspired by its signature hand-and-leaf symbol representing the balance between humanity and nature.
+The challenge: introduce a brighter, fresher visual direction while preserving the calm, organic and understated character that defines the brand.
 
-The visual strategy elevates raw ingredients (seeds, fruits, herbs, and coffee) as the focal point of each composition. Moving toward **"Luminous Naturalism,"** this campaign becomes a brighter, more radiant evolution of previous work while maintaining a grounded, organic soul. Every set was engineered with **minimalist precision**, utilizing monochromatic backgrounds and intentional prop placement to create a sophisticated negative space tailored for premium typographic overlays.`,
-      vi: `Tiếp nối quá trình phát triển nhận diện của **An Miên**, tôi đảm nhiệm vai trò dẫn dắt set design cho chiến dịch ra mắt sản phẩm mới, xoay quanh triết lý cốt lõi "Peace & Stillness." Lấy cảm hứng từ hệ biểu tượng của thương hiệu - sự hài hòa giữa bàn tay và chiếc lá - định hướng sáng tạo tập trung vào trạng thái cân bằng giữa con người và tự nhiên.
-
-Chiến lược thị giác tôn vinh nguyên liệu thô (hạt, trái cây, thảo mộc và cà phê) như điểm nhấn chính trong từng bố cục. Hướng tới **"Luminous Naturalism,"** chiến dịch mang sắc độ sáng và rực rỡ hơn so với các giai đoạn trước nhưng vẫn giữ được tinh thần mộc, hữu cơ. Mỗi set được thiết kế với **minimalist precision**, sử dụng phông nền đơn sắc và đạo cụ đặt có chủ đích để tạo khoảng thở thị giác tinh tế, phù hợp cho lớp typography cao cấp.`,
+**Idea — Luminous Naturalism**
+We built the visual direction around the natural beauty of the ingredients, allowing seeds, fruits, herbs and coffee to tell the story behind each beverage.
+Through nature-inspired backgrounds, soft lighting and carefully arranged props, we developed a minimalist set design that highlights the distinct qualities of each product. Clean compositions and intentional negative space keep the product at the centre while allowing room for typography.
+Rather than reinventing the brand’s aesthetic, we refined its existing visual language through a brighter palette and a lighter atmosphere.
+The result is a natural evolution of An Miên’s visual identity — brighter in expression, refined in composition, yet grounded in the same spirit of peace and stillness.`,
+      vi: `Từ nhận diện sẵn có của An Miên, chúng tôi đưa hạt, trái cây, thảo mộc và cà phê vào từng bối cảnh. Ánh sáng mềm gợi cảm giác tự nhiên, để người xem nhận ra nguyên liệu đặc trưng của mỗi thức uống.`,
     },
     deliverable: {
       en: {
-        lead: "Deliverables",
+        lead: "",
         groups: [
           {
-            title: "Set design production",
-            items: ["Conceptualized and built 9 distinct environments for 9 signature products."],
-          },
+            "title": "",
+            "items": [
+              "Lead Set Design — Concept development, material selection, prop styling and spatial composition.",
+              "Set Design Production — Designed and built 09 bespoke set environments for 09 signature beverages."
+            ]
+          }
         ],
       },
-      vi: {
-        lead: "Deliverables",
-        groups: [
-          {
-            title: "Sản xuất set design",
-            items: ["Lên ý tưởng và dựng 9 bối cảnh khác nhau cho 9 sản phẩm signature."],
-          },
-        ],
-      },
+      vi: { lead: "Phụ trách thiết kế và thi công 9 bối cảnh cho 9 món đồ uống.", groups: [] },
+    },
+    credits: `Creative Director: Kai Nguyễn
+Art Director & Producer: Nguyễn Thuỳ Trang
+Set Design: Vian Nguyen
+Photography: Lộc Huỳnh
+Lighting: Hải Nom`,
+    frameRatios: {
+      "cover.jpg": "1620 / 2025",
+      "detail-01.jpg": "1620 / 2025",
+      "detail-02.jpg": "1620 / 2025",
+      "detail-03.jpg": "1620 / 2025",
+      "detail-04.jpg": "1620 / 2025",
+      "detail-05.jpg": "1620 / 2025",
+      "detail-06.jpg": "1620 / 2025",
+      "detail-07.jpg": "1620 / 2025",
+      "detail-08.jpg": "1620 / 2025",
+      "detail-09.jpg": "1620 / 2025",
+      "detail-10.mp4": "864 / 1080",
     },
     coverPath: "assets/projects/an-mien/cover.jpg",
     coverWebpPath: "assets/projects/an-mien/cover.webp",
@@ -1477,56 +1812,73 @@ Chiến lược thị giác tôn vinh nguyên liệu thô (hạt, trái cây, th
     slug: "cs-en-runway",
     name: "CS-EN Runway",
     client: "CS-EN",
-    category: { vi: "Runway & thời trang", en: "Runway & fashion showcase" },
-    technology: "Art Assistance, Runway Project Management, Production Planning, Team Leadership",
     year: 2024,
-    summary: {
-      en: "Art assistant and runway project management for the CS-EN 'Emma' showcase at SR Local Pride Runway.",
-      vi: "Art Assistant và quản lý dự án runway cho BST 'Emma' của CS-EN tại SR Local Pride Runway.",
-    },
-    objective: {
-      en: "New Product Launching",
-      vi: "Ra mắt bộ sưu tập mới",
-    },
+    industry: { en: "Fashion", vi: "Thời trang" },
+    category: { en: "Event", vi: "Sự kiện" },
+    technology: "Project Management",
+    objective: { en: "New Product Launch", vi: "Ra mắt sản phẩm mới" },
+    concept: "Emma — Em",
     scopeOfWork: {
-      en: ["Runway Project Management", "Production Planning & Team Leadership"],
-      vi: ["Runway Project Management", "Production Planning & Team Leadership"],
+      en: ["Project Management"],
+      vi: ["Quản lý dự án"],
     },
     description: {
-      en: `In collaboration with the fashion house **CS-EN**, I served as the Art Assistant and Runway Project Manager for their showcase at the **SR Local Pride Runway**, hosted by **L'Officiel**. The collection, titled "Emma," is a poignant manifestation of the inner child, a visual dialogue between the innocence of youth and the complexity of early womanhood.
+      en: `**Situation**
+In collaboration with CS-EN, we brought “Emma” to the SR Local Pride Runway, hosted by L’Officiel.
+Built around the idea of “Emma — Em”, the collection gives a voice to the inner child, exploring the scattered thoughts, memories and emotions that unfold from childhood to early womanhood.
+The challenge: translate this deeply personal narrative into a live runway experience that reflects both the emotional complexity of the collection and CS-EN’s creative identity.
 
-The creative direction moves away from traditional runway tropes, focusing instead on the **"Language of Fabric"** to narrate a story of psychological growth. By leveraging CS-EN's expertise in textile manipulation, utilizing raw lace, silk, denim, knitwear, and repurposed metal, we built a visual vocabulary that feels stitched together from memory. Beyond the artistic concept, I was responsible for coordinating the end-to-end production process and managing a multidisciplinary team to ensure the "Emma" narrative translated seamlessly into a live experience.`,
-      vi: `Phối hợp cùng nhà mốt **CS-EN**, tôi đảm nhiệm vai trò Art Assistant và Runway Project Manager cho showcase tại **SR Local Pride Runway**, do **L'Officiel** tổ chức. Bộ sưu tập "Emma" là một biểu đạt giàu cảm xúc về "đứa trẻ bên trong" - cuộc đối thoại thị giác giữa sự hồn nhiên của tuổi trẻ và độ phức hợp của giai đoạn đầu trưởng thành.
-
-Định hướng sáng tạo rời khỏi những mô-típ runway truyền thống, thay vào đó tập trung vào **"Language of Fabric"** để kể câu chuyện về tăng trưởng tâm lý. Tận dụng thế mạnh xử lý chất liệu của CS-EN với ren thô, lụa, denim, knitwear và kim loại tái sử dụng, chúng tôi xây dựng một ngôn ngữ thị giác mang cảm giác được "khâu vá" từ ký ức. Bên cạnh ý tưởng nghệ thuật, tôi chịu trách nhiệm điều phối quy trình sản xuất end-to-end và quản lý đội ngũ đa chuyên môn để bảo đảm câu chuyện "Emma" được chuyển tải mạch lạc trong trải nghiệm trình diễn trực tiếp.`,
+**Idea — The Language of Fabric**
+Rather than telling Emma’s story through conventional fashion language, the collection uses fabric as a medium for personal expression — piecing together memories, desires and emotions through material, texture and styling.
+Building on CS-EN’s strengths in textile manipulation, familiar silhouettes are reimagined through contrasting materials, including lace, silk, denim, knitwear, metal and raw fabrics. Preppy styling meets grunge influences and subtle references to religious attire, creating a visual tension between innocence and rebellion.
+A predominantly blue-and-white palette, complemented by pastel tones from existing fabric stocks, brings these contrasting elements together.
+Beyond the garments, we extended the narrative into the runway experience through choreography, show flow and creative execution, giving Emma a space to step outside her own mind and tell her story.`,
+      vi: `Bộ sưu tập “Emma — Em” của CS-EN kể lại những mảnh ký ức từ tuổi thơ đến khi trưởng thành. Chất liệu vải, sắc xanh trắng và các gam pastel dẫn dắt nhịp trình diễn trên sàn diễn.`,
     },
+    deliverableLabel: { en: "Role & deliverables", vi: "Vai trò và sản phẩm bàn giao" },
     deliverable: {
       en: {
-        lead: "Delivery & Service",
+        lead: "",
         groups: [
           {
-            title: "Runway Project Management",
-            items: ["Oversaw choreography, show flow, and thematic consistency for the live showcase."],
-          },
-          {
-            title: "Production Planning & Team Leadership",
-            items: ["Coordinated the production timeline and led the creative team to ensure high-fidelity execution."],
-          },
+            "title": "",
+            "items": [
+              "Art Assistant & Runway Project Manager",
+              "Creative Development — Supporting the translation of the collection’s narrative into a cohesive runway experience.",
+              "Runway Project Management — Overseeing choreography, show flow and thematic consistency.",
+              "Production Planning & Team Coordination — Managing production timelines and coordinating multidisciplinary teams from preparation to live execution."
+            ]
+          }
         ],
       },
-      vi: {
-        lead: "Delivery & Service",
-        groups: [
-          {
-            title: "Runway Project Management",
-            items: ["Giám sát choreography, show flow và tính nhất quán chủ đề trong buổi trình diễn trực tiếp."],
-          },
-          {
-            title: "Production Planning & Team Leadership",
-            items: ["Điều phối timeline sản xuất và dẫn dắt đội ngũ sáng tạo để bảo đảm chất lượng triển khai cao."],
-          },
-        ],
-      },
+      vi: { lead: "Hỗ trợ mỹ thuật, quản lý sàn diễn, điều phối chuyển động, tiến độ sản xuất và các nhóm thực hiện.", groups: [] },
+    },
+    credits: `Creative Director: Trang Nguyễn
+Art Director: Kai Nguyen
+Project Manager: Vian Nguyễn
+Make up Artist: Luna
+Models: Tú, Thư, Wi, Lyly, Nick, Long, Trâm, Uyên, Rosa
+Assistant: KIm Sang Woo, Hà
+Photo: Chương Phạm, Dũng Nguyễn`,
+    frameRatios: {
+      "cover.jpg": "2048 / 1366",
+      "detail-01.jpg": "2048 / 1365",
+      "detail-02.jpg": "1080 / 1346",
+      "detail-03.jpg": "1080 / 1346",
+      "detail-04.jpg": "1080 / 1349",
+      "detail-05.jpg": "1080 / 1346",
+      "detail-06.jpg": "1365 / 2048",
+      "detail-07.jpeg": "1080 / 1351",
+      "detail-08.jpeg": "1080 / 1351",
+      "detail-09.jpg": "1365 / 2048",
+      "detail-10.jpg": "1366 / 2048",
+      "detail-11.jpg": "1366 / 2048",
+      "detail-12.jpg": "1366 / 2048",
+      "detail-13.jpg": "1365 / 2048",
+      "detail-14.jpg": "2048 / 1365",
+      "detail-15.mp4": "1080 / 1920",
+      "detail-16.jpg": "2048 / 1365",
+      "detail-17.jpg": "1080 / 1350",
     },
     coverPath: "assets/projects/cs-en-runway/cover.jpg",
     coverWebpPath: "assets/projects/cs-en-runway/cover.webp",
@@ -1555,16 +1907,80 @@ The creative direction moves away from traditional runway tropes, focusing inste
     slug: "ep-phe",
     name: "Ép Phê",
     client: "Ép Phê",
-    category: { vi: "", en: "" },
-    technology: "",
     year: 2024,
-    summary: { en: "", vi: "" },
-    objective: { en: "", vi: "" },
-    scopeOfWork: { en: [], vi: [] },
-    description: { en: "", vi: "" },
+    industry: { en: "Food & Beverage", vi: "Ẩm thực và đồ uống" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Photography, Motion Graphic", vi: "Nhiếp ảnh, Đồ họa chuyển động" },
+    technology: "Assistant Art Direction, Project Management",
+    objective: { en: "New Product Launch", vi: "Ra mắt sản phẩm mới" },
+    concept: "Satisfactionnnnnnnn",
+    scopeOfWork: {
+      en: ["Assistant Art Direction","Project Management"],
+      vi: ["Hỗ trợ chỉ đạo nghệ thuật","Quản lý dự án"],
+    },
+    description: {
+      en: `**Situation**
+Rooted in Vietnamese culture and situated in New York, Ép Phê brings together nostalgia, community and the simple joy of a good cup of coffee. The brand embraces its cultural heritage through a fresh, playful and welcoming personality.
+The challenge: translate this distinctive brand character into a visual world that captures the boldness of its flavours, the warmth of its community and its childlike sense of wonder.
+
+**Idea — A Punch in the Face**
+We built the visual direction around the feeling of punchy satisfaction, drawing inspiration from the bold visual impact of Japanese commercials and the community-driven spirit of New York.
+Saturated colours, playful compositions and high-contrast lighting became the foundations of the visual language. Warm accents and subtle grain introduced depth and a sense of nostalgia, balancing theatrical energy with everyday authenticity.
+Rather than showcasing brand assets in isolation, we placed them within a social context. Loosely staged interactions, expressive gestures and subtle references to Vietnamese culture brought the brand’s personality to life.
+The result is a visual world that bridges Vietnamese nostalgia and New York energy — fresh, stimulating, communal and unapologetically fun.
+
+**Role & scope of work — Animator · Art Assistant · Producer**
+- Animation — Supporting the brand’s playful visual language through motion.
+- Art Direction Assistance — Supporting visual development, composition, prop styling and on-set execution.
+- Production Management — Coordinating production timelines and managing the preparation of physical brand assets and packaging for the shoot.`,
+      vi: `Chúng tôi kết hợp sức hút thị giác của quảng cáo Nhật Bản với tinh thần cộng đồng của New York để diễn tả cảm giác sảng khoái của Ép Phê. Màu sắc bão hòa và bố cục vui nhộn đưa bao bì vào những tình huống đời thường.`,
+    },
     deliverable: {
-      en: { lead: "", groups: [] },
-      vi: { lead: "", groups: [] },
+      en: {
+        lead: "Brand Photography & Portfolio Showcase",
+        groups: [
+          {
+            "title": "",
+            "items": [
+              "16 Brand Photography Assets, including 04 Hero Visuals (estimated).",
+              "03 Social Media Posts.",
+              "Physical Brand Assets for Photography",
+              "Branded packaging, paper cups and cup sleeves.",
+              "Flags, stickers, business cards, loyalty punch cards and coasters."
+            ]
+          }
+        ],
+      },
+      vi: { lead: "Khoảng 16 ảnh thương hiệu, gồm 4 ảnh chủ đạo, cùng 3 bài đăng mạng xã hội. Chuẩn bị bao bì và vật phẩm, hỗ trợ mỹ thuật, hoạt họa và điều phối sản xuất.", groups: [] },
+    },
+    credits: `Graphic Team:
+Creative Director: Tú Lê
+Graphic Designer: Tú Lê
+Brand Strategist: Kai Nguyễn
+Animation: Vian Nguyen
+
+Documentation Team:
+Photographer: Lộc Huỳnh
+Art + Product Stylist: Kai Ngu
+Talents: Rob, Leandro Marcelino, Hồng Khang, Tú Lê, Nguyễn Thuỳ Trang
+Producer: Khôi Nguyễn, Vian Nguyễn
+Location: Quekaarem`,
+    frameRatios: {
+      "cover.jpg": "1350 / 1080",
+      "detail-01.mp4": "1920 / 3412",
+      "detail-02.jpg": "1080 / 1350",
+      "detail-03.jpg": "1350 / 884",
+      "detail-04.jpg": "1350 / 1080",
+      "detail-05.jpg": "1080 / 1350",
+      "detail-06.jpg": "1080 / 1350",
+      "detail-07.jpg": "1350 / 1080",
+      "detail-08.jpg": "1080 / 1350",
+      "detail-09.jpg": "1080 / 1350",
+      "detail-10.jpg": "1350 / 1080",
+      "detail-11.jpg": "1080 / 1350",
+      "detail-12.jpg": "1350 / 1080",
+      "detail-13.jpg": "1080 / 1094",
+      "detail-14.mp4": "1920 / 1920",
     },
     coverPath: "assets/projects/ep-phe/cover.jpg",
     coverWebpPath: "assets/projects/ep-phe/cover.webp",
@@ -1590,16 +2006,72 @@ The creative direction moves away from traditional runway tropes, focusing inste
     slug: "g-g-g",
     name: "G.G.G",
     client: "G.G.G",
-    category: { vi: "", en: "" },
-    technology: "",
     year: 2024,
-    summary: { en: "", vi: "" },
-    objective: { en: "", vi: "" },
-    scopeOfWork: { en: [], vi: [] },
-    description: { en: "", vi: "" },
+    industry: { en: "Beauty", vi: "Làm đẹp" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Photography", vi: "Nhiếp ảnh" },
+    technology: "Assistant Art Direction, Set Design",
+    objective: { en: "New Product Launch", vi: "Ra mắt sản phẩm mới" },
+    concept: "Magical Serum City",
+    scopeOfWork: {
+      en: ["Assistant Art Direction","Set Design"],
+      vi: ["Hỗ trợ chỉ đạo nghệ thuật","Thiết kế bối cảnh"],
+    },
+    description: {
+      en: `**Situation**
+G.G.G set out to refresh its packaging design, a skincare collection built around the combination of natural ingredients and cutting-edge technology.
+The challenge: introduce the new packaging through a distinctive visual language that communicates the science behind the products while maintaining the brand’s fresh, playful and approachable personality.
+
+**Idea — Magical Serum City**
+We built the visual direction around the intersection of nature and science, translating the qualities of each serum into a playful yet refined beauty aesthetic.
+Through product-focused compositions, texture studies and expressive talent photography, we explored different ways to communicate the collection’s ingredients, formulations and everyday application.
+Each serum was given its own visual expression while maintaining a cohesive aesthetic across the collection. From detailed packshots to joyful human interactions, the campaign balances product clarity with a sense of discovery and personality.
+The result is a visual world that makes skincare science feel more approachable — fresh, expressive and playful, while keeping the new packaging at the centre of the campaign.`,
+      vi: `Để giới thiệu bao bì mới của G.G.G, chúng tôi hình dung một thành phố thu nhỏ nơi thiên nhiên và khoa học gặp nhau. Màu sắc, biểu cảm và ảnh cận chất serum giúp phân biệt ba phiên bản.`,
+    },
     deliverable: {
-      en: { lead: "", groups: [] },
-      vi: { lead: "", groups: [] },
+      en: {
+        lead: "A Series of Brand Photography Assets",
+        groups: [
+          {
+            "title": "",
+            "items": [
+              "05 Key Visuals — Two visual concepts featuring the full collection and individual serum products.",
+              "04 Talent Photography Assets — Product application and joyful interactions.",
+              "03 Hand Model Photography Assets — Product interaction and texture demonstration.",
+              "04 Serum Texture Assets — Close-up imagery highlighting individual formulations.",
+              "09 Product Packshots — Dedicated product photography showcasing the new packaging across three serum variants."
+            ]
+          }
+        ],
+      },
+      vi: { lead: "5 hình ảnh chủ đạo, 4 ảnh người mẫu, 3 ảnh mẫu tay và 4 ảnh cận kết cấu serum.", groups: [] },
+    },
+    credits: `Creative Director: Kai Nguyễn
+Art Director: Nguyễn Thuỳ Trang
+Photographer: Lộc Huỳnh
+Photography Assistant: Hải Nom
+Producer: Khôi Nguyễn
+Set Designer: Vian Nguyễn
+Production Assistant: Thế Anh Nguyễn
+
+Make up Artist: Tran Khanh
+Styling: Nguyễn Thuỳ Trang`,
+    frameRatios: {
+      "cover.jpg": "1350 / 2026",
+      "detail-01.jpg": "1350 / 2026",
+      "detail-02.jpg": "1350 / 2026",
+      "detail-03.jpg": "1350 / 2026",
+      "detail-04.jpg": "1350 / 2026",
+      "detail-05.jpg": "1350 / 2026",
+      "detail-06.jpg": "1350 / 2026",
+      "detail-07.jpg": "1350 / 2026",
+      "detail-08.jpg": "1350 / 2026",
+      "detail-09.jpg": "1350 / 2026",
+      "detail-10.jpg": "1350 / 2026",
+      "detail-11.jpg": "595 / 842",
+      "detail-12.jpg": "2050 / 1350",
+      "detail-13.jpg": "2050 / 1350",
     },
     coverPath: "assets/projects/g-g-g/cover.jpg",
     coverWebpPath: "assets/projects/g-g-g/cover.webp",
@@ -1624,16 +2096,83 @@ The creative direction moves away from traditional runway tropes, focusing inste
     slug: "maison-marou",
     name: "Maison Marou",
     client: "Maison Marou",
-    category: { vi: "", en: "" },
-    technology: "",
     year: 2024,
-    summary: { en: "", vi: "" },
-    objective: { en: "", vi: "" },
-    scopeOfWork: { en: [], vi: [] },
-    description: { en: "", vi: "" },
+    industry: { en: "FMCG", vi: "Hàng tiêu dùng nhanh" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Photography, Video Production", vi: "Nhiếp ảnh, Sản xuất video" },
+    technology: "Assistant Art Direction, Set Design",
+    objective: { en: "New Product Launch", vi: "Ra mắt sản phẩm mới" },
+    concept: "Tropical Delights",
+    scopeOfWork: {
+      en: ["Assistant Art Direction","Set Design"],
+      vi: ["Hỗ trợ chỉ đạo nghệ thuật","Thiết kế bối cảnh"],
+    },
+    description: {
+      en: `**Situation**
+Rooted in Vietnamese cacao and local craftsmanship, Maison Marou celebrates the richness of Vietnam through chocolate. With the introduction of Tropical Delights, a new collection of dried tropical fruits coated in dark chocolate, the brand brings together familiar local flavours and its signature chocolate-making expertise.
+The challenge was to introduce the new product line through a youthful and playful visual narrative while staying true to Maison Marou’s appreciation for Vietnamese ingredients, culture and craftsmanship.
+
+**Idea**
+Rather than telling a story to sell the product, we set out to tell the story of the product itself.
+Taking inspiration from the journey of Vietnamese cacao and carefully selected tropical fruits, we developed a product-centric visual approach that celebrates the ingredients, craftsmanship and joy behind every bite.
+The visual language brings together Vietnamese cultural references, whimsical compositions and contemporary lifestyle photography. Everyday objects, vibrant colours and unexpected handcrafted props introduce a sense of humour and youthful energy.
+From playful, ingredient-inspired portraits to intimate moments of everyday indulgence, the imagery balances the richness of the product with the lightheartedness of the experience. Warm lighting and considered compositions allow the colourful packaging and natural textures to take centre stage.
+The result is a visual narrative that feels distinctly Vietnamese, contemporary and delightfully unconventional — making chocolate not only something to savour, but something to experience.
+
+**Role & scope of work — Art Assistant — Set Design**
+- Visual Development — Supporting the translation of the campaign concept into product and lifestyle photography.
+- Set Design & Prop Development — Contributing to the creation of playful, ingredient-inspired props and shooting environments.
+- On-set Execution — Supporting set preparation, styling and visual consistency throughout the photoshoot.`,
+      vi: `Tropical Delights kết hợp trái cây nhiệt đới sấy với chocolate đen từ cacao Việt Nam. Chúng tôi theo dấu từng nguyên liệu, từ màu sắc và kết cấu tự nhiên đến khoảnh khắc thưởng thức trong đời sống hằng ngày.`,
+    },
     deliverable: {
-      en: { lead: "", groups: [] },
-      vi: { lead: "", groups: [] },
+      en: {
+        lead: "",
+        groups: [
+          {
+            "title": "",
+            "items": [
+              "Product Photography — A visual series highlighting natural ingredients, craftsmanship and product quality.",
+              "Lifestyle Photography — A series capturing Tropical Delights within relatable, everyday moments."
+            ]
+          }
+        ],
+      },
+      vi: { lead: "Hỗ trợ mỹ thuật và thiết kế bối cảnh cho bộ ảnh sản phẩm và phong cách sống.", groups: [] },
+    },
+    credits: `Creative Director: Kai Nguyễn
+Art Director: Nguyễn Thuỳ Trang
+Photographer: Lộc Huỳnh
+Producer: Khôi Nguyễn
+Set Designer: Vian Nguyễn
+Production Assistant: Thế Anh Nguyễn, Nguyễn Phước Hiếu
+Lighting Director: Hải Nom
+
+Make up Artist: Tran Khanh
+Styling: Nguyễn Thuỳ Trang, Kai Nguyễn
+Talents: Kai Nguyễn, Monica Nguyễn, Khôi Nguyễn,Tú Lê, bé Khánh`,
+    frameRatios: {
+      "cover.jpg": "1080 / 1350",
+      "detail-01.jpg": "1080 / 1620",
+      "detail-02.jpg": "1080 / 1620",
+      "detail-03.jpg": "1080 / 1620",
+      "detail-04.jpg": "1080 / 1620",
+      "detail-05.jpg": "1080 / 1610",
+      "detail-06.jpg": "1080 / 1610",
+      "detail-07.jpg": "1080 / 1620",
+      "detail-08.jpg": "1080 / 1610",
+      "detail-09.jpg": "1080 / 1350",
+      "detail-10.mp4": "1080 / 1920",
+      "detail-11.jpg": "1080 / 1350",
+      "detail-12.jpg": "1080 / 1350",
+      "detail-13.jpg": "1080 / 1722",
+      "detail-14.jpg": "1080 / 1350",
+      "detail-15.jpg": "1080 / 1722",
+      "detail-16.jpg": "1080 / 1350",
+      "detail-17.jpg": "1080 / 1350",
+      "detail-18.jpg": "1080 / 1350",
+      "detail-19.mp4": "1080 / 1920",
+      "detail-20.jpg": "1080 / 1350",
     },
     coverPath: "assets/projects/maison-marou/cover.jpg",
     coverWebpPath: "assets/projects/maison-marou/cover.webp",
@@ -1664,17 +2203,49 @@ The creative direction moves away from traditional runway tropes, focusing inste
   {
     slug: "naomi-cover",
     name: "Naomi Cover",
-    client: "Naomi",
-    category: { vi: "", en: "" },
-    technology: "",
+    client: "Naomi Roestel",
     year: 2024,
-    summary: { en: "", vi: "" },
-    objective: { en: "", vi: "" },
-    scopeOfWork: { en: [], vi: [] },
-    description: { en: "", vi: "" },
+    industry: { en: "Creative Service", vi: "Dịch vụ sáng tạo" },
+    category: { en: "Digital, Campaign", vi: "Kỹ thuật số, Chiến dịch" },
+    formats: { en: "Photography", vi: "Nhiếp ảnh" },
+    technology: "Assistant Art Direction",
+    objective: { en: "New Album Launch", vi: "Ra mắt album mới" },
+    concept: "Between Memory and Longing",
+    scopeOfWork: {
+      en: ["Assistant Art Direction"],
+      vi: ["Hỗ trợ chỉ đạo nghệ thuật"],
+    },
+    description: {
+      en: `**Situation**
+For the cover artwork of Naomi Roestel’s “Sweet’N Low”, the project set out to translate the emotional landscape of the song into a visual expression.
+Exploring themes of longing, nostalgia and emotional vulnerability, the song moves between the desire for connection and the solitude of waiting.
+The challenge: capture these intangible emotions through a single image that feels intimate, dreamlike and emotionally resonant.
+
+**Idea — Between Memory and Longing**
+We built the visual direction around the blurred boundaries between memory, desire and reality.
+The human body becomes the central medium of expression. Fluid gestures, translucent fabrics and expressive posing create a sense of movement suspended in time, reflecting the emotional uncertainty within the lyrics.
+Layers of electric blue, violet and warm amber lighting wash over the figure, creating a contrast between emotional warmth and isolation. Soft focus and diffused highlights blur the physical form, giving the imagery an almost intangible, dreamlike quality.
+The result is a visual expression that balances intimacy with distance, tenderness with tension — capturing the quiet beauty of longing and the fragility of human connection.
+
+**Role & scope of work**
+Art & Production Assistant — Supporting visual development and photographic execution.`,
+      vi: `Bìa “Sweet’N Low” của Naomi Roestel gợi cảm giác chênh vênh giữa ký ức và khao khát. Lớp vải mỏng, chuyển động cơ thể và ánh sáng xanh điện, tím, hổ phách tạo nên một hình ảnh mơ hồ như trong ký ức.`,
+    },
     deliverable: {
-      en: { lead: "", groups: [] },
-      vi: { lead: "", groups: [] },
+      en: {
+        lead: "01 Cover Artwork — Visual identity for Naomi Roestel’s “Sweet’N Low” release.",
+        groups: [],
+      },
+      vi: { lead: "Hỗ trợ mỹ thuật và sản xuất cho 1 thiết kế bìa.", groups: [] },
+    },
+    credits: `Photographer:  Kai Nguyễn
+Photo Producer: Lộc Huỳnh
+Assistant: Vian Nguyen`,
+    frameRatios: {
+      "cover.jpg": "2400 / 3600",
+      "detail-01.jpg": "2400 / 3000",
+      "detail-02.jpg": "2400 / 3600",
+      "detail-03.jpg": "2400 / 3600",
     },
     coverPath: "assets/projects/naomi-cover/cover.jpg",
     coverWebpPath: "assets/projects/naomi-cover/cover.webp",
@@ -1687,18 +2258,81 @@ The creative direction moves away from traditional runway tropes, focusing inste
   },
   {
     slug: "nimai",
-    name: "Nimai",
-    client: "Nimai",
-    category: { vi: "", en: "" },
-    technology: "",
+    name: "Nïmaï — Muse de Mai",
+    client: "Nïmaï — Muse de Mai",
     year: 2024,
-    summary: { en: "", vi: "" },
-    objective: { en: "", vi: "" },
-    scopeOfWork: { en: [], vi: [] },
-    description: { en: "", vi: "" },
+    industry: { en: "Beauty", vi: "Làm đẹp" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Photography, Video Production", vi: "Nhiếp ảnh, Sản xuất video" },
+    technology: "Assistant Art Direction, Set Design",
+    objective: { en: "New Product Launch", vi: "Ra mắt sản phẩm mới" },
+    concept: "Inner Light",
+    scopeOfWork: {
+      en: ["Assistant Art Direction","Set Design"],
+      vi: ["Hỗ trợ chỉ đạo nghệ thuật","Thiết kế bối cảnh"],
+    },
+    description: {
+      en: `**Situation**
+Founded by Thao Nhi Le in 2024, Nïmaï brings together French artisanal perfumery and a philosophy of self-discovery, individuality and freedom of expression. With the launch of Muse de Mai, the brand set out to introduce fragrance as something more personal than a beauty product — an expression of identity.
+The challenge: translate the complexity of the fragrance and the brand’s philosophy into a distinctive visual narrative that feels intimate, expressive and sophisticated.
+
+**Idea — Inner Light**
+We built the visual direction around the concept of “Inner Light”, drawing a parallel between the discovery of a fragrance and the discovery of oneself.
+The creative narrative gradually reveals the different layers of Muse de Mai, from the delicate floral notes of Rose Centifolia, iris and jasmine to the warmth and depth of pink pepper, sandalwood and moss.
+Rather than simply showcasing the perfume, we explored its character through layers of light, botanical elements, textures and visual transitions. Featuring Thao Nhi Le, the campaign brings a personal expression to the brand’s philosophy of confidence and individuality.
+The result is a sensory visual world that bridges fragrance and self-expression — delicate yet confident, intimate yet full of discovery.`,
+      vi: `Với Muse de Mai, chúng tôi kể câu chuyện khám phá bản thân qua từng tầng hương. Hình ảnh Thảo Nhi Lê và những thay đổi của ánh sáng lần lượt hé lộ các sắc thái của nước hoa.`,
+    },
     deliverable: {
-      en: { lead: "", groups: [] },
-      vi: { lead: "", groups: [] },
+      en: {
+        lead: "",
+        groups: [
+          {
+            "title": "",
+            "items": [
+              "Product Launch Campaign Visuals — Translating the fragrance’s complexity and character into a cohesive visual language.",
+              "Brand & Talent Visuals — Featuring Thao Nhi Le as the embodiment of the brand’s philosophy.",
+              "Campaign Teaser Videos — Short-form visual narratives introducing Muse de Mai and building anticipation for the launch."
+            ]
+          }
+        ],
+      },
+      vi: { lead: "Hình ảnh ra mắt sản phẩm, bộ ảnh thương hiệu cùng Thảo Nhi Lê và video giới thiệu chiến dịch.", groups: [] },
+    },
+    credits: `Creative Director: Kai Nguyễn
+Art Director: Nguyễn Thuỳ Trang
+Producer: Khôi Nguyễn
+
+PHOTOGRAPHY:
+Photographer: Lộc Huỳnh
+Photography Assistant: Hải Nom
+Set Designer: Vian Nguyễn
+
+VIDEO:
+Director: Trí Trương
+1st AD: Thế Anh Nguyễn
+DOP: Minh Phan
+Set Design: Kai Nguyễn, Mia Phung
+Rental House: HD Equipment
+
+Make up Artist: Đặng Trí Viễn
+Hair Stylist: Gill Nguyễn
+Styling: Nguyễn Thuỳ Trang`,
+    frameRatios: {
+      "cover.jpg": "1080 / 1350",
+      "detail-01.jpg": "1080 / 1610",
+      "detail-02.jpg": "1080 / 1350",
+      "detail-03.jpg": "1080 / 1350",
+      "detail-04.jpg": "1080 / 1350",
+      "detail-05.jpg": "1933 / 1080",
+      "detail-06.jpg": "1080 / 1350",
+      "detail-07.jpg": "1080 / 1350",
+      "detail-08.jpg": "1610 / 1080",
+      "detail-09.jpg": "1080 / 1350",
+      "detail-10.jpg": "1080 / 1610",
+      "detail-11.jpg": "1080 / 1610",
+      "detail-12.mp4": "1080 / 1920",
+      "detail-13.jpg": "1080 / 1610",
     },
     coverPath: "assets/projects/nimai/cover.jpg",
     coverWebpPath: "assets/projects/nimai/cover.webp",
@@ -1723,16 +2357,69 @@ The creative direction moves away from traditional runway tropes, focusing inste
     slug: "tao-tao",
     name: "Táo Tào",
     client: "Táo Tào",
-    category: { vi: "", en: "" },
-    technology: "",
     year: 2024,
-    summary: { en: "", vi: "" },
-    objective: { en: "", vi: "" },
-    scopeOfWork: { en: [], vi: [] },
-    description: { en: "", vi: "" },
+    industry: { en: "Food & Beverage", vi: "Ẩm thực và đồ uống" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Photography, Video Production, Production Design", vi: "Nhiếp ảnh, Sản xuất video, Thiết kế mỹ thuật" },
+    technology: "Set Design, Assistant Art Direction",
+    objective: { en: "Seasonal New Product Launch", vi: "Ra mắt sản phẩm mới theo mùa" },
+    concept: "Togetherness",
+    scopeOfWork: {
+      en: ["Set Design","Assistant Art Direction"],
+      vi: ["Thiết kế bối cảnh","Hỗ trợ chỉ đạo nghệ thuật"],
+    },
+    description: {
+      en: `**Situation**
+Rooted in Chinese culinary culture, Táo Tào set out to evolve beyond its identity as a dessert destination, becoming an everyday gathering place for younger generations, families and local food enthusiasts.
+With the Mid-Autumn Festival as a starting point, the challenge was to strengthen the brand’s visual identity, broaden the appeal of its savoury and sweet menus, and build a stronger sense of community that encourages customers to return.
+
+**Idea — Togetherness**
+We built the creative direction around the spirit of togetherness, drawing from the communal traditions of Chinese dining and the nostalgic warmth of the Mid-Autumn Festival.
+Rather than approaching tradition through familiar festive imagery, we developed a whimsical visual language that feels young, fun and playful. Eclectic compositions, expressive food styling and unexpected visual details bring a contemporary energy to the brand while retaining its cultural character.
+From product photography to spatial imagery and brand films, each touchpoint celebrates the simple joy of sharing good food and spending time together.
+The result is a cohesive visual world that bridges nostalgia and contemporary dining culture — positioning Táo Tào not just as a place to eat, but as a place to belong.`,
+      vi: `Lấy cảm hứng từ bữa ăn quây quần của người Hoa dịp Trung thu, chúng tôi đưa các món mặn và ngọt của Táo Tào vào những cảnh gặp gỡ vui nhộn giữa bạn bè và gia đình.`,
+    },
     deliverable: {
-      en: { lead: "", groups: [] },
-      vi: { lead: "", groups: [] },
+      en: {
+        lead: "",
+        groups: [
+          {
+            "title": "",
+            "items": [
+              "Brand & Product Photography — A comprehensive photography series covering the full savoury and dessert menus, signature beverages and restaurant ambience.",
+              "04 Brand Films — A series of short-form videos expressing the brand’s values through whimsical, playful visual storytelling."
+            ]
+          }
+        ],
+      },
+      vi: { lead: "Bộ ảnh thương hiệu, sản phẩm và 4 phim ngắn.", groups: [] },
+    },
+    credits: `Creative Director: Tomas Tran & MK Nguyen
+Art Director: Kai Nguyễn, Nguyễn Thuỳ Trang
+Producer: Khôi Nguyễn
+
+PHOTOGRAPHY:
+Photographer: Lộc Huỳnh
+Photography Assistant: Luka Nguyen
+Food Styling: Vian Nguyễn
+
+VIDEO:
+Director: Chương Phạm
+1st AD: Chương Phạm
+DOP: Minh Phan
+Set Design: Vian Nguyễn, Khánh Hà, Hiếu Nguyễn
+Rental House: HD Equipment
+
+Talent: Phong & Long, Như Ý, Nhi, Khôi, Kiệt, Tú & Thư, Cô Lisa, Cô Phương, Tú Lê, Khánh Hà
+Styling: Luka Nguyễn`,
+    frameRatios: {
+      "cover.jpg": "1080 / 1920",
+      "detail-01.mp4": "1080 / 1920",
+      "detail-02.mp4": "1080 / 1920",
+      "detail-03.mp4": "1080 / 1920",
+      "detail-04.mp4": "1080 / 1920",
+      "detail-05.mp4": "1080 / 1920",
     },
     coverPath: "assets/projects/tao-tao/cover.jpg",
     coverWebpPath: "assets/projects/tao-tao/cover.webp",
@@ -1749,16 +2436,64 @@ The creative direction moves away from traditional runway tropes, focusing inste
     slug: "vesou",
     name: "Vesou",
     client: "Vesou",
-    category: { vi: "", en: "" },
-    technology: "",
     year: 2024,
-    summary: { en: "", vi: "" },
-    objective: { en: "", vi: "" },
-    scopeOfWork: { en: [], vi: [] },
-    description: { en: "", vi: "" },
+    industry: { en: "Food & Beverage", vi: "Ẩm thực và đồ uống" },
+    category: { en: "Brand Identity", vi: "Nhận diện thương hiệu" },
+    formats: { en: "Branding", vi: "Xây dựng thương hiệu" },
+    technology: "Project Management",
+    objective: { en: "Brand Identity", vi: "Nhận diện thương hiệu" },
+    concept: "Fractal — Ever-expanding Flavours",
+    scopeOfWork: {
+      en: ["Project Management"],
+      vi: ["Quản lý dự án"],
+    },
+    description: {
+      en: `**Situation**
+Made from simple ingredients yet offering a complex range of flavour profiles, Vesou embodies the unexpected richness of rum.
+In collaboration with Invisible Space, the project set out to develop a brand identity that reflects the philosophy behind the product.
+The challenge: translate the complexity of flavour into a distinctive visual language that balances simplicity with richness, while establishing a recognisable brand identity.
+
+**Idea — Fractal — Ever-expanding Flavours**
+We built the creative direction around the concept of fractals — where complex patterns emerge from simple, repeating structures. This became a visual metaphor for the nature of rum itself, where simple ingredients unfold into layers of flavour and character.
+Through geometric repetition, variation and visual expansion, the concept informed a flexible branding system that allows complexity to grow from a minimal foundation.
+The result is a visual identity that reflects the philosophy behind Vesou — simple at its core, rich in expression and full of possibilities.
+
+**Role & scope of work — Project Management**
+- Timeline Management — Coordinating project milestones, creative development and final delivery.
+- Client Communication — Managing communication, feedback and alignment between the client and the creative team.
+- Presentation Support — Supporting creative presentations and communicating the design rationale behind proposed directions.`,
+      vi: `Từ vài nguyên liệu đơn giản, rượu rum mở ra nhiều tầng hương vị. Chúng tôi dùng các họa tiết hình học lặp lại ở nhiều tỷ lệ để diễn đạt ý tưởng này trong nhận diện Vesou.`,
+    },
     deliverable: {
-      en: { lead: "", groups: [] },
-      vi: { lead: "", groups: [] },
+      en: {
+        lead: "",
+        groups: [
+          {
+            "title": "",
+            "items": [
+              "Brand Identity System — A cohesive visual language built around the concept of fractals.",
+              "Logo System — A consistent and adaptable brand mark system.",
+              "Brand Card Design — Translating the visual identity into physical brand touchpoints."
+            ]
+          }
+        ],
+      },
+      vi: { lead: "Quản lý tiến độ, phối hợp thiết kế và trình bày hệ thống nhận diện, logo và thẻ thương hiệu.", groups: [] },
+    },
+    credits: `Creative Director: Tú Lê
+Project Manager: Vian Nguyen
+Graphic Designer: Khánh Vy, Alex`,
+    frameRatios: {
+      "cover.jpg": "1080 / 1350",
+      "detail-01.jpg": "1080 / 1350",
+      "detail-02.mp4": "1200 / 1500",
+      "detail-03.jpg": "1350 / 1080",
+      "detail-04.jpg": "1350 / 1080",
+      "detail-05.jpg": "1080 / 1350",
+      "detail-06.jpg": "1080 / 1350",
+      "detail-07.jpg": "1079 / 1350",
+      "detail-08.jpg": "1350 / 1080",
+      "detail-09.jpg": "1080 / 1350",
     },
     coverPath: "assets/projects/vesou/cover.jpg",
     coverWebpPath: "assets/projects/vesou/cover.webp",
@@ -1779,16 +2514,64 @@ The creative direction moves away from traditional runway tropes, focusing inste
     slug: "hazeline",
     name: "Hazeline",
     client: "Hazeline",
-    category: { vi: "", en: "" },
-    technology: "",
     year: 2023,
-    summary: { en: "", vi: "" },
-    objective: { en: "", vi: "" },
-    scopeOfWork: { en: [], vi: [] },
-    description: { en: "", vi: "" },
+    industry: { en: "FMCG", vi: "Hàng tiêu dùng nhanh" },
+    category: { en: "Campaign", vi: "Chiến dịch" },
+    formats: { en: "Photography", vi: "Nhiếp ảnh" },
+    technology: "Assistant Art Direction",
+    objective: { en: "New Product Launch", vi: "Ra mắt sản phẩm mới" },
+    concept: "Tạm Biệt Mụn Phiền",
+    scopeOfWork: {
+      en: ["Assistant Art Direction"],
+      vi: ["Hỗ trợ chỉ đạo nghệ thuật"],
+    },
+    description: {
+      en: `**Situation**
+In collaboration with Ogilvy, the campaign set out to introduce Hazeline’s new Tea Tree & Cica facial cleansing gel, connecting its skincare benefits with the everyday experiences of young women.
+The challenge: move beyond functional skincare communication and position facial cleansing as a small moment of self-care that brings joy, confidence and positive energy to everyday life.
+
+**Idea**
+Building on the concept of finding happiness within ourselves, we developed a visual direction that captures the simple pleasure of feeling fresh, clean and comfortable in our own skin.
+Natural gestures, relaxed poses and playful expressions became central to the talent direction, reflecting the spontaneous joy of an everyday skincare ritual. Soft, high-key beauty lighting highlights natural skin textures and product application while maintaining a fresh, youthful aesthetic.
+For the brandbook, we extended this visual language into a system of individual product, ingredient and texture assets. Transparent surfaces, clean backgrounds and diffused lighting bring out the natural qualities of tea tree, cica and the gel formulation.
+The result is a cohesive visual world that balances natural skincare with emotional well-being — fresh, joyful and effortlessly relatable.`,
+      vi: `Trong chiến dịch cùng Ogilvy, chúng tôi ghi lại những cử chỉ và biểu cảm tự nhiên để diễn tả niềm vui khi thấy thoải mái với làn da của mình. Ảnh cận sản phẩm và nguyên liệu bổ sung cho bộ hình thương hiệu.`,
+    },
     deliverable: {
-      en: { lead: "", groups: [] },
-      vi: { lead: "", groups: [] },
+      en: {
+        lead: "",
+        groups: [
+          {
+            "title": "",
+            "items": [
+              "01 Hero Key Visual — Developed for social media, OOH billboards and DOOH advertising.",
+              "Beauty & Talent Photography — Capturing natural expressions, skincare rituals and product application.",
+              "Brandbook Photography Assets — A collection of product packshots, botanical ingredients and gel texture imagery designed for flexible application across brand communications."
+            ]
+          }
+        ],
+      },
+      vi: { lead: "1 hình ảnh chủ đạo cho mạng xã hội và quảng cáo ngoài trời, bộ ảnh làm đẹp và tư liệu hình ảnh cho cẩm nang thương hiệu.", groups: [] },
+    },
+    credits: `AD: Kai Nguyễn
+Assistant AD: Vian Nguyễn
+Producer: Khôi Nguyễn
+Set Designer: Dâu Na team
+Product Photo: Lộc Huỳnh
+Stylist: Kim Sang Woo
+Lighting: Thiết Vũ Team
+Production team: Vỹ, Đan
+
+Make up artist: Viễn Team,
+Talent: Hoàng Hà
+Talent Photo: Khoai team
+Retoucher: Thy`,
+    frameRatios: {
+      "cover.jpg": "1080 / 1350",
+      "detail-01.jpg": "1080 / 1350",
+      "detail-02.jpg": "2400 / 1350",
+      "detail-03.jpg": "1080 / 1350",
+      "detail-04.jpg": "1080 / 1350",
     },
     coverPath: "assets/projects/hazeline/cover.jpg",
     coverWebpPath: "assets/projects/hazeline/cover.webp",
@@ -1803,17 +2586,72 @@ The creative direction moves away from traditional runway tropes, focusing inste
   {
     slug: "now-is-not-the-time",
     name: "\"Now Is Not The Time\" Installation",
-    client: "Personal Installation",
-    category: { vi: "", en: "" },
-    technology: "",
-    year: 2023,
-    summary: { en: "", vi: "" },
-    objective: { en: "", vi: "" },
-    scopeOfWork: { en: [], vi: [] },
-    description: { en: "", vi: "" },
+    client: "X3D Studio",
+    year: 2024,
+    industry: { en: "Film & Audiovisual Production", vi: "Sản xuất phim và nghe nhìn" },
+    category: { en: "Digital, Event", vi: "Kỹ thuật số, Sự kiện" },
+    formats: { en: "Video Production", vi: "Sản xuất video" },
+    technology: "Production Design, Set Design",
+    objective: { en: "Anniversary", vi: "Kỷ niệm" },
+    concept: "“Now Is Not the Time” Exhibition",
+    scopeOfWork: {
+      en: ["Production Design","Set Design"],
+      vi: ["Thiết kế mỹ thuật","Thiết kế bối cảnh"],
+    },
+    description: {
+      en: `**Situation**
+Created for “Now Is Not The Time”, an immersive exhibition commemorating the 100th birth anniversary of Lee Kuan Yew, the project explores a creative vision of Singapore over the next century.
+In collaboration with Refinery Media, the challenge was to translate Singapore’s relationship with nature into an immersive opening show, exploring how emerging technologies can bring new perspectives to familiar cultural and natural symbols.
+
+**Idea — A Future in Bloom**
+We built the visual direction around Singapore’s national flower, the orchid, using it as a starting point to imagine the botanical diversity of the future.
+By combining the colours, forms and characteristics of different orchid varieties, we explored imaginary floral species that exist between nature and digital imagination.
+Through the integration of AI and TouchDesigner, we developed a dynamic visual language around two key motion treatments — Exploding Flowers and Painterly Flowers. Symmetrical compositions, saturated colours and continuous botanical transformations create an evolving landscape that feels both organic and otherworldly.
+The result is an immersive visual experience that celebrates nature as a symbol of peace, growth and renewal, offering an imaginative glimpse into Singapore’s next 100 years.
+
+**Role & scope of work — Art Direction Assistant**
+- Visual Development — Defining the botanical aesthetic, colour direction, compositions and motion references.
+- Motion Team Collaboration — Working closely with motion artists to translate the visual concept into dynamic sequences using AI and TouchDesigner.
+- Art Direction Support — Maintaining visual consistency across the opening show.`,
+      vi: `Trong triển lãm “Now Is Not The Time” của Daniel Arsham, chúng tôi cùng X3D Studio hình dung tương lai của hệ thực vật Singapore. Màu sắc và hình dáng của nhiều giống lan kết hợp thành những đóa hoa mới trong không gian trình chiếu.`,
+    },
     deliverable: {
-      en: { lead: "", groups: [] },
-      vi: { lead: "", groups: [] },
+      en: {
+        lead: "04 VJ Motion Films — On loop",
+        groups: [
+          {
+            "title": "",
+            "items": [
+              "A cohesive series of botanical animations developed for the exhibition’s immersive opening show."
+            ]
+          }
+        ],
+      },
+      vi: { lead: "Hỗ trợ chỉ đạo nghệ thuật cho 4 phim đồ họa chuyển động chiếu lặp trong phần mở màn triển lãm.", groups: [] },
+    },
+    credits: `VP Executive Producer: Myke Brown
+VP Producer: Kim Phương
+VP Coordinator: Tran Pham
+Senior VP Art Director: Lac Hoang
+VP Art Director Assistant : Vian Nguyen
+Art Reseacher: Nguyễn Mai Phương
+VP Technical UE Director: Phước Lê
+VP Technical System Director: Nguyen Vi Bao, Trương Thành Hưng
+VP Technical UE Integrator: Dũng Đào
+VP Technical UE Artist: Phu Khac Nguyen
+VP Technical UE Artist Assistant: Tuấn Phan
+3D Artist:  Son Dao, Nguyễn Đức Anh, Nguyensy Des, Nguyễn Phúc Sang, Xuân Nguyễn
+VP Lighting Lead: Trần Thống
+Motion Graphics Designer: Nguyensy Des
+Motion Graphics Designer: Nguyễn Đức Anh
+VP System Engineering / Technician: Nguyen Qui Trung
+VP System Engineering / Technician: Nguyen Doan Duong`,
+    frameRatios: {
+      "cover.jpg": "206 / 308",
+      "detail-01.mp4": "1920 / 768",
+      "detail-02.jpg": "2400 / 1696",
+      "detail-03.mp4": "1920 / 768",
+      "detail-04.mp4": "1920 / 768",
     },
     coverPath: "assets/projects/now-is-not-the-time/cover.jpg",
     coverWebpPath: "assets/projects/now-is-not-the-time/cover.webp",
@@ -1827,18 +2665,55 @@ The creative direction moves away from traditional runway tropes, focusing inste
   },
   {
     slug: "go-prep-life-saigon",
-    name: "Go PrEp - Life Saigon",
+    name: "Go PrEP — Life Saigon",
     client: "Life Saigon",
-    category: { vi: "", en: "" },
-    technology: "",
-    year: 2021,
-    summary: { en: "", vi: "" },
-    objective: { en: "", vi: "" },
-    scopeOfWork: { en: [], vi: [] },
-    description: { en: "", vi: "" },
+    year: 2023,
+    industry: { en: "Art & Culture", vi: "Văn hóa và nghệ thuật" },
+    category: { en: "Campaign, Digital", vi: "Chiến dịch, Kỹ thuật số" },
+    formats: { en: "Video Production, Motion Graphic", vi: "Sản xuất video, Đồ họa chuyển động" },
+    technology: "Art Direction, Character Design, Project Management",
+    objective: { en: "Promotion", vi: "Quảng bá" },
+    concept: "GoPrEP",
+    scopeOfWork: {
+      en: ["Art Direction","Character Design","Project Management"],
+      vi: ["Chỉ đạo nghệ thuật","Thiết kế nhân vật","Quản lý dự án"],
+    },
+    description: {
+      en: `**Situation**
+Developed in collaboration with LIFE Centre, “Go PrEP” is a student-led project from Design Management & Collaborative Studio, aimed at raising awareness of HIV prevention and introducing PrEP (pre-exposure prophylaxis) to diverse audiences.
+The challenge: make HIV prevention more approachable and accessible, breaking down communication barriers while encouraging informed decisions about sexual health.
+
+**Idea — Go PrEP**
+We developed a short animated series that translates medical information into relatable, everyday stories.
+By exploring different characters, lifestyles and personal circumstances, we created a communication approach that speaks to diverse audiences. Animation became a tool to simplify complex information, encourage open conversations and present HIV prevention in a friendly, inclusive and non-judgmental way.
+Through multiple rounds of evaluation and feedback, the creative direction evolved into a more audience-focused communication campaign.
+The result is an educational visual experience designed to inform, engage and empower audiences to make informed decisions about their sexual health and share knowledge within their communities.`,
+      vi: `Cùng LIFE Centre, chúng tôi đưa thông tin về PrEP và dự phòng HIV vào những câu chuyện hoạt hình đời thường. Mỗi nhân vật có hoàn cảnh và lối sống riêng để người xem dễ tìm thấy trải nghiệm gần gũi với mình.`,
+    },
     deliverable: {
-      en: { lead: "", groups: [] },
-      vi: { lead: "", groups: [] },
+      en: {
+        lead: "Animated Educational Series — Short-form animated content promoting PrEP and HIV prevention.",
+        groups: [],
+      },
+      vi: { lead: "Loạt phim hoạt hình giáo dục ngắn về PrEP và dự phòng HIV.", groups: [] },
+    },
+    credits: `The Team:
+Project Management: Oanh Phan
+Assistant PM: Vian Nguyen
+
+Character Design, Storyboard: Vian Nguyen
+Motion & Anination: An Le
+3D Artists: Colone Nguyen, Oanh Phan, Seo Young Kim`,
+    frameRatios: {
+      "cover.jpg": "1920 / 1080",
+      "detail-01.mp4": "1280 / 720",
+      "detail-02.jpg": "2400 / 1354",
+      "detail-03.jpg": "2400 / 1800",
+      "detail-04.mp4": "1280 / 720",
+      "detail-05.jpg": "2400 / 1348",
+      "detail-06.jpg": "2400 / 1800",
+      "detail-07.mp4": "1280 / 720",
+      "detail-08.jpg": "2388 / 1668",
     },
     coverPath: "assets/projects/go-prep-life-saigon/cover.jpg",
     coverWebpPath: "assets/projects/go-prep-life-saigon/cover.webp",

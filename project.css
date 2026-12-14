@@ -82,10 +82,16 @@
   overscroll-behavior-x: contain;
   scroll-snap-type: none;
   /* Khoảng đệm khi scale (project.js --project-scroll-scale) */
-  padding: 1.1rem 1rem;
+  padding: max(1.1rem, 2.6vh) 1rem;
   scrollbar-width: none;
   -ms-overflow-style: none;
   scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-gallery {
+    --project-slide-active-scale: 1;
+  }
 }
 
 .project-gallery.is-initializing {
@@ -101,10 +107,9 @@
 
 .project-slide {
   position: relative;
-  flex: 0 0 min(35vw, 520px);
+  flex: none;
   min-width: 0;
   margin: 0;
-  height: min(80vh, 820px);
   scroll-snap-align: start;
   background: transparent;
   transform: scale(var(--project-scroll-scale, 1)) translateZ(0);
@@ -128,91 +133,49 @@
   backface-visibility: hidden;
 }
 
-/* Local MP4/WebM: wider + taller card so portrait/odd aspect feels less “lost” vs stills. */
-.project-slide.project-slide--has-video {
-  flex: 0 0 min(46vw, 720px);
-  height: min(86vh, 920px);
-}
-
-/* Tall / mobile-format video (Vinamilk Green Farm only; project.js adds class from metadata). */
-.project-slide--image.project-slide--has-video.project-slide--video-portrait,
-.project-slide--image.project-slide--has-video.project-slide--media-fill-vertical.project-slide--video-portrait {
-  flex: 0 0 auto;
-  align-self: center;
-  width: auto;
-  max-width: min(52vw, 540px);
-  height: min(86vh, 920px);
-  aspect-ratio: var(--project-portrait-aspect, 9 / 16);
-}
-
 .project-slide--meta {
   flex-basis: min(72vw, 1120px);
   background: transparent;
   height: auto;
   min-height: min(80vh, 820px);
+  max-height: 85dvh;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
   align-self: flex-start;
 }
 
-/* Do not set height: 100% here — it overrides .project-slide's min(80vh) and stretches with the gallery row. */
+/* Size the media itself, leaving captions outside its 80% viewport height. */
 .project-slide--image {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  min-height: 0;
-  box-sizing: border-box;
+  --media-height: 80vh;
+  width: calc(var(--media-height) * var(--frame-ratio, 16 / 9));
+  height: auto;
+  align-self: flex-start;
 }
 
-.project-slide--image .project-slide-caption {
-  flex: 0 0 auto;
+@supports (height: 1dvh) {
+  .project-slide--image {
+    --media-height: 80dvh;
+  }
 }
 
-/* Media fills the slide card (minus caption); cover avoids empty letterbox inside the frame. */
-.project-slide--image > img,
-.project-slide--image > .project-slide-picture,
-.project-slide--image > video.project-slide-media,
-.project-slide--image > iframe.project-slide-media--embed {
-  flex: 1 1 0;
-  min-width: 0;
-  min-height: 0;
-  align-self: stretch;
-  width: 100%;
-  height: 100%;
-  max-height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.project-slide--image > .project-slide-picture {
+.project-slide--image > :is(img, picture, video, iframe, a) {
   display: block;
-}
-
-.project-slide--image > .project-slide-picture > img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-/* Keep full frame visible when data marks a vertical hero (see projects detailDisplayMode). */
-.project-slide--media-fill-vertical > img,
-.project-slide--media-fill-vertical > .project-slide-picture,
-.project-slide--media-fill-vertical > video.project-slide-media,
-.project-slide--media-fill-vertical > iframe.project-slide-media--embed {
+  height: var(--media-height);
   object-fit: contain;
+  border: 0;
 }
 
-.project-slide--media-fill-vertical > .project-slide-picture > img {
-  object-fit: contain;
-}
-
-.project-slide--image.project-slide--has-video.project-slide--video-portrait > video.project-slide-media {
-  flex: 1 1 0;
-  min-width: 0;
-  min-height: 0;
+.project-slide-picture > img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  object-position: center;
+}
+
+.project-slide-caption:empty {
+  display: none;
 }
 
 .project-slide-caption {
@@ -235,6 +198,21 @@
 .project-slide-caption a:hover,
 .project-slide-caption a:focus-visible {
   color: var(--text-soft);
+}
+
+.project-credits {
+  margin-top: 1.2rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.project-credits summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.project-credits p {
+  white-space: pre-line;
 }
 
 .project-meta-card {
@@ -262,7 +240,7 @@
 }
 
 .project-meta-card--long .project-meta-layout {
-  grid-template-columns: minmax(230px, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(290px, 2fr) minmax(0, 3fr);
 }
 
 .project-meta-col {
@@ -372,21 +350,6 @@
   margin-bottom: 0.12rem;
 }
 
-.project-slide img,
-.project-slide-picture,
-.project-slide video.project-slide-media,
-.project-slide iframe.project-slide-media--embed {
-  display: block;
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  flex: 1;
-  border: 0;
-  object-fit: contain;
-  object-position: center;
-  background: transparent;
-}
-
 /* Fade media in once load fires; matches the gallery card behavior so the
    shimmer placeholder hands off cleanly. .media-skeleton + .is-loaded is
    set by wireMediaSkeletons() in project.js. */
@@ -416,59 +379,9 @@
   visibility: hidden;
 }
 
-.project-slide--media-fill-vertical {
-  flex: 0 0 min(72vw, 1120px);
-  align-items: center;
-}
-
-.project-slide--media-landscape {
-  flex: 0 0 min(68vw, 1060px);
-  align-items: center;
-}
-
-.project-slide--media-fill-vertical img,
-.project-slide--media-fill-vertical .project-slide-picture,
-.project-slide--media-fill-vertical video.project-slide-media,
-.project-slide--media-fill-vertical iframe.project-slide-media--embed {
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  object-position: center center;
-}
-
-.project-slide--media-fill-vertical .project-slide-picture > img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center center;
-}
-
-.project-slide--media-fill-vertical .project-slide-youtube-poster img {
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  object-position: center center;
-}
-
-@media (max-width: 900px) {
-  .project-slide--media-fill-vertical {
-    flex-basis: min(92vw, 980px);
-  }
-
-  .project-slide--media-landscape {
-    flex-basis: min(92vw, 980px);
-  }
-}
-
 .project-slide a.project-slide-media--youtube {
   display: flex;
   align-items: stretch;
-  width: 100%;
-  height: 100%;
   min-height: 0;
   text-decoration: none;
   color: inherit;
@@ -487,7 +400,7 @@
 .project-slide-youtube-poster img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
@@ -534,45 +447,14 @@ a.project-slide-media--youtube:focus-visible .project-slide-youtube-play {
     gap: 1rem;
   }
 
-  .project-slide {
-    flex-basis: min(76vw, 460px);
-  }
-
   .project-slide--meta {
     flex-basis: min(90vw, 680px);
-  }
-
-  .project-slide {
-    height: min(72vh, 640px);
-  }
-
-  .project-slide.project-slide--has-video {
-    flex-basis: min(88vw, 600px);
-    height: min(80vh, 780px);
-  }
-
-  .project-slide--image.project-slide--has-video.project-slide--video-portrait,
-  .project-slide--image.project-slide--has-video.project-slide--media-fill-vertical.project-slide--video-portrait {
-    max-width: min(88vw, 600px);
-    height: min(80vh, 780px);
-  }
-
-  .project-slide--meta {
-    height: auto;
     min-height: min(72vh, 640px);
   }
 
-  .project-meta-layout {
-    grid-template-columns: minmax(105px, 2fr) minmax(0, 3fr);
-    gap: 0.7rem;
-  }
-
-  .project-meta-card--short .project-meta-layout {
+  .project-meta-card .project-meta-layout {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .project-meta-card--long .project-meta-layout {
-    grid-template-columns: minmax(105px, 1fr) minmax(0, 1fr);
+    gap: 1.2rem;
   }
 
   .project-meta-fact {
@@ -586,25 +468,28 @@ a.project-slide-media--youtube:focus-visible .project-slide-youtube-play {
 
   .project-meta-body,
   .project-meta-deliverable-lead {
-    font-size: clamp(0.68rem, 2.4vw, 0.82rem);
+    font-size: 0.9rem;
     line-height: 1.34;
   }
 
   .project-meta-deliverable-list {
-    font-size: clamp(0.66rem, 2.25vw, 0.8rem);
+    font-size: 0.875rem;
     line-height: 1.32;
   }
 
   .project-meta-fact-label,
   .project-meta-fact-value,
-  .project-meta-deliverable-subtitle,
+  .project-meta-deliverable-subtitle {
+    font-size: 0.82rem;
+  }
+
   .project-slide-caption {
     font-size: clamp(0.6rem, 2.05vw, 0.74rem);
     line-height: 1.28;
   }
 
   .project-meta-section-title {
-    font-size: clamp(0.54rem, 1.7vw, 0.64rem);
+    font-size: 0.72rem;
   }
 }
 
@@ -615,19 +500,6 @@ a.project-slide-media--youtube:focus-visible .project-slide-youtube-play {
 
   .project-meta-card {
     padding: 0.8rem;
-  }
-
-  .project-meta-layout {
-    grid-template-columns: minmax(92px, 2fr) minmax(0, 3fr);
-    gap: 0.58rem;
-  }
-
-  .project-meta-card--short .project-meta-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .project-meta-card--long .project-meta-layout {
-    grid-template-columns: minmax(92px, 1fr) minmax(0, 1fr);
   }
 
   .project-meta-fact {

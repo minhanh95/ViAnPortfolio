@@ -4,6 +4,12 @@ const pageI18n = {
     nextProject: "Dự án tiếp theo",
     metaYear: "Năm",
     metaClient: "Khách hàng",
+    metaAgency: "Đơn vị phối hợp",
+    metaIndustry: "Ngành hàng",
+    metaType: "Loại dự án",
+    metaConcept: "Ý tưởng",
+    metaFormats: "Hình thức",
+    metaCredits: "Ê-kíp thực hiện",
     metaObjective: "Mục tiêu",
     metaScope: "Phạm vi công việc",
     metaDescription: "Mô tả",
@@ -20,10 +26,16 @@ const pageI18n = {
     nextProject: "Next project",
     metaYear: "Year",
     metaClient: "Client",
+    metaAgency: "Agency",
+    metaIndustry: "Industry",
+    metaType: "Project type",
+    metaConcept: "Concept",
+    metaFormats: "Formats",
+    metaCredits: "Team credits",
     metaObjective: "Objective",
     metaScope: "Scope of work",
     metaDescription: "Description",
-    metaDeliverable: "Deliverable",
+    metaDeliverable: "Deliverables",
     metaWebsite: "Website",
     metaTypeface: "Typeface",
     notFound: "Project not found.",
@@ -75,12 +87,6 @@ const SCROLL_PHYSICS = {
   MOMENTUM_DECAY: 0.97,
   VELOCITY_TO_PIXEL: 42,
 };
-const LANDSCAPE_MEDIA_RATIO = 1.2;
-/** Taller than wide → use portrait frame (matches mobile / social video). */
-const PORTRAIT_VIDEO_MAX_WH_RATIO = 0.95;
-/** Only this project page uses the portrait slide resize (9:16 social clips). */
-const PORTRAIT_VIDEO_PROJECT_SLUG = "vinamilk-green-farm";
-
 const pageEls = {
   counter: document.getElementById("projectCounter"),
   gallery: document.getElementById("projectGallery"),
@@ -524,16 +530,13 @@ function getAssetFileName(path) {
   return String(path || "").split("/").pop() || "";
 }
 
-function getProjectDetailDisplayMode(project, path, index) {
-  const modeMap = project?.detailDisplayMode;
-  if (!modeMap || typeof modeMap !== "object") return "contain";
-  const byName = String(modeMap[getAssetFileName(path)] || "").toLowerCase();
-  if (byName === "cover-vertical") return "cover-vertical";
-  if (byName === "cover") return "cover";
-  const byIndex = String(modeMap[String(index + 1)] || "").toLowerCase();
-  if (byIndex === "cover-vertical") return "cover-vertical";
-  if (byIndex === "cover") return "cover";
-  return "contain";
+// Reserve the correct width in all loop copies before lazy media loads.
+function getFrameRatio(project, path, customPoster) {
+  const source = customPoster || (isTikTokPath(path) && getTikTokPosterUrl(path)) || path;
+  const ratio = project.frameRatios?.[getAssetFileName(source)];
+  if (ratio) return ratio;
+  // Cross-origin players manage their own content inside the frame.
+  return isFacebookPath(path) || isTikTokPath(path) || path.includes("/shorts/") ? "9 / 16" : "16 / 9";
 }
 
 function getScopeLines(scope, lang) {
@@ -604,19 +607,22 @@ function buildMetaMarkup(project) {
   const text = pageI18n[lang];
   const copyDensity = classifyMetaCopyDensity(project.description, lang);
 
-  const objective = pickLocalizedField(project.objective, lang).trim();
   const scopeLines = getScopeLines(project.scopeOfWork, lang);
-
   const factRows = [];
-  factRows.push(
-    `<div class="project-meta-fact"><span class="project-meta-fact-label">${escapeHtml(text.metaYear)}</span><strong class="project-meta-fact-value">${escapeHtml(String(project.year))}</strong></div>`,
-  );
-  factRows.push(
-    `<div class="project-meta-fact"><span class="project-meta-fact-label">${escapeHtml(text.metaClient)}</span><strong class="project-meta-fact-value">${escapeHtml(project.client || "—")}</strong></div>`,
-  );
-  if (objective) {
+  for (const [label, field] of [
+    [text.metaYear, String(project.year)],
+    [text.metaClient, project.client],
+    [text.metaAgency, project.agency],
+    [text.metaIndustry, project.industry],
+    [text.metaType, project.category],
+    [text.metaObjective, project.objective],
+    [text.metaConcept, project.concept],
+    [text.metaFormats, project.formats],
+  ]) {
+    const value = pickLocalizedField(field, lang).trim();
+    if (!value) continue;
     factRows.push(
-      `<div class="project-meta-fact"><span class="project-meta-fact-label">${escapeHtml(text.metaObjective)}</span><strong class="project-meta-fact-value">${escapeHtml(objective)}</strong></div>`,
+      `<div class="project-meta-fact"><span class="project-meta-fact-label">${escapeHtml(label)}</span><strong class="project-meta-fact-value">${escapeHtml(value)}</strong></div>`,
     );
   }
   if (scopeLines.length) {
@@ -636,6 +642,12 @@ function buildMetaMarkup(project) {
     );
   }
 
+  const creditsHtml = project.credits
+    ? `<details class="project-credits">
+         <summary>${escapeHtml(text.metaCredits)}</summary>
+         <p>${escapeHtml(project.credits)}</p>
+       </details>`
+    : "";
   const descHtml = buildDescriptionParagraphs(project.description, lang);
   const deliverableLabel = pickLocalizedField(project.deliverableLabel, lang).trim() || text.metaDeliverable;
   const deliverableHtml = buildDeliverableSection(project, lang, deliverableLabel);
@@ -646,6 +658,7 @@ function buildMetaMarkup(project) {
       <div class="project-meta-layout">
         <div class="project-meta-col project-meta-col--left">
           <div class="project-meta-facts">${factRows.join("")}</div>
+          ${creditsHtml}
         </div>
         <div class="project-meta-col project-meta-col--right">
           <section class="project-meta-description-block" aria-label="${escapeHtml(text.metaDescription)}">
@@ -662,11 +675,9 @@ function buildMetaMarkup(project) {
 function createSlide(slide, realIndex, cloneSet) {
   const wrapper = document.createElement(slide.type === "meta" ? "article" : "figure");
   wrapper.className = `project-slide ${slide.type === "meta" ? "project-slide--meta" : "project-slide--image"}`;
-  if (slide.type === "image" && slide.displayMode === "cover-vertical") {
-    wrapper.classList.add("project-slide--media-fill-vertical");
-  }
   if (slide.type === "image") {
     wrapper.classList.add("media-skeleton");
+    if (slide.frameRatio) wrapper.style.setProperty("--frame-ratio", slide.frameRatio);
   }
   wrapper.dataset.realIndex = String(realIndex);
   wrapper.dataset.cloneSet = String(cloneSet);
@@ -674,6 +685,7 @@ function createSlide(slide, realIndex, cloneSet) {
   wrapper.dataset.countable = slide.counterIndex >= 0 ? "true" : "false";
 
   if (slide.type === "meta") {
+    wrapper.tabIndex = 0;
     wrapper.innerHTML = slide.html;
   } else {
     const src = escapeHtml(slide.path);
@@ -681,7 +693,6 @@ function createSlide(slide, realIndex, cloneSet) {
     const captionText = String(slide.caption || "").trim();
     const captionHtml = `<figcaption class="project-slide-caption">${renderInlineRichText(captionText)}</figcaption>`;
     if (isVideoPath(slide.path)) {
-      wrapper.classList.add("project-slide--has-video");
       // Autoplay-on-view: the IntersectionObserver wired in wireProjectVideoAutoplay() calls
       // play() when the slide is >=50% visible and pause() when it leaves view. `muted` is
       // required for browser-allowed autoplay; `loop` keeps the clip cycling while in view;
@@ -711,71 +722,6 @@ function createSlide(slide, realIndex, cloneSet) {
     }
   }
   return wrapper;
-}
-
-function applyLandscapeClassForImage(img) {
-  if (!(img instanceof HTMLImageElement)) return;
-  if (window.matchMedia("(min-width: 901px)").matches) return;
-  const slide = img.closest(".project-slide--image");
-  if (!slide || slide.classList.contains("project-slide--media-fill-vertical")) return;
-  const naturalW = Number(img.naturalWidth || 0);
-  const naturalH = Number(img.naturalHeight || 0);
-  if (!naturalW || !naturalH) return;
-  slide.classList.toggle("project-slide--media-landscape", naturalW / naturalH >= LANDSCAPE_MEDIA_RATIO);
-}
-
-function wireLandscapeMediaSizing() {
-  const images = pageEls.gallery.querySelectorAll(".project-slide--image img");
-  images.forEach((img) => {
-    if (!(img instanceof HTMLImageElement)) return;
-    if (img.complete) {
-      applyLandscapeClassForImage(img);
-      return;
-    }
-    img.addEventListener("load", () => applyLandscapeClassForImage(img), { once: true });
-  });
-}
-
-function applyProjectPortraitVideoClass(video) {
-  if (!(video instanceof HTMLVideoElement) || !pageEls.gallery) return;
-  if (pageState.currentSlug !== PORTRAIT_VIDEO_PROJECT_SLUG) return;
-  const srcSlide = video.closest('.project-slide--image.project-slide--has-video');
-  if (!srcSlide) return;
-  const realIndex = String(srcSlide.dataset.realIndex ?? "");
-  const w = video.videoWidth;
-  const h = video.videoHeight;
-  if (!w || !h) return;
-  const isPortrait = w / h < PORTRAIT_VIDEO_MAX_WH_RATIO;
-  const sameSlides = pageEls.gallery.querySelectorAll(
-    `.project-slide--image.project-slide--has-video[data-real-index="${realIndex}"]`,
-  );
-  sameSlides.forEach((slide) => {
-    if (!(slide instanceof HTMLElement)) return;
-    if (isPortrait) {
-      slide.classList.add("project-slide--video-portrait");
-      slide.style.setProperty("--project-portrait-aspect", `${w} / ${h}`);
-    } else {
-      slide.classList.remove("project-slide--video-portrait");
-      slide.style.removeProperty("--project-portrait-aspect");
-    }
-  });
-  requestAnimationFrame(() => {
-    updateLoopMetrics();
-    recenterIfNeeded();
-  });
-}
-
-function wireProjectPortraitVideoAspect() {
-  if (pageState.currentSlug !== PORTRAIT_VIDEO_PROJECT_SLUG) return;
-  const videos = pageEls.gallery.querySelectorAll('video.project-slide-media');
-  videos.forEach((video) => {
-    if (!(video instanceof HTMLVideoElement)) return;
-    if (video.readyState >= 1) {
-      applyProjectPortraitVideoClass(video);
-    } else {
-      video.addEventListener("loadedmetadata", () => applyProjectPortraitVideoClass(video), { once: true });
-    }
-  });
 }
 
 function updateLoopMetrics() {
@@ -876,7 +822,7 @@ function refreshProjectMaxScaleCache() {
   }
   const raw = getComputedStyle(g).getPropertyValue("--project-slide-active-scale").trim();
   const n = parseFloat(raw);
-  pageState.cachedMaxScale = Number.isFinite(n) && n > 1 ? n : 1.06;
+  pageState.cachedMaxScale = Number.isFinite(n) && n >= 1 ? n : 1.06;
 }
 
 /** 0..1 from 0..1 for a softer shoulder at the “edge” of the lerp. */
@@ -934,12 +880,7 @@ function ensureScaleAnimRunning() {
  * targets here (instead of the live CSS variable) lets tickScaleAnim() lerp the actual value on
  * a separate rAF loop, which keeps the scale-up animation smooth even with uneven wheel input.
  *
- * Video / meta slides intentionally stay at scale 1 — videos because re-rasterising frames each
- * scroll tick is the main source of jitter, meta because its long copy block reflows when scaled.
- *
- * No automatic playback: videos are only ever started by the user clicking the native controls,
- * so we don't pick a "focused" media or call play()/pause() during scroll. This is the cleanest
- * way to keep scroll perfectly smooth on lower-end machines.
+ * Scale photos and videos uniformly while keeping the project text stationary.
  */
 function syncProjectGalleryScrollState() {
   const scroller = pageEls.gallery;
@@ -992,13 +933,11 @@ function syncProjectGalleryScrollState() {
     }
 
     const area = mediaRectVisibleInScrollerArea(rect, scrollerRect);
-    const isVideoSlide = slide.classList.contains("project-slide--has-video");
     const isMetaSlide = slide.classList.contains("project-slide--meta");
-    const skipScale = isVideoSlide || isMetaSlide;
     let scale = 1;
     let t = 0;
 
-    if (area >= FOCUS_MIN_SLIDE_AREA && !skipScale) {
+    if (area >= FOCUS_MIN_SLIDE_AREA && !isMetaSlide) {
       const slideCx = (rect.left + rect.right) / 2;
       const dist = Math.abs(slideCx - rootCx);
       const falloff = scrollerRect.width * 0.45 + rect.width * 0.2;
@@ -1181,6 +1120,12 @@ function wireHorizontalWheel() {
     "wheel",
     (event) => {
       pageState.hasUserInteracted = true;
+      // Finish scrolling the project description before advancing.
+      const slide = event.target.closest(".project-slide--meta");
+      if (slide && Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+        const remaining = slide.scrollHeight - slide.clientHeight - slide.scrollTop;
+        if (event.deltaY > 0 ? remaining > 1 : slide.scrollTop > 0) return;
+      }
       event.preventDefault();
       queueMomentumFromWheel(event);
     },
@@ -1229,8 +1174,6 @@ function renderSequence() {
       pageEls.gallery.appendChild(node);
     });
   });
-  wireLandscapeMediaSizing();
-  wireProjectPortraitVideoAspect();
   wireMediaSkeletons(pageEls.gallery);
 
   requestAnimationFrame(() => {
@@ -1293,7 +1236,7 @@ async function renderPage() {
       return {
         type: "image",
         path,
-        displayMode: getProjectDetailDisplayMode(project, path, index),
+        frameRatio: getFrameRatio(project, path, youtubePosterPath),
         alt:
           String(localizedDescriptions[index] || "").trim() ||
           `${project.name} ${index === 0 ? "cover" : `detail ${index}`}`,
@@ -1352,10 +1295,7 @@ function initializePage() {
   // Re-measure after late media decode to avoid stale loop width.
   pageEls.gallery.addEventListener(
     "load",
-    (event) => {
-      if (event?.target instanceof HTMLImageElement) {
-        applyLandscapeClassForImage(event.target);
-      }
+    () => {
       if (!updateLoopMetrics()) return;
       // Keep opening frame anchored while media is still resolving layout.
       if (!pageState.hasUserInteracted) {
