@@ -80,7 +80,6 @@ const i18n = {
     addressLabel: "Địa chỉ",
     linkedinLabel: "LinkedIn",
     linkedinValue: "Đang cập nhật",
-    previewHint: "Di chuột để xem trước",
     previewViewDetail: "Xem chi tiết",
     galleryInfoYear: "Năm",
     galleryInfoClient: "Khách hàng",
@@ -171,7 +170,6 @@ const i18n = {
     addressLabel: "Address",
     linkedinLabel: "LinkedIn",
     linkedinValue: "To be updated",
-    previewHint: "Hover to preview",
     previewViewDetail: "View detail",
     galleryInfoYear: "Year",
     galleryInfoClient: "Client",
@@ -259,7 +257,7 @@ let galleryFocusCleanup = null;
 let lastGalleryInfoKey = "";
 const detailResolvePromises = new Map();
 const imageWarmupCache = new Set();
-const INDEX_PREVIEW_OFFSET = 12;
+
 
 const els = {
   siteHeader: document.getElementById("siteHeader"),
@@ -1442,7 +1440,7 @@ function renderIndexList() {
   }
   previews.onclick = () => {
     previews.toggleAttribute("data-off");
-    toggleIndexPreviewVisibility(false);
+    hideIndexPreview();
     updatePreviewLabel();
   };
   updatePreviewLabel();
@@ -1516,7 +1514,7 @@ function renderIndexList() {
   });
 
   function applyFilters(syncUrl = true) {
-    toggleIndexPreviewVisibility(false);
+    hideIndexPreview();
     const terms = indexSearchText(search.value).split(" ").filter(Boolean);
     const selectedGroups = [...filters.children].map(group => ({
       field: group.dataset.field,
@@ -1577,19 +1575,17 @@ function createIndexRow(project, tags, previewsEnabled) {
   row.innerHTML = `
     <button type="button" class="index-project">
       <time class="index-year">${escapeHtmlAttr(project.year)}</time>
+      <span class="index-short-name" aria-hidden="true">${escapeHtmlAttr(project.name)}</span>
       <span class="index-project-name">${escapeHtmlAttr(title)}</span>
       <span class="index-tags">${tags.map(label => `<span>${escapeHtmlAttr(label)}</span>`).join("")}</span>
     </button>`;
-  row.addEventListener("mouseenter", (event) => {
-    if (!previewsEnabled()) return;
-    renderIndexPreview(project);
-    positionIndexPreview(event);
-    toggleIndexPreviewVisibility(true);
+  function showPreview() {
+    if (previewsEnabled()) showIndexPreview(row, project);
+  }
+  row.addEventListener("mouseenter", showPreview);
+  row.addEventListener("focusin", event => {
+    if (event.target.matches(":focus-visible")) showPreview();
   });
-  row.addEventListener("mousemove", event => {
-    if (previewsEnabled()) positionIndexPreview(event);
-  });
-  row.addEventListener("mouseleave", () => toggleIndexPreviewVisibility(false));
   row.addEventListener("click", () => {
     setSelectedProject(project.slug);
     openCaseStudy(project.slug);
@@ -1597,48 +1593,73 @@ function createIndexRow(project, tags, previewsEnabled) {
   return row;
 }
 
-function renderIndexPreview(project) {
-  if (!els.indexPreview) return;
-  if (!project) {
-    els.indexPreview.innerHTML = `<p>${t("previewHint")}</p>`;
-    return;
-  }
-  els.indexPreview.innerHTML = `
-    <div class="index-preview-media media-skeleton">
-      <img src="${escapeHtmlAttr(project.coverPath || "")}" alt="${escapeHtmlAttr((project.name || "") + " preview")}" width="800" height="600" loading="lazy" decoding="async" />
-    </div>
-    <div class="index-preview-meta">
-      <p>${escapeHtmlAttr(project.name || "")}</p>
-      <p>${escapeHtmlAttr(project.year)} · ${escapeHtmlAttr(project.client)}</p>
-    </div>
-  `;
-  wireMediaSkeletonsIn(els.indexPreview);
+function hideIndexPreview() {
+  els.indexPreview.classList.remove("is-visible");
+  els.indexPreview.onclick = null;
+  els.projectList.querySelectorAll(".has-preview").forEach(row => {
+    row.classList.remove("has-preview", "is-current");
+  });
 }
 
-function toggleIndexPreviewVisibility(visible) {
-  if (!els.indexPreview) return;
-  els.indexPreview.classList.toggle("is-visible", visible);
+function positionIndexPreview(row) {
+  // Span whole rows without changing their height or moving the pointer target.
+  const rows = [...els.projectList.children];
+  const index = rows.indexOf(row);
+  const headerBottom = Math.max(0, els.siteHeader.getBoundingClientRect().bottom);
+  const bounds = rows.map(item => item.getBoundingClientRect());
+  const visibleStart = bounds.findIndex(rect => rect.top >= headerBottom);
+  const visibleEnd = bounds.filter(rect => rect.bottom <= window.innerHeight).length;
+  const start = visibleStart < 0 ? index : Math.min(index, visibleStart);
+  const end = Math.max(index + 1, visibleEnd);
+  const count = Math.max(5, Math.min(10, end - start));
+  const first = Math.max(0, Math.min(Math.max(start, index - Math.floor(count / 2)), end - count));
+  const group = rows.slice(first, first + count);
+  const top = group[0].offsetTop;
+  const last = group[group.length - 1];
+  const height = last.offsetTop + last.offsetHeight - top;
+  els.indexPreview.style.top = top + "px";
+  els.indexPreview.style.height = Math.max(height, rows[0].offsetHeight * 5) + "px";
+  rows.forEach(item => item.classList.toggle("has-preview", group.includes(item)));
 }
 
-function positionIndexPreview(event) {
-  if (!els.indexPreview || !event) return;
-  const previewWidth = els.indexPreview.offsetWidth || 260;
-  const previewHeight = els.indexPreview.offsetHeight || 360;
-  const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
-  const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-
-  let left = event.clientX + INDEX_PREVIEW_OFFSET;
-  let top = event.clientY - previewHeight / 2;
-
-  if (left + previewWidth > viewportWidth - 12) {
-    left = event.clientX - previewWidth - INDEX_PREVIEW_OFFSET;
+function showIndexPreview(row, project) {
+  const preview = els.indexPreview;
+  const current = els.projectList.querySelector(".is-current");
+  if (current === row) return;
+  const bounds = preview.getBoundingClientRect();
+  if (!row.classList.contains("has-preview") || bounds.bottom > window.innerHeight || bounds.top < 0) {
+    positionIndexPreview(row);
   }
-  if (top + previewHeight > viewportHeight - 12) {
-    top = event.clientY - previewHeight - INDEX_PREVIEW_OFFSET;
-  }
+  current?.classList.remove("is-current");
+  row.classList.add("is-current");
+  preview.querySelector(".index-preview-title").textContent = project.name;
+  preview.querySelector(".index-preview-link").textContent = t("previewViewDetail");
+  preview.onclick = () => row.querySelector("button").click();
+  preview.classList.add("is-visible");
 
-  els.indexPreview.style.left = `${Math.max(12, left)}px`;
-  els.indexPreview.style.top = `${Math.max(12, top)}px`;
+  const image = new Image();
+  image.alt = "";
+  image.decoding = "async";
+  image.onerror = () => {
+    if (image.isConnected) hideIndexPreview();
+  };
+  image.src = getProjectPrimaryCover(project);
+  preview.querySelector("img")?.remove();
+  preview.prepend(image);
+}
+
+function wireIndexPreview() {
+  if (!els.indexPreview) return;
+  const results = els.indexPreview.parentElement;
+  results.addEventListener("mouseleave", hideIndexPreview);
+  results.addEventListener("focusout", event => {
+    if (!results.contains(event.relatedTarget)) hideIndexPreview();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") hideIndexPreview();
+  });
+  window.addEventListener("resize", hideIndexPreview);
+  window.addEventListener("blur", hideIndexPreview);
 }
 
 function formatCaseSlideCounter(current, total) {
@@ -2508,6 +2529,7 @@ async function initializeApp() {
   renderStaticText();
   renderGallery();
   renderIndexList();
+  wireIndexPreview();
   warmupInitialProjectDetails();
   applyViewMode();
   applyCaseStudyMode();

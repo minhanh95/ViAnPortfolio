@@ -227,70 +227,130 @@ html[data-theme="light"] body[data-page="projects"] {
   color: var(--index-muted);
 }
 
-.index-preview {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: min(26vw, 280px);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
-  box-shadow: var(--soft-shadow);
+.index-results {
+  --preview-width: 48%;
+  --preview-gap: clamp(1rem, 2vw, 2.5rem);
+  position: relative;
+}
+
+.index-short-name { display: none; }
+
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  /* Leave room above the footer even when a search returns a single row. */
+  #projectList:not(:empty) { min-height: calc(9em + 6px); }
+}
+
+/* The original text keeps each row's height while the cover is open. */
+.has-preview .index-project {
+  position: relative;
+}
+
+.has-preview .index-project-name, .has-preview .index-tags {
   opacity: 0;
-  visibility: hidden;
-  transform: translate3d(0, 8px, 0);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
-  pointer-events: none;
-  z-index: 80;
+}
+
+.has-preview .index-short-name {
+  display: block;
+  position: absolute;
+  left: 3.6em;
+  right: calc(var(--preview-width) + var(--preview-gap));
+  white-space: nowrap;
+  text-overflow: ellipsis;
   overflow: hidden;
+}
+
+.index-preview-link::after {
+  content: "↗";
+  font-family: Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.is-current .index-project, .is-current .index-project:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.is-current .index-year { text-indent: 0.35em; }
+
+.index-wrap .index-preview {
+  position: absolute;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: var(--preview-width);
+  padding: clamp(1rem, 2vw, 2.25rem);
+  overflow: hidden;
+  background: #141414;
+  color: #fff;
+  text-align: left;
+  text-transform: uppercase;
+  isolation: isolate;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, visibility 160ms;
 }
 
 .index-preview.is-visible {
   opacity: 1;
   visibility: visible;
-  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
 }
 
-.index-preview-media {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  display: block;
-  overflow: hidden;
-}
-
-.index-preview-media img,
-.index-preview img {
+.index-preview img, .index-preview::before {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  aspect-ratio: 4 / 5;
   object-fit: cover;
-  display: block;
-  background: transparent;
-  opacity: 0;
-  transition: opacity 0.32s ease;
 }
 
-.index-preview-media.is-loaded img,
-.index-preview-media.is-error img {
-  opacity: 1;
+.index-preview img {
+  z-index: -2;
+  object-position: 50% 42%;
+  animation: cover-in 280ms ease-out;
 }
 
-.index-preview-media.is-error img {
-  visibility: hidden;
+.index-preview::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(150deg, rgb(0 0 0 / 58%), transparent 48%),
+              linear-gradient(0deg, rgb(0 0 0 / 60%), transparent 32%);
 }
 
-.index-preview-meta {
-  padding: 0.55rem 0.65rem 0.65rem;
+.index-preview-title {
+  font-size: clamp(1rem, 1.65vw, 2rem);
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  max-width: 15ch;
+  text-wrap: balance;
 }
 
-.index-preview-meta p {
-  margin: 0;
-  font-size: 0.82rem;
+.index-preview-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3em;
+  border-bottom: 1px solid;
+  padding-bottom: 0.6em;
+  font-size: clamp(0.7rem, 0.9vw, 1rem);
+  font-weight: 500;
 }
 
-.index-preview-meta p + p {
-  margin-top: 0.25rem;
-  color: var(--muted);
+.index-preview-link::after { font-size: 1.4em; }
+
+@keyframes cover-in {
+  from { opacity: 0.4; transform: scale(1.035); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .index-wrap .index-preview { transition: none; }
+  .index-preview img { animation: none; }
 }
 
 .project-detail-section {
@@ -381,7 +441,7 @@ body[data-page="projects"] #indexView.reveal.in-view {
 }
 
 @media (max-width: 760px), (hover: none), (pointer: coarse) {
-  #togglePreviews, .index-preview { display: none; }
+  #togglePreviews, .index-wrap .index-preview { display: none; }
 }
 
 @media (max-width: 760px) {

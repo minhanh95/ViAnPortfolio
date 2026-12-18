@@ -29,12 +29,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./base.css" />
-    <link rel="stylesheet" href="./projects.css?v=project-year" />
+    <link rel="stylesheet" href="./projects.css?v=hover-cover-2" />
     <link rel="stylesheet" href="./case-study.css" />
     <script src="./theme.js" defer></script>
     <script src="./vendor/lenis-1.1.14.min.js" defer></script>
     <script src="./projects-data.js" defer></script>
-    <script src="./portfolio.js?v=project-year" defer></script>
+    <script src="./portfolio.js?v=hover-cover" defer></script>
   </head>
   <body data-page="projects">
     <header class="site-header" id="siteHeader">
@@ -78,9 +78,14 @@
             <span id="resultCount" role="status"></span>
             <button id="resetFilters" type="button" hidden></button>
           </div>
-          <ol id="projectList" aria-labelledby="indexTitle"></ol>
+          <div class="index-results">
+            <ol id="projectList" aria-labelledby="indexTitle"></ol>
+            <button id="indexPreview" class="index-preview" type="button" tabindex="-1">
+              <span class="index-preview-title"></span>
+              <span class="index-preview-link"></span>
+            </button>
+          </div>
           <p id="indexEmpty" hidden></p>
-          <aside id="indexPreview" class="index-preview" aria-hidden="true"></aside>
         </div>
       </section>
 
