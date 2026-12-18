@@ -476,7 +476,7 @@ a.project-slide-media--youtube:focus-visible .project-slide-youtube-play {
     flex-basis: 100vw;
   }
 
-  .project-slide--image:has(> img) {
+  .project-slide--image:has(> img, > .project-slide-picture) {
     max-width: calc(100vw - 2 * var(--page-inline));
   }
 

@@ -206,7 +206,7 @@ const initialViewParam = initialQuery.get("view");
 const pageMode = document.body?.dataset?.page;
 const initialViewMode =
   pageMode === "projects" ? "index" : pageMode === "feature" ? "feature" : initialViewParam === "index" ? "index" : "feature";
-const initialScrollParam = Number(initialQuery.get("scroll"));
+const initialScrollParam = initialQuery.has("scroll") ? Number(initialQuery.get("scroll")) : NaN;
 const initialScrollY = Number.isFinite(initialScrollParam) && initialScrollParam >= 0 ? initialScrollParam : null;
 const initialSelectedParam = initialQuery.get("selected");
 
@@ -1165,9 +1165,9 @@ function attachGalleryMediaParallax(media) {
   const overlayLabel = media.querySelector(".gallery-media-overlay-label");
   if (!img) return;
 
-  const setOverlayCursorPosition = (event) => {
+  const setOverlayCursorPosition = (event, rect) => {
     if (!overlayLabel) return;
-    const rect = media.getBoundingClientRect();
+    rect ??= media.getBoundingClientRect();
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
     overlayLabel.style.setProperty("--overlay-x", `${x}px`);
@@ -1175,15 +1175,16 @@ function attachGalleryMediaParallax(media) {
   };
 
   const onMove = (event) => {
+    let rect;
     if (!prefersReducedMotion) {
-      const rect = media.getBoundingClientRect();
+      rect = media.getBoundingClientRect();
       const nx = (event.clientX - rect.left) / rect.width - 0.5;
       const ny = (event.clientY - rect.top) / rect.height - 0.5;
       const max = 11;
       img.style.setProperty("--img-px", `${-nx * max * 2}px`);
       img.style.setProperty("--img-py", `${-ny * max * 2}px`);
     }
-    setOverlayCursorPosition(event);
+    setOverlayCursorPosition(event, rect);
   };
 
   const onEnter = (event) => {
@@ -1223,17 +1224,20 @@ function renderGallery() {
     item.classList.toggle("active", project.slug === state.selectedSlug);
     const eagerCover = itemIndex === 0;
     const coverSources = getProjectCoverSources(project);
-    const coverPath = getProjectPrimaryCover(project);
+    const coverPath = coverSources.fallback;
+    const ratio = project.frameRatios?.[coverPath.split("/").pop()] || "1600 / 1000";
+    const [width, height] = ratio.split("/").map(Number);
     const coverSourceAttr = eagerCover ? "srcset" : "data-srcset";
     const coverAttrs = eagerCover
-      ? `src="${coverPath}" srcset="${coverPath} 1x, ${coverPath} 2x" sizes="(max-width: 760px) 100vw, 50vw" width="1600" height="1000" loading="eager" fetchpriority="high"`
-      : `data-src="${coverPath}" data-srcset="${coverPath} 1x, ${coverPath} 2x" data-sizes="(max-width: 760px) 100vw, 50vw" width="1600" height="1000" loading="lazy" fetchpriority="auto"`;
+      ? `src="${coverPath}" loading="eager" fetchpriority="high"`
+      : `data-src="${coverPath}" loading="lazy"`;
     item.innerHTML = `
       <div class="gallery-media media-skeleton">
         <picture class="gallery-picture">
-          ${coverSources.avif ? `<source type="image/avif" ${coverSourceAttr}="${coverSources.avif} 1x, ${coverSources.avif} 2x" sizes="(max-width: 760px) 100vw, 50vw" />` : ""}
-          ${coverSources.webp ? `<source type="image/webp" ${coverSourceAttr}="${coverSources.webp} 1x, ${coverSources.webp} 2x" sizes="(max-width: 760px) 100vw, 50vw" />` : ""}
-          <img ${coverAttrs} alt="${project.name} cover" decoding="async" />
+          ${window.vanlabMobileSource(project, coverPath, "(max-width: 520px) 100vw, 50vw", coverSourceAttr)}
+          ${coverSources.avif ? `<source type="image/avif" ${coverSourceAttr}="${coverSources.avif}" />` : ""}
+          ${coverSources.webp ? `<source type="image/webp" ${coverSourceAttr}="${coverSources.webp}" />` : ""}
+          <img ${coverAttrs} width="${width}" height="${height}" style="aspect-ratio: ${ratio}" alt="${escapeHtmlAttr(project.name)} cover" decoding="async" />
         </picture>
         <div class="gallery-media-overlay" aria-hidden="true">
           <span class="gallery-media-overlay-label">
@@ -1314,7 +1318,9 @@ function wireGalleryLazyLoad() {
       return;
     }
     image.addEventListener("load", () => markLoaded(image), { once: true });
-    image.addEventListener("error", () => markError(image), { once: true });
+    image.addEventListener("error", () => {
+      if (!window.vanlabRetryImage(image)) markError(image);
+    });
   });
   const lazyImages = allImages.filter((image) => image.dataset.src);
   if (!lazyImages.length) return;
@@ -1324,18 +1330,12 @@ function wireGalleryLazyLoad() {
         if (!entry.isIntersecting) return;
         const image = entry.target;
         const source = image.dataset.src;
-        const srcset = image.dataset.srcset;
-        const sizes = image.dataset.sizes;
         image.closest("picture")?.querySelectorAll("source[data-srcset]").forEach((sourceNode) => {
           sourceNode.srcset = sourceNode.dataset.srcset;
           sourceNode.removeAttribute("data-srcset");
         });
-        if (srcset) image.srcset = srcset;
-        if (sizes) image.sizes = sizes;
         if (source) image.src = source;
         image.removeAttribute("data-src");
-        image.removeAttribute("data-srcset");
-        image.removeAttribute("data-sizes");
         observer.unobserve(image);
       });
     },
@@ -1432,6 +1432,7 @@ function renderIndexList() {
   if (!els.projectList) return;
   const filters = document.getElementById("indexFilters");
   const toggle = document.getElementById("toggleFilters");
+  toggle.setAttribute("aria-expanded", new URLSearchParams(location.search).get("filtersOpen") === "1" ? "true" : "false");
   const previews = document.getElementById("togglePreviews");
   const previewMedia = window.matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine)");
   const previewsEnabled = () => previewMedia.matches && !previews.hasAttribute("data-off");
@@ -1455,6 +1456,10 @@ function renderIndexList() {
   toggle.onclick = () => {
     toggle.setAttribute("aria-expanded", toggle.getAttribute("aria-expanded") !== "true");
     updateFilterToggle();
+    const url = new URL(window.location.href);
+    if (filters.classList.contains("is-expanded")) url.searchParams.set("filtersOpen", "1");
+    else url.searchParams.delete("filtersOpen");
+    history.replaceState(history.state, "", url);
   };
   updateFilterToggle();
 
@@ -1969,19 +1974,27 @@ async function openCaseStudy(slug) {
   if (state.viewMode === "index") {
     for (const filter of currentUrl.searchParams.getAll("filter")) url.searchParams.append("filter", filter);
     if (currentUrl.searchParams.has("q")) url.searchParams.set("q", currentUrl.searchParams.get("q"));
+    if (currentUrl.searchParams.get("filtersOpen") === "1") url.searchParams.set("filtersOpen", "1");
   }
   url.searchParams.set("fromScroll", String(Math.round(window.scrollY)));
   url.searchParams.set("selected", slug);
   window.location.href = url.toString();
 }
 
-function focusSelectedProject() {
-  if (!state.selectedSlug) return false;
-  const selector = state.viewMode === "index" ? `.index-row[data-slug="${state.selectedSlug}"]` : `.gallery-item[data-slug="${state.selectedSlug}"]`;
-  const target = document.querySelector(selector);
-  if (!target) return false;
+function restoreListPosition() {
+  const touch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+  const slug = touch ? initialSelectedParam : initialSelectedParam && state.selectedSlug;
+  const list = state.viewMode === "index" ? els.projectList : els.galleryList;
+  const target = slug && list?.querySelector(`[data-slug="${CSS.escape(slug)}"]`);
+  if (initialScrollY !== null && (touch || !target)) {
+    if (lenisInstance) lenisInstance.scrollTo(initialScrollY, { immediate: true });
+    else window.scrollTo(0, initialScrollY);
+  }
+  if (!target) return;
+  // After a rotation, the saved offset can point to a different row.
+  const rect = target.getBoundingClientRect();
+  if (touch && initialScrollY !== null && rect.bottom > 0 && rect.top < innerHeight) return;
   target.scrollIntoView({ block: "center", behavior: "auto" });
-  return true;
 }
 
 function closeCaseStudy() {
@@ -2394,14 +2407,20 @@ function initProjectCursor() {
   let targetY = window.innerHeight * 0.5;
   let currentX = targetX;
   let currentY = targetY;
+  let cursorFrame = null;
 
   const render = () => {
     currentX += (targetX - currentX) * 0.22;
     currentY += (targetY - currentY) * 0.22;
+    const settled = Math.max(Math.abs(targetX - currentX), Math.abs(targetY - currentY)) < 0.001;
+    if (settled) {
+      currentX = targetX;
+      currentY = targetY;
+    }
     cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
-    requestAnimationFrame(render);
+    cursorFrame = settled ? null : requestAnimationFrame(render);
   };
-  requestAnimationFrame(render);
+  render();
 
   window.addEventListener(
     "pointermove",
@@ -2409,6 +2428,7 @@ function initProjectCursor() {
       if (event.pointerType && event.pointerType !== "mouse") return;
       targetX = event.clientX;
       targetY = event.clientY;
+      if (cursorFrame === null) cursorFrame = requestAnimationFrame(render);
       cursor.classList.add("is-visible");
     },
     { passive: true },
@@ -2451,7 +2471,27 @@ function initLenisSmoothScroll() {
   const isTouchDevice = window.matchMedia("(hover: none), (pointer: coarse)").matches;
   if (isTouchDevice) return;
 
-  lenisInstance = new window.Lenis({
+  // Lenis 1.1.14 routes both wheel input and programmatic jumps through scrollTo.
+  class OnDemandLenis extends window.Lenis {
+    frame = null;
+
+    scrollTo(target, options) {
+      // Reset the elapsed time while idle so the first wheel step cannot skip the easing.
+      if (this.frame === null) this.raf(performance.now());
+      super.scrollTo(target, options);
+      if (this.frame === null && this.isScrolling === "smooth") {
+        this.frame = requestAnimationFrame(this.tick);
+      }
+    }
+
+    tick = (time) => {
+      // Input can arrive after the browser timestamp for this frame.
+      this.raf(Math.max(time, this.time));
+      this.frame = this.isScrolling === "smooth" ? requestAnimationFrame(this.tick) : null;
+    };
+  }
+
+  lenisInstance = new OnDemandLenis({
     duration: 1.2,
     smoothWheel: true,
     smoothTouch: false,
@@ -2460,11 +2500,6 @@ function initLenisSmoothScroll() {
     easing: (value) => Math.min(1, 1.001 - 2 ** (-10 * value)),
   });
 
-  function raf(time) {
-    lenisInstance.raf(time);
-    requestAnimationFrame(raf);
-  }
-  requestAnimationFrame(raf);
   window.__vanlabLenis = lenisInstance;
 }
 
@@ -2542,15 +2577,22 @@ async function initializeApp() {
   initProjectCursor();
   initLocationStripHeaderSync();
   window.addEventListener("resize", handleCaseLayoutResize);
-  if (initialSelectedParam && focusSelectedProject()) {
-    return;
-  }
-  if (initialScrollY !== null) {
-    if (lenisInstance) {
-      lenisInstance.scrollTo(initialScrollY, { immediate: true });
-    } else {
-      window.scrollTo(0, initialScrollY);
-    }
+  restoreListPosition();
+  if (els.galleryList && window.matchMedia("(hover: none), (pointer: coarse)").matches) {
+    // Keep the visible cover in view when the grid switches between one and two columns.
+    let singleColumnCard;
+    window.matchMedia("(max-width: 520px)").addEventListener("change", ({ matches: singleColumn }) => {
+      let card = els.galleryList.querySelector(".is-mobile-active");
+      if (!card || !window.scrollY) return;
+      if (!singleColumn) {
+        singleColumnCard = card;
+      } else if (singleColumnCard?.isConnected) {
+        // The shorter cover in the same row can win the visibility threshold in landscape.
+        const neighbor = card.matches(":nth-child(odd)") ? card.nextElementSibling : card.previousElementSibling;
+        if (neighbor === singleColumnCard) card = singleColumnCard;
+      }
+      card.scrollIntoView({ block: "center", behavior: "instant" });
+    });
   }
 }
 

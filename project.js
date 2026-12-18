@@ -52,8 +52,8 @@ const pageState = {
   returnScroll: 0,
   sequence: [],
   imageCount: 0,
-  counterObserver: null,
-  projectVideoUnwire: null,
+  slides: [],
+  galleryScrollUnwire: null,
   projectVideoAutoplayUnwire: null,
   setStart: 0,
   setWidth: 0,
@@ -64,7 +64,6 @@ const pageState = {
   cachedMaxScale: 1.06,
   scaleAnimRaf: null,
 };
-const projectMediaWarmupCache = new Set();
 
 /* Per-slide scale lerp parameters: 0.18 reaches ~99% of the target in ~25 frames (~0.4s @ 60Hz),
    which feels like a confident glide without lagging behind the user. SCALE_EPS controls when
@@ -106,8 +105,8 @@ function getReturnContext() {
   const query = new URLSearchParams(window.location.search);
   const returnSelectedSlug = query.get("selected") || "";
   const returnView = query.get("fromView") === "index" ? "index" : "feature";
-  const rawScroll = Number(query.get("fromScroll"));
-  const returnScroll = Number.isFinite(rawScroll) && rawScroll >= 0 ? Math.round(rawScroll) : 0;
+  const rawScroll = query.has("fromScroll") ? Number(query.get("fromScroll")) : NaN;
+  const returnScroll = Number.isFinite(rawScroll) && rawScroll >= 0 ? Math.round(rawScroll) : null;
   return { returnSelectedSlug, returnView, returnScroll };
 }
 
@@ -134,7 +133,7 @@ function preserveIndexFilters(url) {
   if (pageState.returnView !== "index") return;
   const query = new URLSearchParams(window.location.search);
   for (const [key, value] of query) {
-    if (key === "filter" || key === "q") url.searchParams.append(key, value);
+    if (key === "filter" || key === "q" || key === "filtersOpen") url.searchParams.append(key, value);
   }
 }
 
@@ -144,7 +143,6 @@ function buildProjectUrl(slug) {
   detailUrl.searchParams.set("lang", pageState.language);
   detailUrl.searchParams.set("theme", getCurrentTheme());
   detailUrl.searchParams.set("fromView", pageState.returnView);
-  detailUrl.searchParams.set("fromScroll", String(pageState.returnScroll));
   detailUrl.searchParams.set("selected", slug);
   preserveIndexFilters(detailUrl);
   return detailUrl.toString();
@@ -208,7 +206,8 @@ async function resolveDetailImages(project) {
 function updateCounter(activeIndex) {
   const safeCurrent = String(Math.max(0, activeIndex) + 1).padStart(2, "0");
   const safeTotal = String(pageState.imageCount || 1).padStart(2, "0");
-  pageEls.counter.textContent = `${safeCurrent}/${safeTotal}`;
+  const text = `${safeCurrent}/${safeTotal}`;
+  if (pageEls.counter.textContent !== text) pageEls.counter.textContent = text;
 }
 
 function escapeHtml(s) {
@@ -249,7 +248,10 @@ function wireMediaSkeletons(root) {
         markError();
       }
       img.addEventListener("load", markLoaded);
-      img.addEventListener("error", markError);
+      img.addEventListener("error", () => {
+        // A missing optional format should never hide the original photo.
+        if (!window.vanlabRetryImage(img)) markError();
+      });
       return;
     }
 
@@ -312,65 +314,22 @@ function getVideoPosterPath(path) {
   return String(path).replace(/\.(mp4|webm|ogg|mov)(\?.*)?$/i, ".jpg");
 }
 
-function buildResponsiveImageTag(path, alt, options = {}) {
-  const { loading = "lazy", fetchpriority = "auto", sizes = "(max-width: 900px) 84vw, 68vw", width = 1600, height = 1000 } = options;
-  const src = escapeHtml(path);
-  return `<img src="${src}" srcset="${src} 1x, ${src} 2x" sizes="${escapeHtml(sizes)}" width="${width}" height="${height}" alt="${escapeHtml(alt)}" loading="${loading}" decoding="async" fetchpriority="${fetchpriority}" />`;
-}
-
-function getRasterSourceVariants(path) {
-  if (!path || /^https?:\/\//i.test(path) || !/\.(jpe?g|png)(\?.*)?$/i.test(path)) {
-    return { avif: "", webp: "" };
+function buildSlideImage(slide, label, first) {
+  const { path, frameRatio, mobileSource } = slide;
+  const [width, height] = frameRatio.split("/").map(Number);
+  const priority = first ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+  const img = `<img src="${escapeHtml(path)}" alt="${label}" width="${width}" height="${height}" ${priority} decoding="async" />`;
+  // Only local project JPEGs have matching AVIF and WebP files.
+  if (!/^assets\/projects\/.+\.jpe?g$/i.test(path)) {
+    return mobileSource ? `<picture class="project-slide-picture">${mobileSource}${img}</picture>` : img;
   }
-  const base = String(path).replace(/\.(jpe?g|png)(\?.*)?$/i, "");
-  return {
-    avif: `${base}.avif`,
-    webp: `${base}.webp`,
-  };
-}
-
-function buildResponsivePictureTag(path, alt, options = {}) {
-  const { sizes = "(max-width: 900px) 84vw, 68vw" } = options;
-  const variants = getRasterSourceVariants(path);
+  const base = escapeHtml(path.replace(/\.jpe?g$/i, "")).replace(/ /g, "%20");
   return `<picture class="project-slide-picture">
-    ${variants.avif ? `<source type="image/avif" srcset="${escapeHtml(variants.avif)} 1x, ${escapeHtml(variants.avif)} 2x" sizes="${escapeHtml(sizes)}" />` : ""}
-    ${variants.webp ? `<source type="image/webp" srcset="${escapeHtml(variants.webp)} 1x, ${escapeHtml(variants.webp)} 2x" sizes="${escapeHtml(sizes)}" />` : ""}
-    ${buildResponsiveImageTag(path, alt, options)}
+    ${mobileSource}
+    <source type="image/avif" srcset="${base}.avif" />
+    <source type="image/webp" srcset="${base}.webp" />
+    ${img}
   </picture>`;
-}
-
-function warmupProjectMediaPaths(paths, options = {}) {
-  const { eager = false, maxItems = Number.POSITIVE_INFINITY } = options;
-  const queue = Array.isArray(paths) ? paths.slice(0, maxItems) : [];
-  const prime = (path) => {
-    if (!path || projectMediaWarmupCache.has(path)) return;
-    projectMediaWarmupCache.add(path);
-    if (isVideoPath(path)) {
-      const video = document.createElement("video");
-      video.preload = "metadata";
-      const poster = getVideoPosterPath(path);
-      if (poster) video.poster = poster;
-      video.src = path;
-      return;
-    }
-    if (isYouTubePath(path) || isTikTokPath(path) || isFacebookPath(path) || isVimeoPath(path)) return;
-    const variants = getRasterSourceVariants(path);
-    const image = new Image();
-    image.decoding = "async";
-    image.loading = eager ? "eager" : "lazy";
-    image.src = variants.avif || variants.webp || path;
-  };
-  queue.forEach((path) => {
-    if (eager) {
-      prime(path);
-      return;
-    }
-    if (typeof window.requestIdleCallback === "function") {
-      window.requestIdleCallback(() => prime(path), { timeout: 1200 });
-      return;
-    }
-    window.setTimeout(() => prime(path), 180);
-  });
 }
 
 function isVimeoPath(path) {
@@ -649,13 +608,8 @@ function createSlide(slide, realIndex, cloneSet) {
     const captionText = String(slide.caption || "").trim();
     const captionHtml = `<figcaption class="project-slide-caption">${renderInlineRichText(captionText)}</figcaption>`;
     if (isVideoPath(slide.path)) {
-      // Autoplay-on-view: the IntersectionObserver wired in wireProjectVideoAutoplay() calls
-      // play() when the slide is >=50% visible and pause() when it leaves view. `muted` is
-      // required for browser-allowed autoplay; `loop` keeps the clip cycling while in view;
-      // `preload="metadata"` keeps off-screen slides from buffering the full clip.
-      const poster = getVideoPosterPath(slide.path);
-      const posterAttr = poster ? ` poster="${escapeHtml(poster)}"` : "";
-      wrapper.innerHTML = `<video class="project-slide-media" src="${src}" controls playsinline muted loop preload="metadata"${posterAttr} disablepictureinpicture disableremoteplayback title="${label}"></video>${captionHtml}`;
+      // Three sets share the same files. Wait for the gallery to settle on the middle set.
+      wrapper.innerHTML = `<video class="project-slide-media" data-src="${src}" controls playsinline muted loop preload="none" disablepictureinpicture disableremoteplayback title="${label}"></video>${captionHtml}`;
     } else if (isVimeoPath(slide.path)) {
       const embedSrc = escapeHtml(buildVimeoEmbedUrl(slide.path));
       wrapper.innerHTML = `<iframe class="project-slide-media project-slide-media--embed" src="${embedSrc}" title="${label}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>${captionHtml}`;
@@ -672,9 +626,7 @@ function createSlide(slide, realIndex, cloneSet) {
     } else if (isTikTokPath(slide.path)) {
       wrapper.innerHTML = `${buildTikTokPosterSlideHtml(slide.path, slide.alt)}${captionHtml}`;
     } else {
-      const fetchPriority = realIndex === 1 ? "high" : "auto";
-      const eagerLoad = realIndex === 1 ? "eager" : "lazy";
-      wrapper.innerHTML = `<img src="${src}" alt="${label}" width="1600" height="1067" loading="${eagerLoad}" fetchpriority="${fetchPriority}" decoding="async" />${captionHtml}`;
+      wrapper.innerHTML = buildSlideImage(slide, label, cloneSet === 0 && realIndex === 1) + captionHtml;
     }
   }
   return wrapper;
@@ -701,63 +653,6 @@ function recenterIfNeeded() {
   if (next !== pageEls.gallery.scrollLeft) {
     pageEls.gallery.scrollLeft = next;
   }
-}
-
-function wireCounterObserver() {
-  if (pageState.counterObserver) {
-    pageState.counterObserver.disconnect();
-    pageState.counterObserver = null;
-  }
-
-  const slides = Array.from(pageEls.gallery.querySelectorAll('.project-slide[data-countable="true"]'));
-  if (!slides.length) {
-    updateCounter(0);
-    return;
-  }
-
-  // Pick the countable slide whose horizontal center is nearest the gallery's center.
-  // The previous IntersectionObserver approach let "last entry to exceed 0.6" win, which
-  // is non-deterministic when multiple slides are simultaneously above threshold (slide
-  // widths range 35vw–72vw, so several can be visible at once) — causing skipped/wrong numbers.
-  let pendingFrame = null;
-  const pickActive = () => {
-    pendingFrame = null;
-    const galleryRect = pageEls.gallery.getBoundingClientRect();
-    const galleryCenter = galleryRect.left + galleryRect.width / 2;
-    let bestSlide = null;
-    let bestDistance = Infinity;
-    for (const slide of slides) {
-      const rect = slide.getBoundingClientRect();
-      if (rect.right < galleryRect.left || rect.left > galleryRect.right) continue;
-      const distance = Math.abs(rect.left + rect.width / 2 - galleryCenter);
-      if (distance < bestDistance) {
-        bestDistance = distance;
-        bestSlide = slide;
-      }
-    }
-    if (!bestSlide) return;
-    const counterIndex = Number(bestSlide.dataset.counterIndex || -1);
-    if (counterIndex < 0) return;
-    updateCounter(counterIndex);
-  };
-
-  const onScroll = () => {
-    if (pendingFrame != null) return;
-    pendingFrame = requestAnimationFrame(pickActive);
-  };
-
-  pageEls.gallery.addEventListener("scroll", onScroll, { passive: true });
-  pageState.counterObserver = {
-    disconnect() {
-      if (pendingFrame != null) {
-        cancelAnimationFrame(pendingFrame);
-        pendingFrame = null;
-      }
-      pageEls.gallery.removeEventListener("scroll", onScroll);
-    },
-  };
-
-  pickActive();
 }
 
 function mediaRectVisibleInScrollerArea(rect, scrollerRect) {
@@ -794,12 +689,8 @@ function smoothStep01(t) {
  */
 function tickScaleAnim() {
   pageState.scaleAnimRaf = null;
-  const scroller = pageEls.gallery;
-  if (!scroller) return;
-  const slides = scroller.querySelectorAll(".project-slide");
   let needsMore = false;
-  for (const slide of slides) {
-    if (!(slide instanceof HTMLElement)) continue;
+  for (const slide of pageState.slides) {
     const target = slide.__targetScale != null ? slide.__targetScale : 1;
     const current = slide.__currentScale != null ? slide.__currentScale : 1;
     let next;
@@ -838,43 +729,33 @@ function ensureScaleAnimRunning() {
  *
  * Scale photos and videos uniformly while keeping the project text stationary.
  */
-function syncProjectGalleryScrollState() {
+function syncProjectGalleryScrollState(pickCounter = false) {
   const scroller = pageEls.gallery;
-  if (!scroller) return;
-
-  if (!pageState.hasUserInteracted) {
-    const slides = scroller.querySelectorAll(".project-slide");
-    for (const slide of slides) {
-      if (!(slide instanceof HTMLElement)) continue;
-      slide.__targetScale = 1;
-      slide.__currentScale = 1;
-      if (slide.dataset.scrollScale !== "1.000") {
-        slide.style.setProperty("--project-scroll-scale", "1");
-        slide.dataset.scrollScale = "1.000";
-      }
-      if (slide.dataset.scrollFront === "1") {
-        slide.style.removeProperty("z-index");
-        slide.dataset.scrollFront = "";
-      }
-    }
-    return;
-  }
-
+  if (!scroller || (!pageState.hasUserInteracted && !pickCounter)) return;
   const scrollerRect = scroller.getBoundingClientRect();
   if (scrollerRect.width < 2) return;
 
   const rootCx = (scrollerRect.left + scrollerRect.right) / 2;
   const maxExtra = pageState.cachedMaxScale - 1;
-  const slides = scroller.querySelectorAll(".project-slide");
+  let nearestSlide = null;
+  let nearestDistance = Infinity;
 
   const candidates = [];
   let frontSlide = null;
   let frontT = -1;
 
-  for (const slide of slides) {
-    if (!(slide instanceof HTMLElement)) continue;
-    if (slide.classList.contains("project-empty")) continue;
+  for (const slide of pageState.slides) {
     const rect = slide.getBoundingClientRect();
+    // Reuse the transformed bounds for the counter. Keep DOM order for tied centers.
+    if (pickCounter && rect.right >= scrollerRect.left && rect.left <= scrollerRect.right &&
+        slide.dataset.countable === "true") {
+      const distance = Math.abs(rect.left + rect.width / 2 - rootCx);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearestSlide = slide;
+      }
+    }
+    if (!pageState.hasUserInteracted) continue;
     if (rect.width < 2 || rect.height < 2) {
       // Off-screen / unmeasured: snap target+current to 1 so when it scrolls back into view the
       // glide starts from rest instead of jumping mid-animation.
@@ -907,8 +788,9 @@ function syncProjectGalleryScrollState() {
       }
     }
 
-    candidates.push({ slide, scale, t });
+    candidates.push({ slide, scale });
   }
+  if (nearestSlide) updateCounter(Number(nearestSlide.dataset.counterIndex));
 
   // Write phase: only update the *target* scale here. The actual CSS variable is animated
   // toward this target by tickScaleAnim() on a separate rAF loop, which gives a smooth glide
@@ -932,12 +814,10 @@ function syncProjectGalleryScrollState() {
   if (needAnim) ensureScaleAnimRunning();
 }
 
-/** Wire the per-frame scale sync to scroll/resize. (Name kept for backward compatibility with
- *  the renderSequence/renderNotFound teardown hooks; there's no longer any video pause logic.) */
-function wireProjectVideoPause() {
-  if (pageState.projectVideoUnwire) {
-    pageState.projectVideoUnwire();
-    pageState.projectVideoUnwire = null;
+function wireGalleryScroll() {
+  if (pageState.galleryScrollUnwire) {
+    pageState.galleryScrollUnwire();
+    pageState.galleryScrollUnwire = null;
   }
   const root = pageEls.gallery;
   if (!root) return;
@@ -945,14 +825,19 @@ function wireProjectVideoPause() {
   refreshProjectMaxScaleCache();
 
   let raf = null;
+  let counterDirty = false;
   const schedule = () => {
-    if (raf) return;
+    if (raf !== null) return;
     raf = requestAnimationFrame(() => {
       raf = null;
-      syncProjectGalleryScrollState();
+      syncProjectGalleryScrollState(counterDirty);
+      counterDirty = false;
     });
   };
-  const onScroll = () => schedule();
+  const onScroll = () => {
+    counterDirty = true;
+    schedule();
+  };
   const onResize = () => {
     refreshProjectMaxScaleCache();
     schedule();
@@ -961,8 +846,8 @@ function wireProjectVideoPause() {
   root.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onResize, { passive: true });
 
-  pageState.projectVideoUnwire = () => {
-    if (raf) {
+  pageState.galleryScrollUnwire = () => {
+    if (raf !== null) {
       cancelAnimationFrame(raf);
       raf = null;
     }
@@ -970,8 +855,7 @@ function wireProjectVideoPause() {
     window.removeEventListener("resize", onResize);
   };
 
-  schedule();
-  requestAnimationFrame(() => requestAnimationFrame(schedule));
+  syncProjectGalleryScrollState(true);
 }
 
 function wireProjectVideoAutoplay() {
@@ -981,30 +865,51 @@ function wireProjectVideoAutoplay() {
   }
   const root = pageEls.gallery;
   if (!root) return;
-  if (typeof IntersectionObserver !== "function") return;
-
   const videos = root.querySelectorAll("video.project-slide-media");
-  console.log("[video-autoplay] wiring", videos.length, "video(s)");
   if (!videos.length) return;
 
-  // Pre-arm: muted+playsinline are required for browser-allowed autoplay.
-  videos.forEach((v) => {
-    v.muted = true;
-    v.playsInline = true;
-    v.setAttribute("muted", "");
-    v.setAttribute("playsinline", "");
-  });
+  // A poster can finish before metadata (or be the only thing loaded on a wide slide).
+  const preparePoster = (video) => {
+    const poster = getVideoPosterPath(video.dataset.src);
+    if (!poster) return;
+    const preview = new Image();
+    preview.onload = () => {
+      if (!root.contains(video)) return;
+      video.poster = poster;
+      video.parentElement.classList.add("is-loaded");
+    };
+    preview.src = poster;
+  };
+  if (typeof IntersectionObserver !== "function") {
+    videos.forEach((video) => {
+      preparePoster(video);
+      video.src = video.dataset.src;
+    });
+    return;
+  }
+
+  const posters = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      posters.unobserve(entry.target);
+      preparePoster(entry.target);
+    }
+  }, { root, rootMargin: "0px 100%" });
 
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         const v = entry.target;
-        if (!(v instanceof HTMLVideoElement)) return;
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+        if (!root.contains(v)) return;
+        // Enable native controls even if less than half of a landscape clip fits on mobile.
+        if (entry.isIntersecting && !v.hasAttribute("src")) v.src = v.dataset.src;
+        if (!document.hidden && entry.isIntersecting && entry.intersectionRatio >= 0.5) {
           if (!v.muted) v.muted = true;
           const p = v.play();
           if (p && typeof p.catch === "function") {
-            p.catch((err) => console.warn("[video-autoplay] play blocked:", err?.name || err));
+            p.catch((err) => {
+              if (err?.name !== "AbortError") console.warn("[video-autoplay] play blocked:", err?.name || err);
+            });
           }
         } else {
           v.pause();
@@ -1014,7 +919,11 @@ function wireProjectVideoAutoplay() {
     { root: null, threshold: [0, 0.5, 1] }
   );
 
-  videos.forEach((v) => io.observe(v));
+  videos.forEach((v) => {
+    v.muted = true;
+    posters.observe(v);
+    io.observe(v);
+  });
 
   const onVisibilityChange = () => {
     if (document.hidden) videos.forEach((v) => v.pause());
@@ -1022,7 +931,9 @@ function wireProjectVideoAutoplay() {
   document.addEventListener("visibilitychange", onVisibilityChange);
 
   pageState.projectVideoAutoplayUnwire = () => {
+    posters.disconnect();
     io.disconnect();
+    videos.forEach((v) => v.pause());
     document.removeEventListener("visibilitychange", onVisibilityChange);
   };
 }
@@ -1093,9 +1004,9 @@ function wireHorizontalWheel() {
 }
 
 function renderNotFound() {
-  if (pageState.projectVideoUnwire) {
-    pageState.projectVideoUnwire();
-    pageState.projectVideoUnwire = null;
+  if (pageState.galleryScrollUnwire) {
+    pageState.galleryScrollUnwire();
+    pageState.galleryScrollUnwire = null;
   }
   if (pageState.projectVideoAutoplayUnwire) {
     pageState.projectVideoAutoplayUnwire();
@@ -1106,14 +1017,15 @@ function renderNotFound() {
     pageState.scaleAnimRaf = null;
   }
   pageEls.gallery.classList.remove("is-initializing");
+  pageState.slides = [];
   pageEls.gallery.innerHTML = `<article class="project-empty">${pageI18n[pageState.language].notFound}</article>`;
   updateCounter(0);
 }
 
 function renderSequence() {
-  if (pageState.projectVideoUnwire) {
-    pageState.projectVideoUnwire();
-    pageState.projectVideoUnwire = null;
+  if (pageState.galleryScrollUnwire) {
+    pageState.galleryScrollUnwire();
+    pageState.galleryScrollUnwire = null;
   }
   if (pageState.projectVideoAutoplayUnwire) {
     pageState.projectVideoAutoplayUnwire();
@@ -1124,10 +1036,15 @@ function renderSequence() {
     pageState.scaleAnimRaf = null;
   }
   pageEls.gallery.classList.add("is-initializing");
+  pageState.slides = [];
   pageEls.gallery.innerHTML = "";
   [-1, 0, 1].forEach((cloneSet) => {
     pageState.sequence.forEach((slide, realIndex) => {
       const node = createSlide(slide, realIndex, cloneSet);
+      node.__currentScale = node.__targetScale = 1;
+      node.style.setProperty("--project-scroll-scale", "1");
+      node.dataset.scrollScale = "1.000";
+      pageState.slides.push(node);
       pageEls.gallery.appendChild(node);
     });
   });
@@ -1141,8 +1058,7 @@ function renderSequence() {
     // Open on intro frame: metadata + first image visible
     pageEls.gallery.scrollLeft = pageState.setStart;
     updateCounter(0);
-    wireCounterObserver();
-    wireProjectVideoPause();
+    wireGalleryScroll();
     wireProjectVideoAutoplay();
     requestAnimationFrame(() => {
       pageEls.gallery.classList.remove("is-initializing");
@@ -1158,7 +1074,7 @@ function updateOutboundNavLinks() {
   const backUrl = new URL(backPage, window.location.href);
   backUrl.searchParams.set("lang", pageState.language);
   backUrl.searchParams.set("theme", getCurrentTheme());
-  backUrl.searchParams.set("scroll", String(pageState.returnScroll));
+  if (pageState.returnScroll !== null) backUrl.searchParams.set("scroll", String(pageState.returnScroll));
   backUrl.searchParams.set("selected", pageState.currentSlug);
   preserveIndexFilters(backUrl);
   pageEls.backLink.href = backUrl.toString();
@@ -1176,8 +1092,6 @@ async function renderPage() {
   const details = await resolveDetailImages(project);
   const primaryCover = project.coverPath;
   const orderedImages = project.listingCoverOnly ? details : [primaryCover, ...details.filter((path) => path !== primaryCover)];
-  warmupProjectMediaPaths(orderedImages.slice(0, 3), { eager: true, maxItems: 3 });
-  warmupProjectMediaPaths(orderedImages, { eager: false, maxItems: 8 });
   const localizedDescriptions = Array.isArray(project.detailDescriptions?.[pageState.language])
     ? project.detailDescriptions[pageState.language]
     : Array.isArray(project.detailDescriptions?.en)
@@ -1192,10 +1106,12 @@ async function renderPage() {
       const ytPosterRaw = String(project.youtubePosterPath || "").trim();
       const youtubePosterPath =
         isYouTubePath(path) && ytPosterRaw && !isYouTubePath(ytPosterRaw) ? ytPosterRaw : "";
+      const frameRatio = getFrameRatio(project, path, youtubePosterPath);
       return {
         type: "image",
         path,
-        frameRatio: getFrameRatio(project, path, youtubePosterPath),
+        frameRatio,
+        mobileSource: window.vanlabMobileSource(project, path, `(max-width: 720px) 100vw, calc(80dvh * ${frameRatio})`),
         alt:
           String(localizedDescriptions[index] || "").trim() ||
           `${project.name} ${detailNumber === 0 ? "cover" : `detail ${detailNumber}`}`,
