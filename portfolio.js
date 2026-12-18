@@ -1421,11 +1421,6 @@ const indexFields = [
   ["role", "thPosition"],
 ];
 
-const indexColors = [
-  "#2356c8", "#ed493d", "#c9bfb0", "#d8eb00", "#ffbd08", "#20453f",
-  "#242227", "#ed8969", "#eb1490", "#ff703d", "#ad213f", "#213d73",
-];
-
 function indexSearchText(value) {
   return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d")
     .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
@@ -1504,19 +1499,19 @@ function renderIndexList() {
     return `<fieldset data-field="${field}"><legend>${escapeHtmlAttr(title)}</legend>${options}</fieldset>`;
   }).join("");
 
-  const records = state.items.map((project, index) => {
+  const records = state.items.map(project => {
     const keywords = [project.name, project.client, project.agency, project.concept];
     const tags = [];
     for (const { field, labels } of groups) {
       const values = indexValues(project[field]);
       for (const key of values) {
         keywords.push(key, translations[key]);
-        if (field === "year" || field === "role" || (field === "category" && key === values[0])) {
+        if (field === "role" || (field === "category" && key === values[0])) {
           tags.push(labels.get(key));
         }
       }
     }
-    const row = createIndexRow(project, index, tags, previewsEnabled);
+    const row = createIndexRow(project, tags, previewsEnabled);
     return { project, row, text: indexSearchText(keywords.join(" ")) };
   });
 
@@ -1571,18 +1566,17 @@ function renderIndexList() {
   applyFilters(false);
 }
 
-function createIndexRow(project, index, tags, previewsEnabled) {
+function createIndexRow(project, tags, previewsEnabled) {
   const row = document.createElement("li");
   row.className = "index-row";
   row.dataset.slug = project.slug;
-  row.style.setProperty("--swatch", indexColors[index % indexColors.length]);
   const concept = getLocalizedValue(project.concept);
   // Keep existing subtitles intact and reserve long concepts for the detail page.
   const fullTitle = `${project.name} — ${concept}`;
   const title = concept && !project.name.includes("—") && fullTitle.length <= 50 ? fullTitle : project.name;
   row.innerHTML = `
     <button type="button" class="index-project">
-      <span class="index-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+      <time class="index-year">${escapeHtmlAttr(project.year)}</time>
       <span class="index-project-name">${escapeHtmlAttr(title)}</span>
       <span class="index-tags">${tags.map(label => `<span>${escapeHtmlAttr(label)}</span>`).join("")}</span>
     </button>`;
