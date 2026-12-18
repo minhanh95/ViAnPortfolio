@@ -1,225 +1,238 @@
 /* Project index */
-.index-wrap {
-  --index-muted: color-mix(in srgb, var(--text) 70%, var(--bg));
-  position: relative;
+html[data-theme="light"] body[data-page="projects"] {
+  --bg: #fff;
+  --text: #141414;
+  --line: #dedede;
+  --page-bg: #fff;
+  --header-bg-scrolled: rgb(255 255 255 / 90%);
 }
 
-.index-tools, .index-search, .index-active-filters, .index-tags, .index-options label {
+.index-wrap {
+  --index-muted: color-mix(in srgb, var(--text) 68%, var(--bg));
+  --index-rule: color-mix(in srgb, var(--text) 32%, var(--bg));
+  position: relative;
+  padding-top: clamp(1rem, 1.8vw, 2rem);
+}
+
+#indexTitle {
+  margin: 0 0 clamp(2rem, 3.8vw, 4rem) -0.055em;
+  font: 400 clamp(3.5rem, 6.6vw, 8rem)/1 Arial, sans-serif;
+  letter-spacing: -0.056em;
+}
+
+.index-wrap button {
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.index-tools, #indexFilters, .index-search, .index-active-filters, #activeFilters {
   display: flex;
-  align-items: center;
-  gap: 0.4rem;
 }
 
 .index-tools {
-  padding: 0.6rem 0 1.25rem;
-  gap: 1rem;
-  font-size: 0.82rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2rem, 4.4vw, 4.5rem);
+  font-size: clamp(0.7rem, 0.83vw, 0.9rem);
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+#indexFilters {
+  flex-wrap: wrap;
+  gap: 1.4rem clamp(1.75rem, 4vw, 5rem);
+}
+
+#indexFilters fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 8vw;
+}
+
+#indexFilters:not(.is-expanded) :is([data-field="industry"], [data-field="role"]),
+#indexFilters:not(.is-expanded) [data-field="service"] label:nth-of-type(n+5),
+#toggleFilters span:last-child {
+  display: none;
+}
+
+#indexFilters legend, .index-actions button {
+  font-size: 0.93em;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+}
+
+#indexFilters legend {
+  padding: 0;
+  margin-bottom: 1.2em;
   color: var(--index-muted);
 }
 
+#indexFilters label {
+  display: block;
+  width: fit-content;
+  cursor: pointer;
+}
+
+#indexFilters input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+#indexFilters input:focus-visible + span, .index-project:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+#indexFilters input:checked + span, #indexFilters label:hover, .index-actions button:hover, #resetFilters {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+#indexFilters input:checked + span {
+  font-weight: 700;
+}
+
+.index-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.1em;
+}
+
 .index-search {
-  padding: 0.6rem 0.9rem;
-  gap: 0.65rem;
-  border: 1px solid var(--line);
-  border-radius: 2rem;
-  width: min(25rem, 60%);
-  background: var(--glass);
+  gap: 0.5em;
+  align-items: center;
+  border-bottom: 1px solid var(--index-rule);
+  padding-bottom: 0.35em;
+  width: 13em;
 }
 
 .index-search:focus-within {
-  border-color: var(--index-muted);
+  border-color: currentColor;
 }
 
 .index-search input {
-  flex: 1;
-  font: inherit;
+  width: 100%;
   min-width: 0;
-  color: var(--text);
+  padding: 0;
+  font: inherit;
+  color: inherit;
   border: none;
   outline: none;
   background: none;
 }
 
-.index-search input::placeholder {
+.index-search input::placeholder, #resultCount {
   color: var(--index-muted);
+}
+
+.index-active-filters, #activeFilters {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.index-active-filters {
+  margin-bottom: 1rem;
+}
+
+.index-active-filters:has(#resetFilters[hidden]), #activeFilters:empty {
+  display: none;
+}
+
+#activeFilters button {
+  border: 1px solid var(--index-rule);
+  border-radius: 2em;
+  padding: 0.3em 0.8em;
 }
 
 #resultCount {
   margin-left: auto;
+}
+
+#projectList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1.1rem, 2.04vw, 2.25rem);
+  line-height: 1.18;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+}
+
+.index-row {
+  border-bottom: 1px solid var(--index-rule);
+}
+
+.index-row:first-child {
+  border-top: 1px solid var(--index-rule);
+}
+
+.index-wrap .index-project {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.3em 0;
+  letter-spacing: inherit;
+  text-align: left;
+}
+
+.index-project:hover, #activeFilters button:hover {
+  background: var(--interactive-hover);
+}
+
+.index-number {
+  display: flex;
+  flex: none;
+  width: 4.75em;
+  align-items: center;
   font-variant-numeric: tabular-nums;
 }
 
-.index-wrap button {
-  font: inherit;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  border: none;
-  padding: 0;
-}
-
-#resetFilters {
-  color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.index-active-filters, .index-tags {
-  flex-wrap: wrap;
-}
-
-.index-active-filters:not(:empty) {
-  padding-bottom: 1rem;
-}
-
-.index-active-filters button {
-  border: 1px solid var(--label-fg);
-  border-radius: 2rem;
-  font-size: 0.78rem;
-  padding: 0.3rem 0.65rem;
-}
-
-.index-active-filters button:hover, .index-options label:hover {
-  background: var(--interactive-active);
-}
-
-.projects-table {
-  table-layout: fixed;
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.projects-table th, .projects-table td {
-  text-align: center;
-  vertical-align: middle;
-  padding: 0.8rem 0.4rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.projects-table th {
-  position: relative;
-  padding-block: 0;
-  color: var(--index-muted);
-}
-
-@media (min-width: 761px) {
-  .projects-table th:nth-child(1) { width: 17%; }
-  .projects-table th:nth-child(2) { width: 18%; }
-  .projects-table th:nth-child(3) { width: 15%; }
-}
-
-.projects-table summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  cursor: pointer;
-  min-height: 2.75rem;
-  list-style: none;
-}
-
-.projects-table summary::-webkit-details-marker { display: none; }
-
-.projects-table summary::after {
+.index-number::after {
   content: "";
-  width: 0.44rem;
-  height: 0.44rem;
-  flex: none;
-  border-right: 1.5px solid;
-  border-bottom: 1.5px solid;
-  transform: translateY(-2px) rotate(45deg);
+  margin: 0 1.1em 0 auto;
+  width: 0.74em;
+  height: 0.74em;
+  border-radius: 0.08em;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 15%);
 }
 
-.projects-table details[open] summary::after {
-  transform: translateY(2px) rotate(225deg);
-}
-
-.projects-table details[open], .projects-table summary:hover, .projects-table .has-filter {
-  color: var(--text);
-}
-
-.projects-table .has-filter summary {
-  box-shadow: inset 0 -2px currentColor;
-}
-
-.index-options {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 5;
-  width: max-content;
-  min-width: 10rem;
-  max-width: min(20rem, 90vw);
-  max-height: 55dvh;
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 0.35rem;
-  background: var(--bg-2);
-  box-shadow: var(--soft-shadow);
-  border: 1px solid var(--line);
-  border-radius: 0.75rem;
-  text-transform: none;
-  letter-spacing: normal;
-  font-weight: 400;
-}
-
-.projects-table th:first-child .index-options { left: 0; transform: none; }
-.projects-table th:last-child .index-options { left: auto; right: 0; transform: none; }
-
-.index-options label {
-  padding: 0.48rem;
-  border-radius: 0.4rem;
-  cursor: pointer;
-}
-
-.index-options input {
-  accent-color: var(--text);
-  cursor: pointer;
+.index-project-name {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 .index-tags {
-  justify-content: center;
-  gap: 0.32rem;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.42em;
+  margin-left: auto;
+  padding-left: 1rem;
+  max-width: 45%;
+  font-size: clamp(0.56rem, 0.74vw, 0.8rem);
+  letter-spacing: 0;
+  text-transform: uppercase;
 }
 
-.index-tag {
-  --tone: var(--text);
-  display: inline-block;
-  font-size: clamp(0.74rem, 0.94vw, 0.84rem);
-  line-height: 1.35;
-  font-weight: 500;
-  padding: 0.29em 0.85em;
-  border-radius: 1.5rem;
-  background: color-mix(in srgb, var(--tone) 20%, var(--bg));
-  color: color-mix(in srgb, var(--tone) 55%, var(--text));
-  overflow-wrap: anywhere;
+.index-tags span {
+  padding: 0.16em 0.7em;
+  border-radius: 2em;
+  border: 1px solid var(--index-rule);
 }
 
-.index-tag[data-tone="purple"] { --tone: #aa77ed; }
-.index-tag[data-tone="lilac"] { --tone: #d398ed; }
-.index-tag[data-tone="teal"] { --tone: #48c8c4; }
-.index-tag[data-tone="mint"] { --tone: #69ce8b; }
-.index-tag[data-tone="red"] { --tone: #ff5757; }
-.index-tag[data-tone="coral"] { --tone: #ff9462; }
-.index-tag[data-tone="gold"] { --tone: #fdb432; }
-.index-tag[data-tone="blue"] { --tone: #639cff; }
-.index-tag[data-tone="pink"] { --tone: #ed7ead; }
-
-html[data-theme="light"] .index-tag {
-  color: color-mix(in srgb, var(--tone) 30%, var(--text));
-}
-
-.projects-table .index-project-name {
-  margin-top: 0.38rem;
-  font-size: 0.8rem;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-}
-
-.projects-table tbody tr:hover .index-project-name {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
 
 #indexEmpty {
   margin: 4rem 0;
@@ -374,96 +387,62 @@ body[data-page="projects"] #indexView.reveal.in-view {
   transition: none;
 }
 
+@media (min-width: 651px) and (max-width: 950px) {
+  .site-header {
+    grid-template-columns: 1fr auto 1fr;
+  }
+}
+
+@media (max-width: 760px), (hover: none), (pointer: coarse) {
+  #togglePreviews, .index-preview { display: none; }
+}
+
 @media (max-width: 760px) {
   .header-nav {
     flex-wrap: nowrap;
     gap: 0.45rem;
   }
 
+  .view-toggle { gap: 0.45rem; }
+  .view-btn { font-size: 0.65rem; padding-inline: 0.25rem; }
+
   .index-tools {
-    flex-wrap: wrap;
-    gap: 0.7rem;
-    padding-bottom: 0.65rem;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
   }
 
-  .index-search {
-    width: 100%;
-    font-size: 1rem;
-  }
-
-  #resultCount { margin: 0 auto 0 0; }
-
-  .projects-table, .projects-table thead, .projects-table tbody {
-    display: block;
-  }
-
-  .projects-table thead tr {
-    display: flex;
-    flex-wrap: wrap;
-    position: relative;
-    gap: 0.25rem;
-    padding-bottom: 0.75rem;
-  }
-
-  .projects-table thead tr th {
-    position: static;
-    flex: none;
-    padding: 0;
-    border: 0;
-    font-size: 0.72rem;
-    letter-spacing: normal;
-    text-transform: none;
-  }
-
-  .projects-table summary {
-    min-height: 2.25rem;
-    white-space: nowrap;
-    padding: 0 0.7rem;
-    border: 1px solid var(--line);
-    border-radius: 2rem;
-  }
-
-  .projects-table thead .index-options {
-    width: 100%;
-    max-width: 100%;
-    top: calc(100% - 0.5rem);
-  }
-
-  .projects-table tbody tr {
-    display: block;
-    padding: 0.8rem 0;
-  }
-
-  .projects-table tbody tr td {
-    display: grid;
-    grid-template-columns: minmax(5.4rem, 28%) minmax(0, 1fr);
-    gap: 0.55rem;
+  .index-actions {
+    flex-direction: row;
+    justify-content: space-between;
     align-items: center;
-    padding: 0.2rem 0;
-    border: none;
-    text-align: left;
+    gap: 0.6rem;
   }
 
-  .projects-table td:not(:first-child)::before {
-    content: attr(data-label);
-    font-weight: 400;
-    font-size: 0.75rem;
-    color: var(--index-muted);
+  .index-search { width: min(58%, 14rem); font-size: 1rem; }
+  #toggleFilters span:first-child, #indexFilters:not(.is-expanded) { display: none; }
+  #toggleFilters span:last-child { display: inline; }
+
+  #indexFilters legend { margin-bottom: 0.4em; }
+  #indexFilters label { padding: 0.3em 0; }
+
+  .index-wrap .index-project {
+    --indent: 3.63rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+    padding: 0.7em 0;
+    row-gap: 0.42em;
   }
 
-  .projects-table .index-tags { justify-content: flex-start; }
-  .projects-table .index-project-name {
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin: 0;
-    text-align: left;
+  .index-number { width: var(--indent); }
+  .index-number::after { margin-right: 0.64em; width: 0.66em; height: 0.66em; }
+  .index-project-name { flex: 1; }
+  .index-tags {
+    flex-basis: 100%;
+    max-width: none;
+    padding-left: var(--indent);
+    justify-content: flex-start;
+    font-size: 0.6rem;
   }
-
-  .projects-table td:first-child { margin-bottom: 0.4rem; }
 }
-
-@media (max-width: 370px) {
-  .index-search input::placeholder { font-size: 0.8rem; }
-}
-
-
