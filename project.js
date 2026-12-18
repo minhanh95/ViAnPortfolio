@@ -6,7 +6,6 @@ const pageI18n = {
     metaClient: "Khách hàng",
     metaAgency: "Đơn vị phối hợp",
     metaIndustry: "Ngành hàng",
-    metaType: "Loại dự án",
     metaConcept: "Ý tưởng",
     metaService: "Dịch vụ",
     metaRole: "Vai trò",
@@ -27,7 +26,6 @@ const pageI18n = {
     metaClient: "Client",
     metaAgency: "Agency",
     metaIndustry: "Industry",
-    metaType: "Project type",
     metaConcept: "Concept",
     metaService: "Service",
     metaRole: "Role",
@@ -603,12 +601,10 @@ function buildMetaMarkup(project) {
   ).join("");
 
   const category = pickLocalizedField(project.category, lang);
-  const scope = `<p><strong>${escapeHtml(text.metaType)}</strong> ${escapeHtml(category)}</p>`
+  const scope = (category ? `<p>${escapeHtml(category)}</p>` : "")
     + buildWorkCopy(pickLocalizedField(project.scopeOfWork, lang));
-  const deliveryTitle = pickLocalizedField(project.deliverableLabel, lang);
-  const deliverables = (deliveryTitle ? `<strong>${escapeHtml(deliveryTitle)}</strong>` : "")
-    + buildWorkCopy(pickLocalizedField(project.deliverable, lang));
-  const credits = (project.agency ? `<p><strong>${escapeHtml(text.metaAgency)}</strong> ${escapeHtml(project.agency)}</p>` : "")
+  const deliverables = buildWorkCopy(pickLocalizedField(project.deliverable, lang));
+  const credits = (project.agency ? `<p>${escapeHtml(text.metaAgency)}: ${escapeHtml(project.agency)}</p>` : "")
     + (project.credits ? `<p class="project-meta-credits">${escapeHtml(project.credits)}</p>` : "");
   const concept = pickLocalizedField(project.concept, lang);
   const description = pickLocalizedField(project.description, lang);
