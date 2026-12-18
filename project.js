@@ -10,14 +10,11 @@ const pageI18n = {
     metaConcept: "Ý tưởng",
     metaService: "Dịch vụ",
     metaRole: "Vai trò",
-    metaFormats: "Hình thức",
     metaCredits: "Ê-kíp thực hiện",
     metaObjective: "Mục tiêu",
     metaScope: "Phạm vi công việc",
     metaDescription: "Mô tả",
     metaDeliverable: "Bàn giao",
-    metaWebsite: "Website",
-    metaTypeface: "Kiểu chữ",
     notFound: "Không tìm thấy dự án.",
     themeToggleLabel: "Đổi giao diện",
     themeDarkShort: "Tối",
@@ -34,14 +31,11 @@ const pageI18n = {
     metaConcept: "Concept",
     metaService: "Service",
     metaRole: "Role",
-    metaFormats: "Formats",
     metaCredits: "Team Credits",
     metaObjective: "Objective",
     metaScope: "Scope of Work",
     metaDescription: "Description",
     metaDeliverable: "Deliverables",
-    metaWebsite: "Website",
-    metaTypeface: "Typeface",
     notFound: "Project not found.",
     themeToggleLabel: "Switch theme",
     themeDarkShort: "Dark",
@@ -544,13 +538,6 @@ function getFrameRatio(project, path, customPoster) {
   return isFacebookPath(path) || isTikTokPath(path) || path.includes("/shorts/") ? "9 / 16" : "16 / 9";
 }
 
-function getScopeLines(scope, lang) {
-  if (!scope) return [];
-  if (Array.isArray(scope)) return scope;
-  const lines = scope[lang] || scope.en;
-  return Array.isArray(lines) ? lines : [];
-}
-
 function buildDescriptionParagraphs(text) {
   // Only standalone bold lines are headings. Inline emphasis and links stay in the copy.
   return text.split(/^(\*\*[^*\n]+\*\*)\s*$/gm)
@@ -574,56 +561,46 @@ function buildMetaSection(label, content) {
   </details>`;
 }
 
-function buildDeliverableSection(project, lang, label) {
-  const block = project.deliverable?.[lang] || project.deliverable?.en;
-  if (!block) return "";
-  const rawLead = typeof block.lead === "string" ? block.lead.trim() : "";
-  const normalizedLead = rawLead.toLowerCase();
-  const normalizedLabel = String(label || "").trim().toLowerCase();
-  const isDuplicateLead =
-    normalizedLead &&
-    (normalizedLead === normalizedLabel || normalizedLead === `${normalizedLabel}s` || normalizedLead === `${normalizedLabel}es`);
-  const lead =
-    rawLead && !isDuplicateLead ? `<p class="project-meta-deliverable-lead">${renderInlineRichText(rawLead)}</p>` : "";
-  const groups = Array.isArray(block.groups) ? block.groups : [];
-  const groupsHtml = groups
-    .map((g) => {
-      const title = String(g.title || "").trim();
-      const titleHtml = title ? `<h3 class="project-meta-deliverable-subtitle">${renderInlineRichText(title)}</h3>` : "";
-      const items = (Array.isArray(g.items) ? g.items : [])
-        .map((item) => `<li>${renderInlineRichText(item)}</li>`)
-        .join("");
-      return `<div class="project-meta-deliverable-group">${titleHtml}<ul class="project-meta-deliverable-list">${items}</ul></div>`;
-    })
-    .join("");
-  return lead + (groupsHtml ? `<div class="project-meta-deliverable-groups">${groupsHtml}</div>` : "");
+function buildWorkCopy(content) {
+  if (!content) return "";
+  // Consecutive bullet lines form a list beneath their original subheading.
+  return content.split(/\n+/).reduce((blocks, line) => {
+    if (line.startsWith("- ")) {
+      if (!Array.isArray(blocks.at(-1))) blocks.push([]);
+      blocks.at(-1).push(line.slice(2));
+    } else {
+      blocks.push(line);
+    }
+    return blocks;
+  }, []).map((block) => Array.isArray(block)
+    ? `<ul>${block.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
+    : `<p>${escapeHtml(block)}</p>`
+  ).join("");
 }
 
 function buildMetaMarkup(project) {
   const lang = pageState.language;
   const text = pageI18n[lang];
+  const splitLines = (field) => pickLocalizedField(field, lang).split(/,\s*/).join("\n");
   const facts = [
-    [text.metaYear, String(project.year)],
+    [text.metaYear, project.year],
     [text.metaClient, project.client],
-    [text.metaAgency, project.agency],
-    [text.metaIndustry, project.industry],
-    [text.metaType, project.category],
-    [text.metaObjective, project.objective],
-    [text.metaService, project.service],
-    [text.metaFormats, project.formats],
-    [text.metaRole, project.role],
-    [text.metaWebsite, project.website],
-    [text.metaTypeface, project.typeface],
-  ].map(([label, field]) => {
-    const value = pickLocalizedField(field, lang).trim();
-    if (!value) return "";
-    return `<div class="project-meta-fact"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`;
-  }).join("");
+    [text.metaIndustry, pickLocalizedField(project.industry, lang)],
+    [text.metaObjective, pickLocalizedField(project.objective, lang)],
+    [text.metaService, splitLines(project.service)],
+    [text.metaRole, splitLines(project.role)],
+  ].map(([label, value]) =>
+    `<div class="project-meta-fact"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value || "—")}</dd></div>`
+  ).join("");
 
-  const scope = getScopeLines(project.scopeOfWork, lang).map(escapeHtml).join("<br />");
-  const deliverableLabel = pickLocalizedField(project.deliverableLabel, lang).trim() || text.metaDeliverable;
-  const deliverables = buildDeliverableSection(project, lang, deliverableLabel);
-  const credits = project.credits ? `<p class="project-meta-credits">${escapeHtml(project.credits)}</p>` : "";
+  const category = pickLocalizedField(project.category, lang);
+  const scope = `<p><strong>${escapeHtml(text.metaType)}</strong> ${escapeHtml(category)}</p>`
+    + buildWorkCopy(pickLocalizedField(project.scopeOfWork, lang));
+  const deliveryTitle = pickLocalizedField(project.deliverableLabel, lang);
+  const deliverables = (deliveryTitle ? `<strong>${escapeHtml(deliveryTitle)}</strong>` : "")
+    + buildWorkCopy(pickLocalizedField(project.deliverable, lang));
+  const credits = (project.agency ? `<p><strong>${escapeHtml(text.metaAgency)}</strong> ${escapeHtml(project.agency)}</p>` : "")
+    + (project.credits ? `<p class="project-meta-credits">${escapeHtml(project.credits)}</p>` : "");
   const concept = pickLocalizedField(project.concept, lang);
   const description = pickLocalizedField(project.description, lang);
   return `
@@ -633,7 +610,7 @@ function buildMetaMarkup(project) {
         <div>
           <dl class="project-meta-facts">${facts}</dl>
           ${buildMetaSection(text.metaScope, scope)}
-          ${buildMetaSection(deliverableLabel, deliverables)}
+          ${buildMetaSection(text.metaDeliverable, deliverables)}
           ${buildMetaSection(text.metaCredits, credits)}
         </div>
         <section class="project-meta-story" aria-label="${escapeHtml(text.metaDescription)}">
@@ -1223,7 +1200,8 @@ async function renderPage() {
     }),
   ];
 
-  if (project.idea) {
+  // The existing Vietnamese summaries already cover the idea in the introduction.
+  if (project.idea && (pageState.language === "en" || !project.description?.vi)) {
     const { after, title, body } = project.idea;
     pageState.sequence.splice(after + 1, 0, {
       type: "meta",

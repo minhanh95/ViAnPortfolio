@@ -335,31 +335,19 @@ html[data-theme="dark"] .project-minimal {
   flex-basis: auto;
 }
 
-.project-meta-deliverable-lead,
-.project-meta-deliverable-list {
+.project-meta-content > * {
   margin: 0;
 }
 
-.project-meta-deliverable-groups {
-  display: grid;
-  gap: 0.8em;
+.project-meta-content > * + * {
+  margin-top: 0.6em;
 }
 
-.project-meta-deliverable-lead + .project-meta-deliverable-groups {
-  margin-top: 0.8em;
-}
-
-.project-meta-deliverable-subtitle {
-  margin: 0 0 0.3em;
-  font-size: inherit;
-  font-weight: 600;
-}
-
-.project-meta-deliverable-list {
+.project-meta-content ul {
   padding-left: 1.2em;
 }
 
-.project-meta-deliverable-list li + li {
+.project-meta-content li + li {
   margin-top: 0.35em;
 }
 

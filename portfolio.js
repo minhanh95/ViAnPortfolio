@@ -21,7 +21,7 @@ const i18n = {
     caseInfoLess: "Ẩn chi tiết",
     slidePrev: "Ảnh trước",
     slideNext: "Ảnh sau",
-    caseInfoTechLabel: "Phạm vi công việc:",
+    caseInfoTechLabel: "Vai trò:",
     caseInfoYearLabel: "Năm:",
     nextProject: "Dự án tiếp theo",
     skillsLabel: "Kỹ năng",
@@ -74,7 +74,6 @@ const i18n = {
     galleryInfoYear: "Năm",
     galleryInfoClient: "Khách hàng",
     galleryInfoObjective: "Mục tiêu",
-    galleryInfoScope: "Phạm vi công việc",
     galleryInfoRole: "Vai trò",
     themeToggleLabel: "Đổi giao diện",
     themeDarkShort: "Tối",
@@ -102,7 +101,7 @@ const i18n = {
     caseInfoLess: "Hide details",
     slidePrev: "Previous image",
     slideNext: "Next image",
-    caseInfoTechLabel: "Statement of Work:",
+    caseInfoTechLabel: "Role:",
     caseInfoYearLabel: "Year:",
     nextProject: "Next Project",
     skillsLabel: "Skills",
@@ -155,7 +154,6 @@ const i18n = {
     galleryInfoYear: "Year",
     galleryInfoClient: "Client",
     galleryInfoObjective: "Objective",
-    galleryInfoScope: "Scope of work",
     galleryInfoRole: "Role",
     themeToggleLabel: "Switch theme",
     themeDarkShort: "Dark",
@@ -989,7 +987,7 @@ function renderStaticText() {
   setText("galleryInfoYearLabel", t("galleryInfoYear"));
   setText("galleryInfoClientLabel", t("galleryInfoClient"));
   setText("galleryInfoObjectiveLabel", t("galleryInfoObjective"));
-  setText("galleryInfoScopeLabel", t("galleryInfoScope"));
+  setText("galleryInfoScopeLabel", t("galleryInfoRole"));
   els.caseBackBtn.textContent = t("caseBack");
   applyMobileInfoState();
   els.caseSlidePrevBtn.setAttribute("aria-label", t("slidePrev"));
@@ -1015,23 +1013,10 @@ function renderListItems(target, items) {
   target.innerHTML = items.map((item) => `<li>${item}</li>`).join("");
 }
 
-function getScopeText(project) {
-  const scope = getLocalizedValue(project.scopeOfWork || project.role);
-  if (Array.isArray(scope)) return scope.filter(Boolean).join(", ");
-  return String(scope || project.technology || "").replace(/\n/g, ", ");
-}
-
-function getCompactScopeText(project) {
-  const scope = getLocalizedValue(project.scopeOfWork || project.role);
-  if (Array.isArray(scope)) {
-    const list = scope.filter(Boolean);
-    if (!list.length) return "";
-    if (list.length <= 2) return list.join(", ");
-    return `${list.slice(0, 2).join(", ")} +${list.length - 2}`;
-  }
-  const raw = getScopeText(project).trim();
-  if (!raw) return "";
-  return raw.length > 48 ? `${raw.slice(0, 48).trim()}...` : raw;
+function getCompactRole(project) {
+  const roles = getLocalizedValue(project.role).split(/,\s*/);
+  if (roles.length <= 2) return roles.join(", ");
+  return `${roles.slice(0, 2).join(", ")} +${roles.length - 2}`;
 }
 
 function animateGalleryInfoText() {
@@ -1052,14 +1037,13 @@ function updateGalleryInfoPanel(project, visible = true) {
     return;
   }
   const objective = getLocalizedValue(project.objective) || getLocalizedValue(project.category);
-  const scopeText = getScopeText(project);
-  const nextInfoKey = `${project.name || ""}|${project.year || ""}|${project.client || ""}|${objective || ""}|${scopeText}`;
+  const role = getLocalizedValue(project.role);
+  const nextInfoKey = `${project.name || ""}|${project.year || ""}|${project.client || ""}|${objective || ""}|${role}`;
   els.galleryInfoTitle.textContent = project.name || "";
   els.galleryInfoYear.textContent = String(project.year || "");
   els.galleryInfoClient.textContent = project.client || "";
   els.galleryInfoObjective.textContent = objective || "";
-  els.galleryInfoScopeLabel.textContent = t(project.role ? "galleryInfoRole" : "galleryInfoScope");
-  els.galleryInfoScope.textContent = scopeText;
+  els.galleryInfoScope.textContent = role;
   els.galleryProjectInfo.classList.toggle("is-visible", visible);
   if (visible && nextInfoKey !== lastGalleryInfoKey) animateGalleryInfoText();
   lastGalleryInfoKey = nextInfoKey;
@@ -1215,8 +1199,6 @@ function renderGallery() {
   const wiredItems = [];
   galleryItems.forEach((project, itemIndex) => {
     const objective = getLocalizedValue(project.objective) || getLocalizedValue(project.category) || "";
-    const scopeText = getScopeText(project);
-    const compactScopeText = getCompactScopeText(project);
     const item = document.createElement("article");
     item.className = "gallery-item";
     if (itemIndex >= 3) item.classList.add("reveal-pending");
@@ -1256,8 +1238,8 @@ function renderGallery() {
                 <dd>${escapeHtmlAttr(objective)}</dd>
               </div>
               <div>
-                <dt>${escapeHtmlAttr(t(project.role ? "galleryInfoRole" : "galleryInfoScope"))}</dt>
-                <dd>${escapeHtmlAttr(compactScopeText)}</dd>
+                <dt>${escapeHtmlAttr(t("galleryInfoRole"))}</dt>
+                <dd>${escapeHtmlAttr(getCompactRole(project))}</dd>
               </div>
             </dl>
           </div>
@@ -1574,10 +1556,10 @@ function renderCaseStudy() {
 
   els.caseTitle.textContent = project.name;
   els.caseType.textContent = getLocalizedValue(project.category);
-  els.caseTech.textContent = project.technology;
+  els.caseTech.textContent = getLocalizedValue(project.role);
   els.caseYear.textContent = String(project.year);
   els.caseDescription.textContent = getLocalizedValue(project.summary) || getLocalizedValue(project.description);
-  els.caseInfoTech.textContent = project.technology;
+  els.caseInfoTech.textContent = getLocalizedValue(project.role);
   els.caseInfoYear.textContent = String(project.year);
 
   if (state.caseSlideIndex >= slideImages.length) {
