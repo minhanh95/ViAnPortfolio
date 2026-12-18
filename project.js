@@ -8,6 +8,8 @@ const pageI18n = {
     metaIndustry: "Ngành hàng",
     metaType: "Loại dự án",
     metaConcept: "Ý tưởng",
+    metaService: "Dịch vụ",
+    metaRole: "Vai trò",
     metaFormats: "Hình thức",
     metaCredits: "Ê-kíp thực hiện",
     metaObjective: "Mục tiêu",
@@ -30,10 +32,12 @@ const pageI18n = {
     metaIndustry: "Industry",
     metaType: "Project type",
     metaConcept: "Concept",
+    metaService: "Service",
+    metaRole: "Role",
     metaFormats: "Formats",
-    metaCredits: "Team credits",
+    metaCredits: "Team Credits",
     metaObjective: "Objective",
-    metaScope: "Scope of work",
+    metaScope: "Scope of Work",
     metaDescription: "Description",
     metaDeliverable: "Deliverables",
     metaWebsite: "Website",
@@ -80,6 +84,7 @@ const LANGUAGE_STORAGE_KEY = "vanlab-language";
 
 const SCROLL_PHYSICS = {
   MIN_DELTA_TIME: 16,
+  MAX_DELTA_TIME: 48,
   MAX_SCROLL_INPUT: 60,
   VELOCITY_MULTIPLIER: 0.1,
   MAX_VELOCITY: 1,
@@ -546,29 +551,27 @@ function getScopeLines(scope, lang) {
   return Array.isArray(lines) ? lines : [];
 }
 
-function buildDescriptionParagraphs(raw, lang) {
-  const text = raw?.[lang] || raw?.en || "";
-  if (!text.trim()) return "";
-
-  return text
-    .split(/\n\n+/)
-    .map((block) => block.trim())
-    .filter(Boolean)
-    .map((block) => `<p class="project-meta-body">${renderInlineRichText(block).replace(/\n/g, "<br />")}</p>`)
+function buildDescriptionParagraphs(text) {
+  // Only standalone bold lines are headings. Inline emphasis and links stay in the copy.
+  return text.split(/^(\*\*[^*\n]+\*\*)\s*$/gm)
+    .map((part, index) => {
+      if (index % 2) return `<h2 class="project-meta-section-title">${escapeHtml(part.slice(2, -2))}</h2>`;
+      return part.split(/\n\n+/)
+        .map((block) => block.trim())
+        .filter(Boolean)
+        .map((block) => `<p class="project-meta-body">${renderInlineRichText(block).replace(/\n/g, "<br />")}</p>`)
+        .join("");
+    })
     .join("");
 }
 
-function classifyMetaCopyDensity(raw, lang) {
-  const source = raw?.[lang] || raw?.en || "";
-  const normalized = String(source)
-    .replace(/\[[^\]]+\]\((https?:\/\/[^\s)]+)\)/g, "$1")
-    .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .replace(/\s+/g, " ")
-    .trim();
-  const len = normalized.length;
-  if (len <= 700) return "short";
-  if (len <= 1300) return "medium";
-  return "long";
+function buildMetaSection(label, content) {
+  // The Figma introductions include section labels even where no body was supplied.
+  if (!content) return `<div class="project-meta-label">${escapeHtml(label)}</div>`;
+  return `<details class="project-meta-section">
+    <summary>${escapeHtml(label)}</summary>
+    <div class="project-meta-content">${content}</div>
+  </details>`;
 }
 
 function buildDeliverableSection(project, lang, label) {
@@ -593,80 +596,51 @@ function buildDeliverableSection(project, lang, label) {
       return `<div class="project-meta-deliverable-group">${titleHtml}<ul class="project-meta-deliverable-list">${items}</ul></div>`;
     })
     .join("");
-  return `
-    <section class="project-meta-deliverable" aria-label="${escapeHtml(label)}">
-      <h2 class="project-meta-section-title">${escapeHtml(label)}</h2>
-      ${lead}
-      <div class="project-meta-deliverable-groups">${groupsHtml}</div>
-    </section>
-  `;
+  return lead + (groupsHtml ? `<div class="project-meta-deliverable-groups">${groupsHtml}</div>` : "");
 }
 
 function buildMetaMarkup(project) {
   const lang = pageState.language;
   const text = pageI18n[lang];
-  const copyDensity = classifyMetaCopyDensity(project.description, lang);
-
-  const scopeLines = getScopeLines(project.scopeOfWork, lang);
-  const factRows = [];
-  for (const [label, field] of [
+  const facts = [
     [text.metaYear, String(project.year)],
     [text.metaClient, project.client],
     [text.metaAgency, project.agency],
     [text.metaIndustry, project.industry],
     [text.metaType, project.category],
     [text.metaObjective, project.objective],
-    [text.metaConcept, project.concept],
+    [text.metaService, project.service],
     [text.metaFormats, project.formats],
-  ]) {
+    [text.metaRole, project.role],
+    [text.metaWebsite, project.website],
+    [text.metaTypeface, project.typeface],
+  ].map(([label, field]) => {
     const value = pickLocalizedField(field, lang).trim();
-    if (!value) continue;
-    factRows.push(
-      `<div class="project-meta-fact"><span class="project-meta-fact-label">${escapeHtml(label)}</span><strong class="project-meta-fact-value">${escapeHtml(value)}</strong></div>`,
-    );
-  }
-  if (scopeLines.length) {
-    const scopeHtml = scopeLines.map((line) => escapeHtml(line)).join("<br />");
-    factRows.push(
-      `<div class="project-meta-fact"><span class="project-meta-fact-label">${escapeHtml(text.metaScope)}</span><strong class="project-meta-fact-value project-meta-fact-value--block">${scopeHtml}</strong></div>`,
-    );
-  }
-  if (project.website) {
-    factRows.push(
-      `<div class="project-meta-fact"><span class="project-meta-fact-label">${escapeHtml(text.metaWebsite)}</span><strong class="project-meta-fact-value">${escapeHtml(project.website)}</strong></div>`,
-    );
-  }
-  if (project.typeface) {
-    factRows.push(
-      `<div class="project-meta-fact"><span class="project-meta-fact-label">${escapeHtml(text.metaTypeface)}</span><strong class="project-meta-fact-value">${escapeHtml(project.typeface)}</strong></div>`,
-    );
-  }
+    if (!value) return "";
+    return `<div class="project-meta-fact"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`;
+  }).join("");
 
-  const creditsHtml = project.credits
-    ? `<details class="project-credits">
-         <summary>${escapeHtml(text.metaCredits)}</summary>
-         <p>${escapeHtml(project.credits)}</p>
-       </details>`
-    : "";
-  const descHtml = buildDescriptionParagraphs(project.description, lang);
+  const scope = getScopeLines(project.scopeOfWork, lang).map(escapeHtml).join("<br />");
   const deliverableLabel = pickLocalizedField(project.deliverableLabel, lang).trim() || text.metaDeliverable;
-  const deliverableHtml = buildDeliverableSection(project, lang, deliverableLabel);
-
+  const deliverables = buildDeliverableSection(project, lang, deliverableLabel);
+  const credits = project.credits ? `<p class="project-meta-credits">${escapeHtml(project.credits)}</p>` : "";
+  const concept = pickLocalizedField(project.concept, lang);
+  const description = pickLocalizedField(project.description, lang);
   return `
-    <div class="project-meta-card project-meta-card--${copyDensity}">
+    <div class="project-meta-card">
       <h1>${escapeHtml(project.name)}</h1>
       <div class="project-meta-layout">
-        <div class="project-meta-col project-meta-col--left">
-          <div class="project-meta-facts">${factRows.join("")}</div>
-          ${creditsHtml}
+        <div>
+          <dl class="project-meta-facts">${facts}</dl>
+          ${buildMetaSection(text.metaScope, scope)}
+          ${buildMetaSection(deliverableLabel, deliverables)}
+          ${buildMetaSection(text.metaCredits, credits)}
         </div>
-        <div class="project-meta-col project-meta-col--right">
-          <section class="project-meta-description-block" aria-label="${escapeHtml(text.metaDescription)}">
-            <h2 class="project-meta-section-title">${escapeHtml(text.metaDescription)}</h2>
-            ${descHtml || "<p class=\"project-meta-body\">—</p>"}
-          </section>
-          ${deliverableHtml}
-        </div>
+        <section class="project-meta-story" aria-label="${escapeHtml(text.metaDescription)}">
+          ${concept ? `<h2 class="project-meta-section-title">${escapeHtml(text.metaConcept)}</h2>
+            <p class="project-meta-concept">${escapeHtml(concept)}</p>` : ""}
+          ${buildDescriptionParagraphs(description)}
+        </section>
       </div>
     </div>
   `;
@@ -1093,7 +1067,8 @@ function runMomentum() {
 
 function queueMomentumFromWheel(event) {
   const now = Date.now();
-  const dt = Math.max(SCROLL_PHYSICS.MIN_DELTA_TIME, now - pageState.lastWheelAt);
+  // A pause to read the introduction should not damp the first wheel step.
+  const dt = Math.min(SCROLL_PHYSICS.MAX_DELTA_TIME, Math.max(SCROLL_PHYSICS.MIN_DELTA_TIME, now - pageState.lastWheelAt));
   pageState.lastWheelAt = now;
 
   const isMicroInput = Math.abs(event.deltaX) < 50 && Math.abs(event.deltaY) < 50;
@@ -1217,7 +1192,7 @@ async function renderPage() {
 
   const details = await resolveDetailImages(project);
   const primaryCover = project.coverPath;
-  const orderedImages = [primaryCover, ...details.filter((path) => path !== project.coverPath && path !== primaryCover)];
+  const orderedImages = project.listingCoverOnly ? details : [primaryCover, ...details.filter((path) => path !== primaryCover)];
   warmupProjectMediaPaths(orderedImages.slice(0, 3), { eager: true, maxItems: 3 });
   warmupProjectMediaPaths(orderedImages, { eager: false, maxItems: 8 });
   const localizedDescriptions = Array.isArray(project.detailDescriptions?.[pageState.language])
@@ -1230,6 +1205,7 @@ async function renderPage() {
   pageState.sequence = [
     { type: "meta", html: buildMetaMarkup(project), counterIndex: -1 },
     ...orderedImages.map((path, index) => {
+      const detailNumber = project.listingCoverOnly ? index + 1 : index;
       const ytPosterRaw = String(project.youtubePosterPath || "").trim();
       const youtubePosterPath =
         isYouTubePath(path) && ytPosterRaw && !isYouTubePath(ytPosterRaw) ? ytPosterRaw : "";
@@ -1239,13 +1215,25 @@ async function renderPage() {
         frameRatio: getFrameRatio(project, path, youtubePosterPath),
         alt:
           String(localizedDescriptions[index] || "").trim() ||
-          `${project.name} ${index === 0 ? "cover" : `detail ${index}`}`,
+          `${project.name} ${detailNumber === 0 ? "cover" : `detail ${detailNumber}`}`,
         caption: String(localizedDescriptions[index] || "").trim(),
         counterIndex: index,
         youtubePosterPath,
       };
     }),
   ];
+
+  if (project.idea) {
+    const { after, title, body } = project.idea;
+    pageState.sequence.splice(after + 1, 0, {
+      type: "meta",
+      counterIndex: -1,
+      html: `<section class="project-meta-story project-idea">
+        <h2 class="project-meta-section-title">${escapeHtml(title)}</h2>
+        ${buildDescriptionParagraphs(body)}
+      </section>`,
+    });
+  }
 
   document.title = `${project.name} - VAN.LAB`;
   updateOutboundNavLinks();
@@ -1289,8 +1277,10 @@ function initializePage() {
     window.VANLAB_REFRESH_FOOTER_BAR?.();
   });
   window.addEventListener("resize", () => {
-    updateLoopMetrics();
-    recenterIfNeeded();
+    const atIntro = !pageState.hasUserInteracted || Math.abs(pageEls.gallery.scrollLeft - pageState.setStart) < 2;
+    if (!updateLoopMetrics()) return;
+    if (atIntro) pageEls.gallery.scrollLeft = pageState.setStart;
+    else recenterIfNeeded();
   });
   // Re-measure after late media decode to avoid stale loop width.
   pageEls.gallery.addEventListener(
@@ -1309,4 +1299,3 @@ function initializePage() {
 }
 
 initializePage();
-

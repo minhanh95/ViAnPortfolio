@@ -2729,4 +2729,209 @@ Motion & Anination: An Le
       "assets/projects/go-prep-life-saigon/detail-08.jpg",
     ],
   },
+  {
+    slug: "soc-van-hoa",
+    name: "SÓC Văn Hoá",
+    client: "Amable Home",
+    year: 2025,
+    industry: "Food and Beverage",
+    objective: "Brand Identity Development",
+    service: "Branding\nBrand Communication",
+    role: "Art Direction\nJunior Designer",
+    concept: "Trạm Dừng Sóc",
+    description: {
+      en: `**Situation**
+More than a coffee shop, Sóc Văn Hoá was conceived as a cultural gateway for expatriates and international visitors to discover Vietnam through local flavour, knowledge and everyday experiences.
+
+Bringing together specialty beverages, books, souvenirs and community activities, the brand seeks to connect locals and newcomers through cultural curiosity.
+
+**The challenge** was to build a distinctive identity rooted in Vietnamese culture without falling into familiar cultural clichés.`
+    },
+    idea: {
+      after: 3,
+      title: "IDEA: From Culture Shock to Cultural Discovery",
+      body: `Sóc Văn Hoá carries three layers of meaning: a play on “Culture Shock” the Vietnamese word for squirrel, and a traditional Khmer settlement representing community and belonging.
+
+These meanings shaped the concept of a cultural pit stop — a place to pause, recharge and explore.
+Inspired by traffic signage, the identity reinterprets familiar directional symbols through playful squirrel pictograms, bold geometric typography and vibrant colour anchored in deep brown. A visual language that encourages exploration while building brand recognition.
+
+The concept extends into the beverage experience, reimagining Vietnamese ingredients through contemporary recipes. Warm lighting, clean compositions and product-led photography bring local flavours into focus, reinforcing the brand’s youthful character.`
+    },
+    listingCoverOnly: true,
+    frameRatios: {
+      "detail-01.gif": "1080 / 1350",
+      "detail-02.webp": "1080 / 1350",
+      "detail-03.webp": "1080 / 1350",
+      "detail-04.webp": "1080 / 1350",
+      "detail-05.webp": "1080 / 1350",
+      "detail-06-07.webp": "772 / 1350",
+      "detail-08.webp": "1080 / 1350",
+      "detail-09.webp": "1080 / 1350",
+      "detail-10.webp": "1080 / 1350"
+    },
+    coverPath: "assets/projects/soc-van-hoa/cover.webp",
+    detailImages: [
+      "assets/projects/soc-van-hoa/detail-01.gif",
+      "assets/projects/soc-van-hoa/detail-02.webp",
+      "assets/projects/soc-van-hoa/detail-03.webp",
+      "assets/projects/soc-van-hoa/detail-04.webp",
+      "assets/projects/soc-van-hoa/detail-05.webp",
+      "assets/projects/soc-van-hoa/detail-06-07.webp",
+      "assets/projects/soc-van-hoa/detail-08.webp",
+      "assets/projects/soc-van-hoa/detail-09.webp",
+      "assets/projects/soc-van-hoa/detail-10.webp"
+    ]
+  },
+  {
+    slug: "knitting-for-olive",
+    name: "Knitting for Olive",
+    client: "Knitting For Olive",
+    year: 2026,
+    industry: "Hobby & Lifestyle",
+    objective: "Digital Strategy",
+    service: "Ads Management\nBrand Communication",
+    role: "Art Direction",
+    description: {
+      en: `**Situation**
+Founded in Denmark, Knitting for Olive is a family-run brand dedicated to high-quality natural yarn, responsible production and the joy of knitting.
+
+As the brand set out to strengthen its global presence across 10 countries, the challenge was to build a consistent brand experience across markets and seasons — communicating the quality of its products, its commitment to responsible craftsmanship and its warm, friendly and caring personality.`
+    },
+    idea: {
+      after: 2,
+      title: "IDEA: From Culture Shock to Cultural Discovery",
+      body: `Working alongside the Creative, Media and Production teams, we translated the brand’s core values into a series of seasonal and cross-market campaigns, bringing the beauty and joy of knitting closer to everyday life.
+
+Our approach goes beyond promoting products. Each campaign tells a different chapter of the brand’s story, from the natural qualities and responsible sourcing of its yarn to the personal joy of creating something by hand.
+
+We built a visual language around intimate compositions, soft lighting, close-ups and slow motion, highlighting the colour, texture and craftsmanship of the yarn. Each campaign responds to seasonal and market-specific needs while maintaining a consistent brand narrative and visual identity.
+
+From static advertisements and motion content to website imagery, we extended this visual language across digital touchpoints, creating a seamless experience from discovery to purchase.
+
+The result is a cohesive brand experience that makes the quality of Knitting for Olive’s products not only visible, but almost tangible. The wider campaign strategy significantly increased return on ad spend and website purchases, reaching millions of knitters worldwide.`
+    },
+    listingCoverOnly: true,
+    frameRatios: {
+      "detail-01.webp": "2160 / 1350",
+      "detail-03.webp": "2160 / 1350"
+    },
+    coverPath: "assets/projects/knitting-for-olive/cover.webp",
+    detailImages: [
+      "assets/projects/knitting-for-olive/detail-01.webp",
+      "assets/projects/knitting-for-olive/detail-03.webp"
+    ]
+  },
+  {
+    slug: "mykella-x-loco",
+    name: "myKella x Loco",
+    client: "myKella",
+    year: 2025,
+    industry: "Beauty",
+    objective: "Brand Activation",
+    service: "Spacial Design",
+    role: "Art Direction",
+    concept: "Aquarium of Scent",
+    description: {
+      en: `**Situation**
+For its participation in a creative market, myKella set out to create a distinctive retail space that showcases its beauty products while offering visitors a memorable brand experience.
+
+The challenge: move beyond conventional retail displays and transform a temporary sales booth into an immersive environment that encourages product discovery, interaction and sensory engagement.`
+    },
+    idea: {
+      after: 1,
+      title: "IDEA:  Aquarium of Scent",
+      body: `We built the creative direction around the concept of an underwater world, translating the fluidity, transparency and iridescent colours of an aquarium into a physical space.
+
+Over 90 metres of gradient-dyed organza fabric became the foundation of the installation, creating soft layers of colour that envelop the space. Infused with perfume, the fabric extends the experience beyond the visual, allowing fragrance to become part of the spatial environment.
+
+Suspended jellyfish installations, organic-shaped custom display tables, floral arrangements and reflective surfaces bring the underwater concept to life. A pastel palette of pink, lavender and blue, combined with diffused lighting, creates an atmosphere that feels dreamy, playful and inviting.
+
+The result is a multisensory retail experience that bridges spatial design and beauty — transforming a temporary commercial booth into a world of exploration and discovery.`
+    },
+    listingCoverOnly: true,
+    frameRatios: {
+      "detail-01.webp": "1980 / 1350",
+      "detail-02.webp": "1980 / 1350"
+    },
+    coverPath: "assets/projects/mykella-x-loco/cover.webp",
+    detailImages: [
+      "assets/projects/mykella-x-loco/detail-01.webp",
+      "assets/projects/mykella-x-loco/detail-02.webp"
+    ]
+  },
+  {
+    slug: "highland",
+    name: "Highland",
+    client: "Base SGN",
+    year: 2024,
+    industry: "Food and Beverage",
+    objective: "New Product Launch",
+    service: "Photography",
+    role: "Art Direction\nSet Designer",
+    concept: "Trạm Dừng Sóc",
+    description: {
+      en: `**Situation**
+With summer approaching, Highlands Coffee set out to introduce three new flavours to its PhinDi collection, bringing a fresh twist to the familiar Vietnamese coffee experience.
+
+In collaboration with Base SGN, the challenge was to develop a bold, youthful visual language that highlights the unique flavour combinations while maintaining a consistent identity across the product range.`
+    },
+    idea: {
+      after: 1,
+      title: "IDEA:",
+      body: `We built the visual direction around the vibrant colours, textures and natural forms of the ingredients, capturing the playful energy of summer.
+
+Rather than treating ingredients as decorative elements, we used them as the building blocks of each composition. Sculptural arrangements, exaggerated proportions and unexpected stacking create a sense of movement and visual curiosity while keeping the beverages at the centre.
+
+A distinct colour palette was developed for each flavour — vibrant pink for Strawberry Matcha, warm neutrals for Almond and soft purple for Coconut Taro. Directional lighting brings out the richness of the ingredients and the layered textures of the beverages, balancing playful styling with strong product appeal.
+
+The result is a cohesive visual world that gives each flavour its own personality — bold in colour, playful in composition and rich in sensory appeal.`
+    },
+    listingCoverOnly: true,
+    frameRatios: {
+      "detail-01.webp": "1350 / 1350",
+      "detail-03.webp": "1350 / 1350",
+      "detail-02.webp": "1350 / 1350"
+    },
+    coverPath: "assets/projects/highland/cover.webp",
+    detailImages: [
+      "assets/projects/highland/detail-01.webp",
+      "assets/projects/highland/detail-03.webp",
+      "assets/projects/highland/detail-02.webp"
+    ]
+  },
+  {
+    slug: "invisible-space-studio-branding",
+    name: "Invisible Space Studio",
+    client: "Invisible Space Studio",
+    year: 2024,
+    industry: "Creative Service",
+    objective: "Brand Identity Development",
+    service: "Branding",
+    role: "Junior Designer",
+    concept: "Nguời Cầm Đèn",
+    description: {
+      en: `**Situation**
+Entering its second year in the creative industry, Invisible Space Studio sought to establish a distinctive brand identity that reflected its creative philosophy, personality and ambitions.
+
+The challenge was to give visibility to a studio whose very name celebrates the invisible — the people, ideas and creative processes behind every visual experience. The identity needed to balance professional credibility with the studio’s authentic, playful and unconventional spirit, while maintaining a Vietnamese identity with an international outlook.`
+    },
+    idea: {
+      after: 1,
+      title: "IDEA: From Culture Shock to Cultural Discovery",
+      body: `Sóc Văn Hoá carries three layers of meaning: a play on “Culture Shock” the Vietnamese word for squirrel, and a traditional Khmer settlement representing community and belonging.
+
+These meanings shaped the concept of a cultural pit stop — a place to pause, recharge and explore.
+Inspired by traffic signage, the identity reinterprets familiar directional symbols through playful squirrel pictograms, bold geometric typography and vibrant colour anchored in deep brown. A visual language that encourages exploration while building brand recognition.
+
+The concept extends into the beverage experience, reimagining Vietnamese ingredients through contemporary recipes. Warm lighting, clean compositions and product-led photography bring local flavours into focus, reinforcing the brand’s youthful character.`
+    },
+    listingCoverOnly: true,
+    frameRatios: {
+      "detail-01.webp": "1080 / 1350"
+    },
+    coverPath: "assets/projects/invisible-space-studio-branding/cover.webp",
+    detailImages: [
+      "assets/projects/invisible-space-studio-branding/detail-01.webp"
+    ]
+  },
 ];

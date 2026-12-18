@@ -75,6 +75,7 @@ const i18n = {
     galleryInfoClient: "Khách hàng",
     galleryInfoObjective: "Mục tiêu",
     galleryInfoScope: "Phạm vi công việc",
+    galleryInfoRole: "Vai trò",
     themeToggleLabel: "Đổi giao diện",
     themeDarkShort: "Tối",
     themeLightShort: "Sáng",
@@ -155,6 +156,7 @@ const i18n = {
     galleryInfoClient: "Client",
     galleryInfoObjective: "Objective",
     galleryInfoScope: "Scope of work",
+    galleryInfoRole: "Role",
     themeToggleLabel: "Switch theme",
     themeDarkShort: "Dark",
     themeLightShort: "Light",
@@ -175,6 +177,11 @@ const FEATURED_PROJECT_SLUGS = [
   "one-plus",
   "x3d-robot",
   "kfc-2025",
+  "soc-van-hoa",
+  "knitting-for-olive",
+  "mykella-x-loco",
+  "highland",
+  "invisible-space-studio-branding",
 ];
 const initialQuery = new URLSearchParams(window.location.search);
 const initialViewParam = initialQuery.get("view");
@@ -1009,20 +1016,20 @@ function renderListItems(target, items) {
 }
 
 function getScopeText(project) {
-  const scope = getLocalizedValue(project.scopeOfWork);
+  const scope = getLocalizedValue(project.scopeOfWork || project.role);
   if (Array.isArray(scope)) return scope.filter(Boolean).join(", ");
-  return String(scope || project.technology || "");
+  return String(scope || project.technology || "").replace(/\n/g, ", ");
 }
 
 function getCompactScopeText(project) {
-  const scope = getLocalizedValue(project.scopeOfWork);
+  const scope = getLocalizedValue(project.scopeOfWork || project.role);
   if (Array.isArray(scope)) {
     const list = scope.filter(Boolean);
     if (!list.length) return "";
     if (list.length <= 2) return list.join(", ");
     return `${list.slice(0, 2).join(", ")} +${list.length - 2}`;
   }
-  const raw = String(scope || project.technology || "").trim();
+  const raw = getScopeText(project).trim();
   if (!raw) return "";
   return raw.length > 48 ? `${raw.slice(0, 48).trim()}...` : raw;
 }
@@ -1051,6 +1058,7 @@ function updateGalleryInfoPanel(project, visible = true) {
   els.galleryInfoYear.textContent = String(project.year || "");
   els.galleryInfoClient.textContent = project.client || "";
   els.galleryInfoObjective.textContent = objective || "";
+  els.galleryInfoScopeLabel.textContent = t(project.role ? "galleryInfoRole" : "galleryInfoScope");
   els.galleryInfoScope.textContent = scopeText;
   els.galleryProjectInfo.classList.toggle("is-visible", visible);
   if (visible && nextInfoKey !== lastGalleryInfoKey) animateGalleryInfoText();
@@ -1248,7 +1256,7 @@ function renderGallery() {
                 <dd>${escapeHtmlAttr(objective)}</dd>
               </div>
               <div>
-                <dt>${escapeHtmlAttr(t("galleryInfoScope"))}</dt>
+                <dt>${escapeHtmlAttr(t(project.role ? "galleryInfoRole" : "galleryInfoScope"))}</dt>
                 <dd>${escapeHtmlAttr(compactScopeText)}</dd>
               </div>
             </dl>
@@ -1404,6 +1412,10 @@ function wireGalleryMobileInfoFocus() {
   });
 }
 
+function getIndexProjectType(project) {
+  return getLocalizedValue(project.category || project.service).replace(/\n/g, ", ");
+}
+
 function renderIndexTable() {
   if (!els.tableBody) return;
   const canHoverPreview = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -1416,7 +1428,7 @@ function renderIndexTable() {
     row.innerHTML = `
       <td>${escapeHtmlAttr(String(project.year || ""))}</td>
       <td>${escapeHtmlAttr(project.client || "")}</td>
-      <td>${escapeHtmlAttr(getLocalizedValue(project.category) || "")}</td>
+      <td>${escapeHtmlAttr(getIndexProjectType(project))}</td>
     `;
     if (canHoverPreview) {
       row.addEventListener("mouseenter", (event) => {
@@ -1447,7 +1459,7 @@ function renderIndexPreview(project) {
     </div>
     <div class="index-preview-meta">
       <p>${escapeHtmlAttr(project.name || "")}</p>
-      <p>${escapeHtmlAttr(String(project.year || ""))} - ${escapeHtmlAttr(project.client || "")} - ${escapeHtmlAttr(getLocalizedValue(project.category) || "")}</p>
+      <p>${escapeHtmlAttr(String(project.year || ""))} - ${escapeHtmlAttr(project.client || "")} - ${escapeHtmlAttr(getIndexProjectType(project))}</p>
     </div>
   `;
   wireMediaSkeletonsIn(els.indexPreview);
