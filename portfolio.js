@@ -11,8 +11,13 @@ const i18n = {
     heroSubtext:
       "Vian Nguyen là Art Director. Từ nền tảng nghiên cứu không gian và minh họa, Vian mở rộng sang tư duy sản phẩm và kể chuyện không gian để chuyển hóa ý tưởng thành trải nghiệm hữu hình. Qua quá trình thực hành và thử nghiệm liên tục trên nhiều chất liệu, Vian phát triển đồng thời tư duy sáng tạo và năng lực triển khai. Hiện nay, Vian dẫn dắt dự án cho các thương hiệu lớn tại Việt Nam với vai trò Team Lead và Art Director tại Invisible Space Studio.",
     thYear: "Năm",
-    thClient: "Khách hàng",
-    thType: "Hạng mục",
+    thIndustry: "Ngành hàng",
+    thType: "Loại dự án",
+    thPosition: "Vị trí",
+    indexSearch: "Tìm dự án, khách hàng, nhãn",
+    indexReset: "Xóa bộ lọc",
+    indexEmpty: "Không tìm thấy dự án phù hợp.",
+    indexCount: "dự án",
     infoProject: "Dự án",
     infoTechnology: "Phạm vi công việc",
     infoYear: "Năm",
@@ -91,8 +96,13 @@ const i18n = {
     heroSubtext:
       "I am a multidisciplinary Art Director with a creative lineage rooted in Design with minors in <strong>spatial design and illustration</strong>. This foundation allows me to approach every project with a unique dual perspective: the technical rigor of an architect and the expressive soul of an artist. My work exists at the intersection of commercial precision and raw human emotion, bridging the gap between brand objectives and visceral storytelling.<br /><br />As a <strong>creative developer</strong>, I navigate a diverse spectrum of scales - from high-impact commercial sets for major Vietnamese brands to avant-garde runway narratives and community-driven editorials. I specialize in translating complex concepts into immersive physical worlds, ensuring that whether the output is a global campaign or an intimate portrait, the result is a balanced, intentional, and evocative experience.",
     thYear: "Year",
-    thClient: "Client",
-    thType: "Type",
+    thIndustry: "Industry",
+    thType: "Project Type",
+    thPosition: "Position",
+    indexSearch: "Search projects, clients, labels",
+    indexReset: "Clear all",
+    indexEmpty: "No projects match your search or filters.",
+    indexCount: "projects",
     infoProject: "Project",
     infoTechnology: "Statement of Work",
     infoYear: "Year",
@@ -961,9 +971,6 @@ function renderStaticText() {
   setText("heroTitle", t("heroTitle"));
   const heroSubtextNode = document.getElementById("heroSubtext");
   if (heroSubtextNode) heroSubtextNode.innerHTML = t("heroSubtext");
-  setText("thYear", t("thYear"));
-  setText("thClient", t("thClient"));
-  setText("thType", t("thType"));
   setText("skillsLabel", t("skillsLabel"));
   setText("softwareLabel", t("softwareLabel"));
   setText("digitalSkillsLabel", t("digitalSkillsLabel"));
@@ -1394,39 +1401,192 @@ function wireGalleryMobileInfoFocus() {
   });
 }
 
-function getIndexProjectType(project) {
-  return getLocalizedValue(project.category || project.service).replace(/\n/g, ", ");
+const indexColumns = [
+  ["year", "thYear"],
+  ["industry", "thIndustry"],
+  ["category", "thType"],
+  ["service", "servicesLabel"],
+  ["role", "thPosition"],
+];
+
+const labelColors = {
+  "2026": "lilac", "2025": "mint", "2024": "blue", "2023": "gold",
+  "Hobby & Lifestyle": "gold", FMCG: "mint", "Food & Beverage": "coral",
+  "Art & Culture": "purple", Beauty: "pink", Technology: "blue",
+  "Creative Service": "lilac", Fashion: "pink", "Film & Audiovisual Production": "teal",
+  Campaign: "purple", Digital: "blue", Event: "gold", "Brand Identity": "mint",
+  "Production Design": "red", "Video Production": "blue", Photography: "teal",
+  "Motion Graphic": "gold", Branding: "pink", "Brand Communication": "lilac",
+  "Ads Management": "mint", "Art Direction": "red", "Set Design": "purple",
+  "Assistant Art Direction": "coral", "Character Design": "blue",
+  "Creative Direction": "gold", "Project Management": "mint", Designer: "pink",
+};
+
+function indexSearchText(value) {
+  return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d")
+    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
+function indexValues(value) {
+  return String(value?.en ?? value ?? "").split(/,\s*/).filter(Boolean);
+}
+
+function indexTag(key, label) {
+  return `<span class="index-tag" data-tone="${labelColors[key] || "neutral"}">${escapeHtmlAttr(label)}</span>`;
 }
 
 function renderIndexTable() {
   if (!els.tableBody) return;
   const canHoverPreview = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  toggleIndexPreviewVisibility(false);
-  els.tableBody.innerHTML = "";
-  state.items.forEach((project) => {
-    const row = document.createElement("tr");
-    row.dataset.slug = project.slug;
-    row.classList.toggle("active", project.slug === state.selectedSlug);
-    row.innerHTML = `
-      <td>${escapeHtmlAttr(String(project.year || ""))}</td>
-      <td>${escapeHtmlAttr(project.client || "")}</td>
-      <td>${escapeHtmlAttr(getIndexProjectType(project))}</td>
-    `;
-    if (canHoverPreview) {
-      row.addEventListener("mouseenter", (event) => {
-        renderIndexPreview(project);
-        positionIndexPreview(event);
-        toggleIndexPreviewVisibility(true);
+  const head = document.getElementById("indexFilters");
+  const search = document.getElementById("projectSearch");
+  const reset = document.getElementById("resetFilters");
+  const active = document.getElementById("activeFilters");
+  const empty = document.getElementById("indexEmpty");
+  const query = new URLSearchParams(window.location.search);
+  const selected = new Set(query.getAll("filter"));
+  search.value = query.get("q") || "";
+  search.placeholder = t("indexSearch");
+  search.setAttribute("aria-label", t("indexSearch"));
+  reset.textContent = t("indexReset");
+  empty.textContent = t("indexEmpty");
+
+  // Use the English values as stable keys and reuse translations across projects.
+  const translations = {
+    "Brand Communication": "Truyền thông thương hiệu",
+    "Ads Management": "Quản lý quảng cáo",
+    Designer: "Nhà thiết kế",
+  };
+  const columns = indexColumns.map(([field, title]) => {
+    const keys = new Set();
+    for (const project of state.items) {
+      const translated = indexValues(project[field]?.vi);
+      indexValues(project[field]).forEach((key, i) => {
+        keys.add(key);
+        if (translated[i]) translations[key] = translated[i];
       });
-      row.addEventListener("mousemove", positionIndexPreview);
-      row.addEventListener("mouseleave", () => toggleIndexPreviewVisibility(false));
     }
-    row.addEventListener("click", () => {
-      setSelectedProject(project.slug);
-      openCaseStudy(project.slug);
-    });
-    els.tableBody.appendChild(row);
+    const labels = new Map([...keys].map(key => [key, state.language === "vi" ? translations[key] || key : key]));
+    return { field, title: t(title), labels };
   });
+  head.innerHTML = columns.map(({field, title, labels}) => {
+    const options = [...labels].map(([key, label]) => {
+      const value = field + ":" + key;
+      return `<label><input type="checkbox" value="${escapeHtmlAttr(value)}" ${selected.has(value) ? "checked" : ""} />
+        ${indexTag(key, label)}</label>`;
+    }).join("");
+    return `<th scope="col"><details name="index-filter">
+      <summary>${escapeHtmlAttr(title)}</summary>
+      <div class="index-options" data-lenis-prevent>${options}</div>
+    </details></th>`;
+  }).join("");
+
+  const records = state.items.map((project) => {
+    const keywords = [project.name, project.client, project.agency, project.concept];
+    const cells = columns.map(({field, title, labels}) => {
+      const values = indexValues(project[field]);
+      const tags = values.map((key) => {
+        keywords.push(key, translations[key]);
+        return indexTag(key, labels.get(key));
+      });
+      const name = field === "year"
+        ? `<button type="button" class="index-project-name">${escapeHtmlAttr(project.name)}</button>` : "";
+      return `<td data-label="${escapeHtmlAttr(title)}"><div class="index-tags">${tags.join(" ") || "—"}</div>${name}</td>`;
+    });
+    const row = createIndexRow(project, cells.join(""), canHoverPreview);
+    return { project, row, text: indexSearchText(keywords.join(" ")) };
+  });
+
+  function applyFilters(syncUrl = true) {
+    toggleIndexPreviewVisibility(false);
+    const terms = indexSearchText(search.value).split(" ").filter(Boolean);
+    const groups = columns.map(({field}, i) => {
+      const checked = [...head.cells[i].querySelectorAll("input:checked")];
+      head.cells[i].classList.toggle("has-filter", checked.length > 0);
+      return { field, checked };
+    }).filter(group => group.checked.length);
+    const checked = groups.flatMap(group => group.checked);
+    active.replaceChildren();
+    for (const input of checked) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = input.parentElement.textContent.trim() + " ×";
+      button.onclick = () => {
+        input.checked = false;
+        applyFilters();
+        search.focus();
+      };
+      active.append(button);
+    }
+    const matches = records.filter(({ project, text }) =>
+      terms.every(term => text.includes(term)) && groups.every(({field, checked}) =>
+        indexValues(project[field]).some(value => checked.some(input => input.value === field + ":" + value))
+      )
+    );
+    els.tableBody.replaceChildren(...matches.map(record => record.row));
+    const count = matches.length;
+    const unit = state.language === "en" && count === 1 ? "project" : t("indexCount");
+    document.getElementById("resultCount").textContent = count + " " + unit;
+    empty.hidden = count !== 0;
+    reset.hidden = !checked.length && !search.value;
+    if (syncUrl) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("filter");
+      for (const input of checked) url.searchParams.append("filter", input.value);
+      if (search.value.trim()) url.searchParams.set("q", search.value.trim());
+      else url.searchParams.delete("q");
+      history.replaceState(history.state, "", url);
+    }
+  }
+  search.oninput = () => applyFilters();
+  head.onchange = () => applyFilters();
+  reset.onclick = () => {
+    search.value = "";
+    head.querySelectorAll("input:checked").forEach(input => { input.checked = false; });
+    applyFilters();
+    search.focus();
+  };
+  applyFilters(false);
+}
+
+function wireIndexMenus() {
+  const head = document.getElementById("indexFilters");
+  if (!head) return;
+  function closeOutside(event) {
+    const menu = head.querySelector("details[open]");
+    if (menu && !menu.contains(event.target)) menu.open = false;
+  }
+  document.addEventListener("click", closeOutside);
+  document.addEventListener("focusin", closeOutside);
+  head.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    const menu = head.querySelector("details[open]");
+    if (menu) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  });
+}
+
+function createIndexRow(project, html, canHoverPreview) {
+  const row = document.createElement("tr");
+  row.dataset.slug = project.slug;
+  row.classList.toggle("active", project.slug === state.selectedSlug);
+  row.innerHTML = html;
+  if (canHoverPreview) {
+    row.addEventListener("mouseenter", (event) => {
+      renderIndexPreview(project);
+      positionIndexPreview(event);
+      toggleIndexPreviewVisibility(true);
+    });
+    row.addEventListener("mousemove", positionIndexPreview);
+    row.addEventListener("mouseleave", () => toggleIndexPreviewVisibility(false));
+  }
+  row.addEventListener("click", () => {
+    setSelectedProject(project.slug);
+    openCaseStudy(project.slug);
+  });
+  return row;
 }
 
 function renderIndexPreview(project) {
@@ -1441,7 +1601,7 @@ function renderIndexPreview(project) {
     </div>
     <div class="index-preview-meta">
       <p>${escapeHtmlAttr(project.name || "")}</p>
-      <p>${escapeHtmlAttr(String(project.year || ""))} - ${escapeHtmlAttr(project.client || "")} - ${escapeHtmlAttr(getIndexProjectType(project))}</p>
+      <p>${escapeHtmlAttr(project.year)} · ${escapeHtmlAttr(project.client)}</p>
     </div>
   `;
   wireMediaSkeletonsIn(els.indexPreview);
@@ -1777,6 +1937,10 @@ async function openCaseStudy(slug) {
   url.searchParams.set("lang", state.language);
   url.searchParams.set("theme", getCurrentTheme());
   url.searchParams.set("fromView", state.viewMode);
+  if (state.viewMode === "index") {
+    for (const filter of currentUrl.searchParams.getAll("filter")) url.searchParams.append("filter", filter);
+    if (currentUrl.searchParams.has("q")) url.searchParams.set("q", currentUrl.searchParams.get("q"));
+  }
   url.searchParams.set("fromScroll", String(Math.round(window.scrollY)));
   url.searchParams.set("selected", slug);
   window.location.href = url.toString();
@@ -2336,6 +2500,7 @@ async function initializeApp() {
   renderStaticText();
   renderGallery();
   renderIndexTable();
+  wireIndexMenus();
   warmupInitialProjectDetails();
   applyViewMode();
   applyCaseStudyMode();

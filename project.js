@@ -132,6 +132,14 @@ function getNextProjectSlug() {
   return pageState.projects[(currentIndex + 1) % pageState.projects.length]?.slug || "";
 }
 
+function preserveIndexFilters(url) {
+  if (pageState.returnView !== "index") return;
+  const query = new URLSearchParams(window.location.search);
+  for (const [key, value] of query) {
+    if (key === "filter" || key === "q") url.searchParams.append(key, value);
+  }
+}
+
 function buildProjectUrl(slug) {
   const detailUrl = new URL("./project.html", window.location.href);
   detailUrl.searchParams.set("slug", slug);
@@ -140,6 +148,7 @@ function buildProjectUrl(slug) {
   detailUrl.searchParams.set("fromView", pageState.returnView);
   detailUrl.searchParams.set("fromScroll", String(pageState.returnScroll));
   detailUrl.searchParams.set("selected", slug);
+  preserveIndexFilters(detailUrl);
   return detailUrl.toString();
 }
 
@@ -1155,6 +1164,7 @@ function updateOutboundNavLinks() {
   backUrl.searchParams.set("theme", getCurrentTheme());
   backUrl.searchParams.set("scroll", String(pageState.returnScroll));
   backUrl.searchParams.set("selected", pageState.currentSlug);
+  preserveIndexFilters(backUrl);
   pageEls.backLink.href = backUrl.toString();
   const nextSlug = getNextProjectSlug();
   pageEls.nextLink.href = nextSlug ? buildProjectUrl(nextSlug) : pageEls.nextLink.href;
