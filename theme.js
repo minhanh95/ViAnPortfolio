@@ -1,8 +1,8 @@
 (function initVanlabTheme() {
   const STORAGE_KEY = "vanlab-theme";
-  const DEFAULT_THEME = "light";
+  const DEFAULT_THEME = "dark";
   const META_LIGHT = "#f5f4ee";
-  const META_DARK = "#121212";
+  const META_DARK = "#09090b";
 
   function updateMeta(theme) {
     const meta = document.querySelector('meta[name="theme-color"]');

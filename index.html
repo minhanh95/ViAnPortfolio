@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f4ee" />
+    <meta name="theme-color" content="#09090b" />
     <title>Vian Nguyen — Art Director, Creative Planner &amp; Designer · VAN.LAB</title>
     <meta name="description" content="Selected campaigns, editorial work and set designs by Vian Nguyen, a multidisciplinary art director and designer in Vietnam." />
     <style media="(prefers-reduced-motion: no-preference)">
@@ -22,18 +22,19 @@
         } catch (e) {
           /* ignore */
         }
-        document.documentElement.dataset.theme = fromQuery || fromStorage || "light";
+        document.documentElement.dataset.theme = fromQuery || fromStorage || "dark";
       })();
     </script>
     <link rel="stylesheet" href="./fonts.css" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/anton.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/instrument-italic.woff2" />
     <link rel="stylesheet" href="./base.css?v=design-1221" />
-    <link rel="stylesheet" href="./feature.css?v=fan" />
     <link rel="stylesheet" href="./lab.css" />
+    <link rel="stylesheet" href="./feature.css?v=orbit" />
     <script src="./lab.js" defer></script>
-    <script src="./theme.js?v=fan" defer></script>
+    <script src="./theme.js?v=orbit" defer></script>
     <script src="./projects-data.js" defer></script>
-    <script src="./feature.js" defer></script>
+    <script src="./orbit-gl.js" defer></script>
+    <script src="./feature.js?v=orbit" defer></script>
   </head>
   <body data-page="feature">
     <header class="site-header" id="siteHeader">
@@ -53,50 +54,69 @@
         <button id="themeToggleBtn" class="theme-toggle-btn" type="button" aria-label="Switch theme"></button>
       </div>
     </header>
-    <main class="showcase">
-      <div class="billboard">
-        <h1 aria-label="Vian Nguyen">
-          <span>VIAN</span>
-          <button id="shuffle" type="button" aria-label="Surprise me">
-            <svg class="star" viewBox="0 0 150 150" fill="currentColor" aria-hidden="true">
-              <path d="M71 3Q64 32 66 57Q39 31 22 24L15 33Q28 50 53 67Q19 66 1 73L3 85Q27 88 55 84Q32 104 21 125L32 132Q55 113 69 94Q66 122 73 149L86 146Q89 119 84 94Q106 118 125 126L132 116Q112 93 96 82Q129 83 149 75L147 63Q125 60 94 66Q113 46 124 23L113 17Q95 32 82 57Q85 25 83 1Z" />
-            </svg>
-          </button>
-          <span>NGUYEN</span>
-        </h1>
+<main class="universe" id="universe">
+      <svg class="rings" viewBox="-500 -500 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+        <g transform="skewY(-8)">
+          <ellipse rx="394" ry="349"/>
+          <ellipse rx="362" ry="321"/>
+          <ellipse rx="417" ry="370" stroke-dasharray="1 8"/>
+        </g>
+      </svg>
+      <canvas id="space" aria-hidden="true"></canvas>
+      <section id="works" aria-label="Selected work"></section>
+      <div class="identity">
+        <h1>Vian <em>Nguyen</em></h1>
+        <p id="roles">Art Director <i>✳</i> Creative Planner <i>✳</i> Designer</p>
       </div>
-      <section class="deck" id="deck" aria-label="Selected work" aria-roledescription="carousel"></section>
+      <div class="readout" hidden>
+        <button id="prev" type="button" aria-label="Previous">←</button>
+        <a id="featured" aria-live="polite"><span></span><small></small></a>
+        <button id="next" type="button" aria-label="Next">→</button>
+      </div>
       <span id="viewHint" aria-hidden="true"></span>
-      <div class="console">
-        <div class="position">
-          <span class="small" id="selectedLabel">Selected work</span>
-          <div class="ruler">
-            <span id="current"></span>
-            <div id="ticks"></div>
-            <span id="total"></span>
-          </div>
-        </div>
-        <div class="caption" aria-live="polite" aria-atomic="true">
-          <a id="openProject" href="./projects.html"><span id="projectName"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M4 3h17v17"/></svg></a>
-          <p id="details"></p>
-        </div>
-        <div class="step">
-          <button id="prev" type="button" aria-label="Previous project"><svg viewBox="0 0 32 32"><path d="M2 16h28M14 4 2 16l12 12"/></svg></button>
-          <button id="next" type="button" aria-label="Next project"><svg viewBox="0 0 32 32"><path d="M2 16h28M18 4l12 12-12 12"/></svg></button>
-        </div>
-      </div>
     </main>
-    <footer class="colophon small">
-      <p id="roles">Art Director / Creative Planner / Designer</p>
-      <div class="hint">
-        <svg viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h38M8 1 1 8l7 7m24 0 7-7-7-7"/></svg>
-        <span id="hintLabel">Drag or scroll</span>
+    <footer class="orbit-bar">
+      <div class="edition">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <g transform="rotate(-28 20 20)">
+            <circle cx="20" cy="20" r="15"/>
+            <ellipse cx="20" cy="20" rx="7" ry="15"/>
+            <ellipse cx="20" cy="20" rx="15" ry="7"/>
+            <path d="M5 20H35M20 5V35"/>
+          </g>
+        </svg>
+        <a id="archiveLink" href="./projects.html"><span id="selectedLabel">Selected work</span> <sup id="total"></sup></a>
       </div>
-      <div class="social">
-        <a href="https://www.instagram.com/v.anlab/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-        <a href="https://www.linkedin.com/in/vian-nguyen-3695b2195/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a href="mailto:ngv.vian@gmail.com">Email ↗</a>
+      <div class="modes" role="group" aria-label="Layout">
+        <button id="orbit" type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <ellipse cx="12" cy="12" rx="12" ry="5.4" transform="rotate(-36 12 12)"/>
+            <circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>Orbit</span>
+        </button>
+        <button id="helix" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 2c4 0 11 1 11 3S5 8 5 10s14 3 14 5-14 3-14 5c0 1 3 2 10 2"/>
+            <path d="M5 10c0 2 14 3 14 5" transform="translate(0 -5)" opacity=".55"/>
+          </svg>
+          <span>Helix</span>
+        </button>
+        <button id="grid" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 3h7.5v7.5H3zm10.5 0H21v7.5h-7.5zM3 13.5h7.5V21H3zm10.5 0H21V21h-7.5z"/></svg>
+          <span>Grid</span>
+        </button>
+      </div>
+      <div class="motion">
+        <span id="hintLabel">Drag to rotate</span>
+        <button id="shuffle" type="button" aria-label="Shuffle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h3c6 0 8 12 14 12h3m-4-4 4 4-4 4M2 18h3c2 0 3.4-1.4 4.7-3.2m4.4-5.7C15.7 7 17 6 19 6h3m-4-4 4 4-4 4"/></svg>
+        </button>
+        <button id="play" type="button" aria-label="Pause motion" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="resume" d="M6 4v16l13-8Z"/></svg>
+        </button>
       </div>
     </footer>
+    <noscript><a href="./projects.html">View project index ↗</a></noscript>
   </body>
 </html>
