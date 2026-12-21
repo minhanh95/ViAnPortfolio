@@ -111,9 +111,6 @@ function getReturnContext() {
 }
 
 function updateStaticText() {
-  const vi = pageState.language === "vi";
-  document.getElementById("previousFrame").ariaLabel = vi ? "Trang trước" : "Previous slide";
-  document.getElementById("nextFrame").ariaLabel = vi ? "Trang sau" : "Next slide";
   pageEls.backLink.textContent = pageI18n[pageState.language].back;
   pageEls.nextLink.textContent = pageI18n[pageState.language].nextProject;
   if (pageEls.langToggleBtn) {
@@ -573,13 +570,6 @@ function buildMetaMarkup(project) {
   return `
     <div class="project-meta-card">
       <h1>${escapeHtml(project.name)}</h1>
-      <button class="project-peek" type="button">
-        <picture>
-          ${window.vanlabMobileSource(project, project.coverPath, "90vw")}
-          <img loading="lazy" src="${escapeHtml(project.coverAvifPath || project.coverPath)}" alt="" />
-        </picture>
-        <span>${lang === "vi" ? "Xem hình ảnh" : "View gallery"} →</span>
-      </button>
       <div class="project-meta-layout">
         <div>
           <dl class="project-meta-facts">${facts}</dl>
@@ -990,48 +980,7 @@ function queueMomentumFromWheel(event) {
   }
 }
 
-function stepGallery(direction) {
-  const gallery = pageEls.gallery;
-  if (!pageState.slides.length || !pageState.setWidth) return;
-  pageState.hasUserInteracted = true;
-  pageState.velocity = 0;
-  const center = gallery.scrollLeft + gallery.clientWidth / 2;
-  const atIntro = Math.abs(gallery.scrollLeft - pageState.setStart) < 2;
-  const slides = pageState.slides;
-  let current = slides.findIndex(slide => slide.dataset.cloneSet === "0");
-  if (!atIntro) {
-    let closest = Infinity;
-    slides.forEach((slide, index) => {
-      const distance = Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - center);
-      if (distance < closest) {
-        closest = distance;
-        current = index;
-      }
-    });
-  }
-  const next = slides[current + direction];
-  if (!next) return;
-  const left = next.dataset.realIndex === "0"
-    ? next.offsetLeft
-    : next.offsetLeft + (next.offsetWidth - gallery.clientWidth) / 2;
-  // Recentring on the middle copy interrupts native smooth scrolling at the seam.
-  const instant = left < pageState.setStart || matchMedia("(prefers-reduced-motion: reduce)").matches;
-  gallery.scrollTo({ left, behavior: instant ? "instant" : "smooth" });
-}
-
 function wireHorizontalWheel() {
-  document.getElementById("previousFrame").onclick = () => stepGallery(-1);
-  document.getElementById("nextFrame").onclick = () => stepGallery(1);
-  pageEls.gallery.addEventListener("click", event => {
-    if (event.target.closest(".project-peek")) stepGallery(1);
-  });
-  window.addEventListener("keydown", event => {
-    if (event.altKey || event.metaKey || event.ctrlKey || event.target.closest("video")) return;
-    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-      event.preventDefault();
-      stepGallery(event.key === "ArrowLeft" ? -1 : 1);
-    }
-  });
   pageEls.gallery.addEventListener("pointerdown", () => {
     pageState.hasUserInteracted = true;
   });

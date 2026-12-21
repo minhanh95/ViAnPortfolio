@@ -3,12 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f4ee" />
+    <meta name="theme-color" content="#050505" />
     <title>VAN.LAB - About</title>
-    <style media="(prefers-reduced-motion: no-preference)">
-      @view-transition { navigation: auto; }
-    </style>
-    <link rel="icon" type="image/svg+xml" href="./icon/vanlab.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="./icon/ruler.png"
+    />
     <script>
       (function applyInitialTheme() {
         const STORAGE_KEY = "vanlab-theme";
@@ -21,28 +22,44 @@
         } catch (e) {
           /* ignore */
         }
-        document.documentElement.dataset.theme = fromQuery || fromStorage || "light";
+        document.documentElement.dataset.theme = fromQuery || fromStorage || "dark";
       })();
     </script>
-    <link rel="stylesheet" href="./fonts.css" />
-    <link rel="stylesheet" href="./base.css?v=design-1221" />
-    <link rel="stylesheet" href="./about.css?v=fan" />
-    <link rel="stylesheet" href="./lab.css" />
-    <script src="./lab.js" defer></script>
-    <script src="./theme.js?v=fan" defer></script>
-    <script src="./about.js?v=fan" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" href="./base.css?v=design-1221" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" href="./about.css?v=design-1221" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript>
+      <link rel="stylesheet" href="./base.css?v=design-1221" />
+      <link rel="stylesheet" href="./about.css?v=design-1221" />
+    </noscript>
+    <script src="./theme.js" defer></script>
+    <script src="./about.js" defer></script>
   </head>
   <body>
-    <header class="site-header" id="siteHeader">
-      <a class="brand" id="brandHomeLink" href="./index.html">VAN.LAB<sup>✳</sup></a>
+    <header class="site-header scrolled" id="siteHeader">
+      <a class="brand" id="brandHomeLink" href="./index.html">
+        <p class="brand-logo">VAN.LAB</p>
+      </a>
       <nav class="header-nav">
-        <a id="viewGalleryBtn" href="./index.html">Work</a>
-        <a id="viewIndexBtn" href="./projects.html">Index</a>
-        <a id="navAbout" href="./about.html" aria-current="page">About</a>
-        <a id="navContact" href="mailto:ngv.vian@gmail.com" aria-haspopup="dialog">Contact</a>
+        <div class="view-toggle" role="tablist" aria-label="View mode">
+          <a
+            href="./index.html"
+            id="viewGalleryBtn"
+            class="view-btn"
+            role="tab"
+            aria-selected="false"
+            >Feature</a
+          >
+          <a href="./projects.html" id="viewIndexBtn" class="view-btn" role="tab" aria-selected="false">Index</a>
+        </div>
+        <a href="./about.html" id="navAbout" class="view-btn active-link">About</a>
       </nav>
       <div class="header-utility">
-        <button id="langToggleBtn" class="lang-toggle-btn" type="button" aria-label="Switch language">EN</button>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button id="langToggleBtn" class="lang-toggle-btn" type="button" aria-label="Switch language">EN</button>
+        </div>
         <button id="themeToggleBtn" class="theme-toggle-btn" type="button" aria-label="Switch theme"></button>
       </div>
     </header>
@@ -72,12 +89,24 @@
                   <h2 class="about-hero-name" id="aboutIntroName">Vian Nguyen</h2>
                 </div>
                 <div class="about-hero-bio-col">
-                  <div class="about-hero-bio-lead" id="aboutIntroP1">I’m Vian, an <strong>art director and designer</strong>. I studied spatial design and illustration. Today I use both to build sets for commercials, fashion shoots and independent magazines.</div>
-                  <p class="about-hero-bio-continued" id="aboutIntroP2">I like to play with the scale of familiar objects. For MÃ, a collection by Vina Design Store and Môi Điên, our team stacked ceremonial paper into a three-metre mountain and built a 25-metre path of firecrackers.</p>
+                  <div class="about-hero-bio-lead" id="aboutIntroP1">
+                    <strong>a multidisciplinary Art Director</strong> with a creative lineage rooted in Design with minors in
+                    spatial design and illustration. This foundation allows me to approach every
+                    project with a unique dual perspective: the technical rigor of an architect and the expressive soul of
+                    an artist. My work exists at the intersection of commercial precision and raw human emotion, bridging
+                    the gap between brand objectives and visceral storytelling.
+                  </div>
+                  <p class="about-hero-bio-continued" id="aboutIntroP2">
+                    As a creative developer, I navigate a diverse spectrum of scales-from high-impact commercial sets for
+                    major Vietnamese brands to avant-garde runway narratives and community-driven editorials. I specialize
+                    in translating complex concepts into immersive physical worlds, ensuring that whether the output is a
+                    global campaign or an intimate portrait, the result is a balanced, intentional, and evocative
+                    experience.
+                  </p>
                 </div>
               </div>
               <div class="about-featured-in" id="aboutFeaturedIn" role="region" aria-labelledby="aboutFeaturedInLabel">
-                <p class="about-featured-in-label" id="aboutFeaturedInLabel">Featured in</p>
+                <p class="about-featured-in-label" id="aboutFeaturedInLabel">feature works:</p>
                 <ul class="about-featured-in-list" id="aboutFeaturedInList">
                   <li>
                     <a href="https://www.itsnicethat.com/" target="_blank" rel="noopener noreferrer">It's Nice That</a>

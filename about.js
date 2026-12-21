@@ -3,16 +3,16 @@ const LANGUAGE_STORAGE_KEY = "vanlab-language";
 const aboutI18n = {
   vi: {
     pageTitle: "VAN.LAB - Giới thiệu",
-    viewGallery: "Nổi bật",
+    viewGallery: "Feature",
     viewIndex: "Danh mục",
     navAbout: "Giới thiệu",
     heroTitle: "Hồ sơ năng lực",
     aboutName: "Vian Nguyen",
     aboutIntroP1:
-      "Mình là Vian, <strong>Art Director kiêm nhà thiết kế</strong>. Từ nền tảng thiết kế không gian và minh họa, mình dựng bối cảnh cho phim quảng cáo, ảnh thời trang và tạp chí độc lập.",
+      "<strong>Art Director đa lĩnh vực</strong> với nguồn cảm hứng từ Design, chuyên sâu về thiết kế không gian và minh họa. Nền tảng này giúp tôi tiếp cận từng dự án bằng góc nhìn kép: tính kỹ thuật như kiến trúc sư và cảm xúc nghệ sĩ. Công việc của tôi nằm ở giao điểm giữa độ chính xác thương mại và cảm xúc thật, nối mục tiêu thương hiệu với câu chuyện chạm tới con người.",
     aboutIntroP2:
-      "Mình thích thử xem một vật quen thuộc có thể biến đổi thế nào khi đặt trước ống kính. Với bộ sưu tập MÃ của Vina Design Store và Môi Điên, cả nhóm đã xếp giấy vàng mã thành một ngọn núi cao ba mét và dựng một đường pháo dài 25 mét.",
-    featureWorkInLabel: "Báo chí",
+      "Là creative developer, tôi làm việc trên nhiều quy mô: từ bối cảnh thương mại cho thương hiệu lớn tại Việt Nam, sàn diễn thử nghiệm đến ảnh tạp chí cộng đồng. Tôi chuyển tải khái niệm phức tạp thành thế giới vật lý sống động, để dù output là chiến dịch toàn cầu hay chân dung cá nhân, kết quả vẫn cân bằng, có chủ đích và gợi cảm.",
+    featureWorkInLabel: "featured works:",
     featureWorkInItems: [
       {
         text: "It's Nice That",
@@ -49,14 +49,14 @@ const aboutI18n = {
       "Microsoft Office",
     ],
     digitalSkillsItems: [
-      "Phát triển ý tưởng",
-      "Thiết kế và phát triển hình ảnh",
-      "Thiết kế không gian và bối cảnh",
-      "Thiết kế giao diện",
-      "Dàn trang",
-      "Hoạt hình và sản xuất 2D",
+      "Concept Development",
+      "Visual Development & Design",
+      "Spatial & Set design",
+      "Interface Design",
+      "Layout Design",
+      "Animation & 2D production",
     ],
-    analogSkillsItems: ["Làm mô hình", "Dựng bối cảnh", "Tạo hình món ăn", "Đóng sách"],
+    analogSkillsItems: ["Model making", "Set design", "Food styling", "Bookbinding"],
     languagesItems: ["Tiếng Việt: bản ngữ", "Tiếng Anh: thành thạo"],
     clientsListItems: [
       "Vinamilk",
@@ -84,12 +84,12 @@ const aboutI18n = {
       "Refinery Media",
     ],
     servicesItems: [
-      "Thiết kế ấn phẩm chiến dịch",
-      "Chỉ đạo nghệ thuật",
-      "Định hướng thiết kế giao diện",
-      "Thiết kế bối cảnh",
-      "Thiết kế mỹ thuật",
-      "Tạo hình món ăn",
+      "Campaign Collateral",
+      "Art Direction",
+      "UI Direction",
+      "Set Design",
+      "Production Design",
+      "Food Styling",
     ],
     industryItems: [
       "Thực phẩm & Đồ uống",
@@ -103,16 +103,16 @@ const aboutI18n = {
   },
   en: {
     pageTitle: "VAN.LAB - About",
-    viewGallery: "Work",
+    viewGallery: "Feature",
     viewIndex: "Index",
     navAbout: "About",
     heroTitle: "Professional Profile",
     aboutName: "Vian Nguyen",
     aboutIntroP1:
-      "I’m Vian, an <strong>art director and designer</strong>. I studied spatial design and illustration. Today I use both to build sets for commercials, fashion shoots and independent magazines.",
+      "<strong>a multidisciplinary Art Director</strong> with a creative lineage rooted in Design with minors in spatial design and illustration. This foundation allows me to approach every project with a unique dual perspective: the technical rigor of an architect and the expressive soul of an artist. My work exists at the intersection of commercial precision and raw human emotion, bridging the gap between brand objectives and visceral storytelling.",
     aboutIntroP2:
-      "I like to play with the scale of familiar objects. For MÃ, a collection by Vina Design Store and Môi Điên, our team stacked ceremonial paper into a three-metre mountain and built a 25-metre path of firecrackers.",
-    featureWorkInLabel: "Featured in",
+      "As a creative developer, I navigate a diverse spectrum of scales-from high-impact commercial sets for major Vietnamese brands to avant-garde runway narratives and community-driven editorials. I specialize in translating complex concepts into immersive physical worlds, ensuring that whether the output is a global campaign or an intimate portrait, the result is a balanced, intentional, and evocative experience.",
+    featureWorkInLabel: "featured works:",
     featureWorkInItems: [
       {
         text: "It's Nice That",
@@ -370,7 +370,6 @@ function applyLanguage(language) {
   setText(aboutEls.viewGalleryBtn, dict.viewGallery);
   setText(aboutEls.viewIndexBtn, dict.viewIndex);
   setText(aboutEls.navAbout, dict.navAbout);
-  setText(document.getElementById("navContact"), language === "vi" ? "Liên hệ" : "Contact");
   setText(aboutEls.heroTitle, dict.heroTitle);
 
   if (aboutEls.langToggleBtn) {

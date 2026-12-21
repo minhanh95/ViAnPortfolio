@@ -1,7 +1,7 @@
 const i18n = {
   vi: {
     pageTitle: "VAN.LAB Portfolio",
-    viewGallery: "Nổi bật",
+    viewGallery: "Feature",
     viewIndex: "Danh mục",
     navAbout: "Giới thiệu",
     navMeet: "Giới thiệu",
@@ -83,7 +83,7 @@ const i18n = {
   },
   en: {
     pageTitle: "VAN.LAB Portfolio",
-    viewGallery: "Work",
+    viewGallery: "Feature",
     viewIndex: "Index",
     navAbout: "About",
     navMeet: "About",
@@ -96,7 +96,7 @@ const i18n = {
     thIndustry: "Industry",
     thType: "Type",
     thPosition: "Position",
-    indexTitle: "Projects",
+    indexTitle: "Project(s)",
     indexSearch: "Search projects",
     indexFilters: "Filter",
     indexReset: "Clear all",
