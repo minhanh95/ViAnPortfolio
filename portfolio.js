@@ -957,13 +957,67 @@ function getCompactRole(project) {
 function wireFeatureScroll() {
   const list = els.galleryList;
   if (!list) return;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let frame = 0;
+  let previous = 0;
+  let remaining = 0;
+  let velocity = 0;
+  let position = 0;
+
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = remaining = velocity = 0;
+  }
+
+  function advance(time) {
+    const dt = Math.min(40, Math.max(0, time - previous));
+    previous = time;
+    // Exact critically damped spring step. New wheel input extends the distance
+    // without restarting the easing curve on each tick.
+    const rate = 1 / 46;
+    const decay = Math.exp(-rate * dt);
+    const slope = rate * remaining - velocity;
+    const next = (remaining + slope * dt) * decay;
+    velocity = (velocity + rate * slope * dt) * decay;
+    const done = Math.abs(next) < 0.25;
+    // Accumulate in CSS pixels, independent of scrollLeft rounding at any zoom.
+    position += remaining - (done ? 0 : next);
+    remaining = next;
+    list.scrollLeft = position;
+    if (done) stop();
+    else frame = requestAnimationFrame(advance);
+  }
+
   window.addEventListener("wheel", event => {
-    if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)
-        || document.documentElement.scrollHeight > innerHeight || state.inCaseStudy) return;
-    const step = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? list.clientWidth : 1;
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey) return;
+    if (event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY) ||
+        !event.cancelable || state.inCaseStudy || document.documentElement.scrollHeight > innerHeight) {
+      stop();
+      return;
+    }
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? list.clientWidth : 1;
+    const delta = event.deltaY * unit;
     event.preventDefault();
-    list.scrollLeft += event.deltaY * step;
+    if (reduced.matches) {
+      list.scrollLeft += delta;
+      return;
+    }
+    if (remaining * delta < 0) stop();
+    if (!frame) position = list.scrollLeft;
+    const limit = list.scrollWidth - list.clientWidth;
+    remaining = Math.max(-position, Math.min(remaining + delta, limit - position));
+    if (!frame && remaining) {
+      previous = performance.now();
+      frame = requestAnimationFrame(advance);
+    }
   }, { passive: false });
+
+  window.addEventListener("pointerdown", stop, { passive: true });
+  window.addEventListener("keydown", stop);
+  window.addEventListener("resize", stop);
+  window.addEventListener("pagehide", stop);
+  document.addEventListener("visibilitychange", stop);
+  reduced.addEventListener("change", stop);
   list.addEventListener("keydown", event => {
     if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
     const item = event.target.closest(".gallery-item");

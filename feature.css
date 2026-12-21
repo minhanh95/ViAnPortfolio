@@ -152,11 +152,14 @@ body[data-page="feature"] {
   .header-utility { gap: 0; }
   .main-layout { height: min(100%, 108vw); }
   .gallery-item.landscape { height: min(70%, 49vw); max-width: 88vw; }
-  .gallery-list { scroll-snap-type: x proximity; }
-  .gallery-item { scroll-snap-align: start; }
   .site-footer__contact-row { padding: 0; }
   .site-footer__extnav { gap: 0.4rem; flex-wrap: wrap; }
   .site-footer.site-footer--contactbar { font-size: clamp(0.53rem, 2.55vw, 0.68rem); }
+}
+
+@media (max-width: 760px) and (pointer: coarse) {
+  .gallery-list { scroll-snap-type: x proximity; }
+  .gallery-item { scroll-snap-align: start; }
 }
 
 @media (max-height: 540px) and (min-width: 480px) and (max-width: 650px) {
