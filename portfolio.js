@@ -77,10 +77,6 @@ const i18n = {
     linkedinLabel: "LinkedIn",
     linkedinValue: "Đang cập nhật",
     previewViewDetail: "Xem chi tiết",
-    galleryInfoYear: "Năm",
-    galleryInfoClient: "Khách hàng",
-    galleryInfoObjective: "Mục tiêu",
-    galleryInfoRole: "Vai trò",
     themeToggleLabel: "Đổi giao diện",
     themeDarkShort: "Tối",
     themeLightShort: "Sáng",
@@ -163,10 +159,6 @@ const i18n = {
     linkedinLabel: "LinkedIn",
     linkedinValue: "To be updated",
     previewViewDetail: "View detail",
-    galleryInfoYear: "Year",
-    galleryInfoClient: "Client",
-    galleryInfoObjective: "Objective",
-    galleryInfoRole: "Role",
     themeToggleLabel: "Switch theme",
     themeDarkShort: "Dark",
     themeLightShort: "Light",
@@ -178,20 +170,15 @@ const projects = Array.isArray(window.VANLAB_PROJECTS)
   ? window.VANLAB_PROJECTS.filter((project) => !HIDDEN_PROJECT_SLUGS.has(project.slug))
   : [];
 const FEATURED_PROJECT_SLUGS = [
-  "invisible-space-studio",
   "vina-design-storexmoidien",
   "no-one-magazine",
-  "lofficiel-beauty-award",
   "downy-luxe",
   "vinamilk-green-farm",
+  "invisible-space-studio",
+  "lofficiel-beauty-award",
   "one-plus",
   "x3d-robot",
   "kfc-2025",
-  "soc-van-hoa",
-  "knitting-for-olive",
-  "mykella-x-loco",
-  "highland",
-  "invisible-space-studio-branding",
 ];
 const initialQuery = new URLSearchParams(window.location.search);
 const initialViewParam = initialQuery.get("view");
@@ -960,88 +947,51 @@ function renderListItems(target, items) {
   target.innerHTML = items.map((item) => `<li>${item}</li>`).join("");
 }
 
-function galleryInfo(project) {
-  const fields = [
-    ["galleryInfoYear", project.year],
-    ["galleryInfoClient", project.client],
-    ["galleryInfoObjective", getLocalizedValue(project.objective) || getLocalizedValue(project.category)],
-    ["galleryInfoRole", getLocalizedValue(project.role)],
-  ];
-  return fields.filter(([, value]) => value).map(([key, value]) => `
-    <span class="gallery-field">
-      <span class="gallery-label">${escapeHtmlAttr(t(key))}</span>
-      <span>${escapeHtmlAttr(value)}</span>
-    </span>`).join("");
+function getCompactRole(project) {
+  const roles = getLocalizedValue(project.role).split(/,\s*/);
+  if (roles.length <= 2) return roles.join(", ");
+  return `${roles.slice(0, 2).join(", ")} +${roles.length - 2}`;
 }
 
-// The panel belongs to its own button, so changing language or tabbing to
-// another cover never leaves the previous project's information on screen.
-function wireGalleryFocus() {
+// Keep native horizontal gestures and map a vertical mouse wheel to the filmstrip.
+function wireFeatureScroll() {
   const list = els.galleryList;
-  const desktop = matchMedia("(min-width: 641px) and (hover: hover) and (pointer: fine)");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let active = null;
-
-  function positionInfo() {
-    if (!active) return;
-    const panel = active.querySelector(".gallery-project-info");
-    const rect = active.querySelector(".gallery-media").getBoundingClientRect();
-    const center = rect.top + rect.height / 2;
-    const edge = panel.offsetHeight / 2 + 12;
-    const visibleCenter = Math.max(edge, Math.min(center, innerHeight - edge));
-    panel.style.top = (visibleCenter - rect.top) + "px";
-  }
-
-  function highlight(item) {
-    if (item === active) return;
-    active?.classList.remove("is-hovered");
-    active = item;
-    list.classList.toggle("is-focus-mode", Boolean(active));
-    active?.classList.add("is-hovered");
-    positionInfo();
-  }
-
-  list.addEventListener("pointerover", event => {
-    if (desktop.matches && event.pointerType !== "touch") highlight(event.target.closest(".gallery-item"));
+  if (!list) return;
+  window.addEventListener("wheel", event => {
+    if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)
+        || document.documentElement.scrollHeight > innerHeight || state.inCaseStudy) return;
+    const step = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? list.clientWidth : 1;
+    event.preventDefault();
+    list.scrollLeft += event.deltaY * step;
+  }, { passive: false });
+  list.addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    const item = event.target.closest(".gallery-item");
+    const next = event.key === "ArrowLeft" ? item?.previousElementSibling : item?.nextElementSibling;
+    if (next) {
+      event.preventDefault();
+      next.focus();
+    }
   });
-  list.addEventListener("pointerleave", () => {
-    if (desktop.matches) highlight(list.querySelector(".gallery-item:focus-visible"));
-  });
-  list.addEventListener("focusin", event => {
-    if (desktop.matches && event.target.matches(":focus-visible")) highlight(event.target);
-  });
-  list.addEventListener("focusout", () => highlight(null));
-  list.addEventListener("pointermove", event => {
-    if (!active || reduced.matches || event.pointerType !== "mouse") return;
-    const media = active.querySelector(".gallery-media");
-    const rect = media.getBoundingClientRect();
-    const shift = fraction => Math.max(-1, Math.min(1, 1 - 2 * fraction)) * 1.7 + "%";
-    media.style.setProperty("--img-px", shift((event.clientX - rect.left) / rect.width));
-    media.style.setProperty("--img-py", shift((event.clientY - rect.top) / rect.height));
-  });
-  window.addEventListener("scroll", positionInfo, { passive: true });
-  window.addEventListener("resize", positionInfo);
-  desktop.addEventListener("change", () => highlight(null));
-  window.addEventListener("blur", () => highlight(null));
 }
 
 function renderGallery() {
   if (!els.galleryList) return;
   galleryLazyObserver?.disconnect();
-  els.galleryList.classList.remove("is-focus-mode");
+  const offset = els.galleryList.scrollLeft;
   els.galleryList.replaceChildren();
   featuredProjects.forEach((project, itemIndex) => {
     const item = document.createElement("button");
     item.type = "button";
     item.className = "gallery-item";
     item.dataset.slug = project.slug;
-    const eagerCover = itemIndex < 2;
+    const eagerCover = itemIndex === 0;
     const coverSources = getProjectCoverSources(project);
     const coverPath = coverSources.fallback;
     const ratio = project.frameRatios?.[coverPath.split("/").pop()] || "1600 / 1000";
     const [width, height] = ratio.split("/").map(Number);
-    item.setAttribute("aria-label", project.name);
-    item.setAttribute("aria-describedby", "project-info-" + project.slug);
+    item.classList.toggle("landscape", width > height);
+    item.style.aspectRatio = ratio;
     const coverSourceAttr = eagerCover ? "srcset" : "data-srcset";
     const coverAttrs = eagerCover
       ? `src="${coverPath}" loading="eager" fetchpriority="high"`
@@ -1054,11 +1004,10 @@ function renderGallery() {
           ${coverSources.webp ? `<source type="image/webp" ${coverSourceAttr}="${coverSources.webp}" />` : ""}
           <img ${coverAttrs} width="${width}" height="${height}" alt="" decoding="async" />
         </picture>
-      </span>
-      <span class="gallery-title">${escapeHtmlAttr(project.name)}</span>
-      <span class="gallery-project-info" id="project-info-${project.slug}">
-        <strong class="gallery-project-title" aria-hidden="true">${escapeHtmlAttr(project.name)}</strong>
-        ${galleryInfo(project)}
+        <span class="gallery-caption">
+          <strong>${escapeHtmlAttr(project.name)}</strong>
+          <span>${escapeHtmlAttr(project.year)} · ${escapeHtmlAttr(getCompactRole(project))}</span>
+        </span>
       </span>
     `;
     item.addEventListener("click", () => {
@@ -1067,6 +1016,7 @@ function renderGallery() {
     });
     els.galleryList.appendChild(item);
   });
+  els.galleryList.scrollLeft = offset;
   wireGalleryLazyLoad();
 }
 
@@ -1112,7 +1062,7 @@ function wireGalleryLazyLoad() {
         observer.unobserve(image);
       });
     },
-    { root: null, rootMargin: "450px 0px", threshold: 0.01 },
+    { root: els.galleryList, rootMargin: "0px 480px", threshold: 0.01 },
   );
   lazyImages.forEach((image) => galleryLazyObserver.observe(image));
 }
@@ -1676,11 +1626,7 @@ function restoreListPosition() {
   const list = state.viewMode === "index" ? els.projectList : els.galleryList;
   const target = slug && list?.querySelector(`[data-slug="${CSS.escape(slug)}"]`);
   if (list === els.galleryList) {
-    if (initialScrollY !== null) window.scrollTo(0, initialScrollY);
-    if (target) {
-      const rect = target.getBoundingClientRect();
-      if (rect.bottom <= 0 || rect.top >= innerHeight) target.scrollIntoView({ block: "center" });
-    }
+    if (target) target.scrollIntoView({ block: "nearest", inline: "center" });
     return;
   }
   if (initialScrollY !== null && (touch || !target)) {
@@ -2266,12 +2212,9 @@ async function initializeApp() {
   applyViewMode();
   applyCaseStudyMode();
   syncListStateToUrl();
-  if (els.galleryList) {
-    wireGalleryFocus();
-  } else {
-    initLenisSmoothScroll();
-    wireHeaderGlassEffect();
-  }
+  if (els.galleryList) wireFeatureScroll();
+  else initLenisSmoothScroll();
+  wireHeaderGlassEffect();
   initAnchorNavigation();
   initScrollReveal();
   initCaseImageParallax();
