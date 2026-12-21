@@ -229,7 +229,6 @@ let listScrollYBeforeCase = 0;
 let caseSlideObserver = null;
 let caseSlideWheelCleanup = null;
 let caseVideoObserverCleanup = null;
-let galleryLazyObserver = null;
 const detailResolvePromises = new Map();
 const imageWarmupCache = new Set();
 
@@ -956,13 +955,55 @@ function getCompactRole(project) {
 // Keep native horizontal gestures and map a vertical mouse wheel to the filmstrip.
 function wireFeatureScroll() {
   const list = els.galleryList;
-  if (!list) return;
+  if (!list || !featuredProjects.length) return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let frame = 0;
   let previous = 0;
   let remaining = 0;
   let velocity = 0;
   let position = 0;
+  let period = 0;
+  let origin = 0;
+  let halfViewport = 0;
+
+  // Measure the whole sequence, including the gap between the last and first
+  // covers. Fractional widths matter at non-integer browser zoom levels.
+  function measure() {
+    const first = list.querySelector("button");
+    const repeat = list.querySelector("button:last-of-type").nextElementSibling;
+    const width = repeat.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    if (!width) return;
+    halfViewport = list.clientWidth / 2;
+    if (width === period) return;
+    stop();
+    const progress = period ? (list.scrollLeft - origin) / period : 0;
+    period = width;
+    origin = first.getBoundingClientRect().left - list.firstElementChild.getBoundingClientRect().left;
+    list.scrollLeft = wrap(origin + progress * width);
+  }
+
+  function wrap(x) {
+    // Keep the cover at the viewport center in the real, focusable set.
+    return period ? x - Math.floor((x + halfViewport - origin) / period) * period : x;
+  }
+
+  measure();
+  new ResizeObserver(measure).observe(list);
+
+  // Keep native swipe inertia intact. Only rebase a gesture in progress if
+  // the user has nearly exhausted the spare copies on either side.
+  function recenter() {
+    if (frame || !period) return;
+    const x = list.scrollLeft;
+    const center = x + halfViewport - origin;
+    // Leave a small tolerance so fractional pixel rounding at the seam
+    // cannot trigger alternating scrollend events.
+    if (center < -2 || center > period + 2) list.scrollLeft = wrap(x);
+  }
+  list.addEventListener("scroll", () => {
+    if (!frame && Math.abs(list.scrollLeft - origin) > 1.5 * period) recenter();
+  }, { passive: true });
+  list.addEventListener("scrollend", recenter);
 
   function stop() {
     cancelAnimationFrame(frame);
@@ -981,7 +1022,7 @@ function wireFeatureScroll() {
     velocity = (velocity + rate * slope * dt) * decay;
     const done = Math.abs(next) < 0.25;
     // Accumulate in CSS pixels, independent of scrollLeft rounding at any zoom.
-    position += remaining - (done ? 0 : next);
+    position = wrap(position + remaining - (done ? 0 : next));
     remaining = next;
     list.scrollLeft = position;
     if (done) stop();
@@ -999,13 +1040,12 @@ function wireFeatureScroll() {
     const delta = event.deltaY * unit;
     event.preventDefault();
     if (reduced.matches) {
-      list.scrollLeft += delta;
+      list.scrollLeft = wrap(list.scrollLeft + delta);
       return;
     }
     if (remaining * delta < 0) stop();
     if (!frame) position = list.scrollLeft;
-    const limit = list.scrollWidth - list.clientWidth;
-    remaining = Math.max(-position, Math.min(remaining + delta, limit - position));
+    remaining += delta;
     if (!frame && remaining) {
       previous = performance.now();
       frame = requestAnimationFrame(advance);
@@ -1020,25 +1060,37 @@ function wireFeatureScroll() {
   reduced.addEventListener("change", stop);
   list.addEventListener("keydown", event => {
     if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-    const item = event.target.closest(".gallery-item");
-    const next = event.key === "ArrowLeft" ? item?.previousElementSibling : item?.nextElementSibling;
-    if (next) {
-      event.preventDefault();
-      next.focus();
-    }
+    const items = Array.from(list.querySelectorAll("button"));
+    const index = items.indexOf(event.target);
+    if (index < 0) return;
+    event.preventDefault();
+    const step = event.key === "ArrowLeft" ? -1 : 1;
+    const next = items[(index + step + items.length) % items.length];
+    next.focus({ preventScroll: true });
+    const rect = next.getBoundingClientRect();
+    const center = rect.left + rect.width / 2 - list.getBoundingClientRect().left;
+    list.scrollLeft = wrap(list.scrollLeft + center - list.clientWidth / 2);
   });
 }
 
 function renderGallery() {
   if (!els.galleryList) return;
-  galleryLazyObserver?.disconnect();
-  const offset = els.galleryList.scrollLeft;
-  els.galleryList.replaceChildren();
+  // Language changes only affect the captions. Keep the same scroll offset,
+  // decoded images and keyboard focus when switching between EN and VI.
+  if (els.galleryList.childElementCount) {
+    for (const item of els.galleryList.children) {
+      const project = featuredProjects.find(p => p.slug === item.dataset.slug);
+      item.querySelector(".gallery-caption span").textContent = project.year + " · " + getCompactRole(project);
+    }
+    return;
+  }
+  const originals = document.createDocumentFragment();
   featuredProjects.forEach((project, itemIndex) => {
     const item = document.createElement("button");
     item.type = "button";
     item.className = "gallery-item";
     item.dataset.slug = project.slug;
+    item.classList.toggle("loop-end", itemIndex === featuredProjects.length - 1);
     const eagerCover = itemIndex === 0;
     const coverSources = getProjectCoverSources(project);
     const coverPath = coverSources.fallback;
@@ -1064,13 +1116,27 @@ function renderGallery() {
         </span>
       </span>
     `;
-    item.addEventListener("click", () => {
-      setSelectedProject(project.slug);
-      openCaseStudy(project.slug);
-    });
-    els.galleryList.appendChild(item);
+    originals.appendChild(item);
   });
-  els.galleryList.scrollLeft = offset;
+  // Copies are visual only. Keep a single set of buttons in the tab order
+  // and accessibility tree, while handling clicks on any visible copy.
+  const copies = document.createDocumentFragment();
+  for (const item of originals.children) {
+    const copy = document.createElement("div");
+    copy.className = item.className;
+    copy.dataset.slug = item.dataset.slug;
+    copy.style.aspectRatio = item.style.aspectRatio;
+    copy.setAttribute("aria-hidden", "true");
+    copy.append(item.firstElementChild.cloneNode(true));
+    copies.appendChild(copy);
+  }
+  els.galleryList.append(copies.cloneNode(true), copies.cloneNode(true), originals, copies.cloneNode(true), copies);
+  els.galleryList.addEventListener("click", event => {
+    const item = event.target.closest(".gallery-item");
+    if (!item) return;
+    setSelectedProject(item.dataset.slug);
+    openCaseStudy(item.dataset.slug);
+  });
   wireGalleryLazyLoad();
 }
 
@@ -1101,19 +1167,30 @@ function wireGalleryLazyLoad() {
   });
   const lazyImages = allImages.filter((image) => image.dataset.src);
   if (!lazyImages.length) return;
-  galleryLazyObserver = new IntersectionObserver(
+  // When a cover approaches the viewport, prime the same image in each
+  // repetition so switching between copies never exposes an empty placeholder.
+  const pending = new Map();
+  for (const image of lazyImages) {
+    const path = image.dataset.src;
+    if (!pending.has(path)) pending.set(path, []);
+    pending.get(path).push(image);
+  }
+  const galleryLazyObserver = new IntersectionObserver(
     (entries, observer) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        const image = entry.target;
-        const source = image.dataset.src;
-        image.closest("picture")?.querySelectorAll("source[data-srcset]").forEach((sourceNode) => {
-          sourceNode.srcset = sourceNode.dataset.srcset;
-          sourceNode.removeAttribute("data-srcset");
-        });
-        if (source) image.src = source;
-        image.removeAttribute("data-src");
-        observer.unobserve(image);
+        const source = entry.target.dataset.src;
+        for (const image of pending.get(source) || []) {
+          image.closest("picture").querySelectorAll("source[data-srcset]").forEach((sourceNode) => {
+            sourceNode.srcset = sourceNode.dataset.srcset;
+            sourceNode.removeAttribute("data-srcset");
+          });
+          image.loading = "eager";
+          image.src = source;
+          image.removeAttribute("data-src");
+          observer.unobserve(image);
+        }
+        pending.delete(source);
       });
     },
     { root: els.galleryList, rootMargin: "0px 480px", threshold: 0.01 },
@@ -1678,7 +1755,7 @@ function restoreListPosition() {
   const touch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
   const slug = touch ? initialSelectedParam : initialSelectedParam && state.selectedSlug;
   const list = state.viewMode === "index" ? els.projectList : els.galleryList;
-  const target = slug && list?.querySelector(`[data-slug="${CSS.escape(slug)}"]`);
+  const target = slug && list?.querySelector(`[data-slug="${CSS.escape(slug)}"]:not([aria-hidden="true"])`);
   if (list === els.galleryList) {
     if (target) target.scrollIntoView({ block: "nearest", inline: "center" });
     return;
