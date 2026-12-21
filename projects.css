@@ -1,12 +1,4 @@
 /* Project index */
-html[data-theme="light"] body[data-page="projects"] {
-  --bg: #fff;
-  --text: #141414;
-  --line: #dedede;
-  --page-bg: #fff;
-  --header-bg-scrolled: rgb(255 255 255 / 90%);
-}
-
 .index-wrap {
   --index-muted: color-mix(in srgb, var(--text) 68%, var(--bg));
   --index-rule: color-mix(in srgb, var(--text) 32%, var(--bg));
@@ -206,6 +198,7 @@ html[data-theme="light"] body[data-page="projects"] {
   align-items: flex-start;
   padding-right: 1em;
 }
+.is-current .index-project-name::after { content: " ↗"; color: var(--signal); }
 .is-current .index-tags { justify-content: flex-start; max-width: none; }
 
 .index-preview {

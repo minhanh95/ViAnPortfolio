@@ -203,11 +203,11 @@ html[data-theme="light"] .about-hero-photo-img-dark {
 .about-hero-bio-lead {
   margin: 0;
   padding: 0.75rem var(--about-bio-text-inset);
-  font-size: clamp(0.85rem, 0.94vw, 1.1rem);
-  line-height: 1.6;
-  color: var(--muted);
+  font-size: clamp(1.2rem, 1.7vw, 2.4rem);
+  line-height: 1.35;
+  color: var(--text);
   text-transform: none;
-  letter-spacing: 0.01em;
+  letter-spacing: -.035em;
   background: transparent;
   border: 0;
   border-radius: var(--radius);
@@ -222,7 +222,7 @@ html[data-theme="light"] .about-hero-photo-img-dark {
 .about-hero-bio-continued {
   margin: 0;
   padding: 0.75rem var(--about-bio-text-inset);
-  font-size: clamp(0.85rem, 0.94vw, 1.1rem);
+  font-size: clamp(.95rem, 1.15vw, 1.4rem);
   line-height: 1.6;
   color: var(--muted);
   text-transform: none;
@@ -252,7 +252,7 @@ html[data-theme="light"] .about-hero-photo-img-dark {
   font-size: clamp(0.94rem, 1.1vw, 1.25rem);
   font-weight: 700;
   letter-spacing: 0.04em;
-  text-transform: lowercase;
+  text-transform: none;
   color: var(--text);
   white-space: nowrap;
 }
