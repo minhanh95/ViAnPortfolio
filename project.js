@@ -505,8 +505,8 @@ function getFrameRatio(project, path, customPoster) {
 }
 
 function buildDescriptionParagraphs(text) {
-  // Only standalone bold lines are headings. Inline emphasis and links stay in the copy.
-  return text.split(/^(\*\*[^*\n]+\*\*)\s*$/gm)
+  // A whole sentence can be bold in the source without being a section heading.
+  return text.split(/^(\*\*(?:Situation|Recognition|Results?)\*\*)[ \t]*$/gim)
     .map((part, index) => {
       if (index % 2) return `<h2 class="project-meta-section-title">${escapeHtml(part.slice(2, -2))}</h2>`;
       return part.split(/\n\n+/)
@@ -539,8 +539,8 @@ function buildWorkCopy(content) {
     }
     return blocks;
   }, []).map((block) => Array.isArray(block)
-    ? `<ul>${block.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
-    : `<p>${escapeHtml(block)}</p>`
+    ? `<ul>${block.map((item) => `<li>${renderInlineRichText(item)}</li>`).join("")}</ul>`
+    : `<p>${renderInlineRichText(block)}</p>`
   ).join("");
 }
 
