@@ -28,13 +28,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./base.css" />
-    <link rel="stylesheet" href="./projects.css?v=index-type-1" />
+    <link rel="stylesheet" href="./base.css?v=design-1221" />
+    <link rel="stylesheet" href="./projects.css?v=design-1221" />
     <link rel="stylesheet" href="./case-study.css" />
     <script src="./theme.js" defer></script>
     <script src="./vendor/lenis-1.1.14.min.js" defer></script>
     <script src="./projects-data.js" defer></script>
-    <script src="./portfolio.js?v=hover-cover" defer></script>
+    <script src="./portfolio.js?v=design-1221" defer></script>
   </head>
   <body data-page="projects">
     <header class="site-header" id="siteHeader">
@@ -61,30 +61,28 @@
         <div class="index-wrap">
           <h1 id="indexTitle">Project(s)</h1>
           <div class="index-tools">
-            <div id="indexFilters"></div>
-            <div class="index-actions">
-              <button id="togglePreviews" type="button"></button>
-              <label class="index-search">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+            <div class="index-filter-menu">
+              <button id="toggleFilters" type="button" aria-controls="indexFilters" aria-expanded="false">
+                <svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" aria-hidden="true">
+                  <path d="M0 2h20M4 8h12M7 14h6" />
                 </svg>
-                <input id="projectSearch" type="search" autocomplete="off" aria-controls="projectList" />
-              </label>
-              <button id="toggleFilters" type="button" aria-controls="indexFilters" aria-expanded="false"></button>
+                <span>Filter</span>
+              </button>
+              <div id="indexFilters" hidden></div>
             </div>
+            <label class="index-search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+              </svg>
+              <input id="projectSearch" type="search" autocomplete="off" aria-controls="projectList" />
+            </label>
           </div>
           <div class="index-active-filters">
             <div id="activeFilters"></div>
             <span id="resultCount" role="status"></span>
             <button id="resetFilters" type="button" hidden></button>
           </div>
-          <div class="index-results">
-            <ol id="projectList" aria-labelledby="indexTitle"></ol>
-            <button id="indexPreview" class="index-preview" type="button" tabindex="-1">
-              <span class="index-preview-title"></span>
-              <span class="index-preview-link"></span>
-            </button>
-          </div>
+          <ol id="projectList" aria-labelledby="indexTitle"></ol>
           <p id="indexEmpty" hidden></p>
         </div>
       </section>

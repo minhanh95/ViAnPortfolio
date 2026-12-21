@@ -26,7 +26,9 @@ html[data-theme="dark"] .project-minimal {
   justify-content: space-between;
   align-items: baseline;
   gap: 1rem;
-  padding: 0 var(--page-inline) 0.55rem;
+  margin-inline: var(--page-inline);
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--meta-rule);
 }
 
 .project-topbar-nav {
@@ -143,7 +145,7 @@ html[data-theme="dark"] .project-minimal {
 }
 
 .project-slide--meta {
-  flex-basis: min(100vw, clamp(60.5rem, 72vw, 70rem));
+  flex-basis: min(100vw, max(46rem, 56vw));
   background: transparent;
   height: auto;
   max-height: 100%;
@@ -216,7 +218,7 @@ html[data-theme="dark"] .project-minimal {
 
 .project-meta-card,
 .project-idea {
-  font-size: clamp(0.875rem, 1.05vw, 1rem);
+  font-size: clamp(0.8125rem, 0.88vw, 1rem);
   line-height: 1.27;
 }
 
@@ -228,7 +230,7 @@ html[data-theme="dark"] .project-minimal {
   margin: 0 0 1rem;
   padding-bottom: 0.4em;
   border-bottom: 1px solid var(--meta-rule);
-  font: 700 clamp(2rem, 4.1vw, 3rem) / 1.12 var(--font-display);
+  font: 700 clamp(1.7rem, 2.45vw, 3rem) / 1.12 var(--font-display);
 }
 
 .project-meta-layout {
@@ -327,7 +329,9 @@ html[data-theme="dark"] .project-minimal {
 }
 
 .project-idea {
-  width: min(48vw, 34rem);
+  border-top: 1px solid var(--meta-rule);
+  padding-top: 1.4em;
+  width: clamp(18rem, 26vw, 34rem);
   margin: clamp(1rem, 6vh, 4rem) clamp(1rem, 3vw, 3.5rem) 1rem;
 }
 

@@ -17,10 +17,6 @@ const i18n = {
     indexTitle: "Dự án",
     indexSearch: "Tìm dự án",
     indexFilters: "Bộ lọc",
-    indexMore: "Thêm bộ lọc",
-    indexLess: "Thu gọn",
-    hidePreviews: "Ẩn xem trước",
-    showPreviews: "Hiện xem trước",
     indexReset: "Xóa bộ lọc",
     indexEmpty: "Không tìm thấy dự án phù hợp.",
     indexCount: "dự án",
@@ -81,10 +77,6 @@ const i18n = {
     linkedinLabel: "LinkedIn",
     linkedinValue: "Đang cập nhật",
     previewViewDetail: "Xem chi tiết",
-    galleryInfoYear: "Năm",
-    galleryInfoClient: "Khách hàng",
-    galleryInfoObjective: "Mục tiêu",
-    galleryInfoRole: "Vai trò",
     themeToggleLabel: "Đổi giao diện",
     themeDarkShort: "Tối",
     themeLightShort: "Sáng",
@@ -106,11 +98,7 @@ const i18n = {
     thPosition: "Position",
     indexTitle: "Project(s)",
     indexSearch: "Search projects",
-    indexFilters: "Filters",
-    indexMore: "More filters",
-    indexLess: "Fewer filters",
-    hidePreviews: "Hide previews",
-    showPreviews: "Show previews",
+    indexFilters: "Filter",
     indexReset: "Clear all",
     indexEmpty: "No projects match your search or filters.",
     indexCount: "projects",
@@ -171,10 +159,6 @@ const i18n = {
     linkedinLabel: "LinkedIn",
     linkedinValue: "To be updated",
     previewViewDetail: "View detail",
-    galleryInfoYear: "Year",
-    galleryInfoClient: "Client",
-    galleryInfoObjective: "Objective",
-    galleryInfoRole: "Role",
     themeToggleLabel: "Switch theme",
     themeDarkShort: "Dark",
     themeLightShort: "Light",
@@ -186,20 +170,15 @@ const projects = Array.isArray(window.VANLAB_PROJECTS)
   ? window.VANLAB_PROJECTS.filter((project) => !HIDDEN_PROJECT_SLUGS.has(project.slug))
   : [];
 const FEATURED_PROJECT_SLUGS = [
-  "invisible-space-studio",
   "vina-design-storexmoidien",
   "no-one-magazine",
-  "lofficiel-beauty-award",
   "downy-luxe",
   "vinamilk-green-farm",
+  "invisible-space-studio",
+  "lofficiel-beauty-award",
   "one-plus",
   "x3d-robot",
   "kfc-2025",
-  "soc-van-hoa",
-  "knitting-for-olive",
-  "mykella-x-loco",
-  "highland",
-  "invisible-space-studio-branding",
 ];
 const initialQuery = new URLSearchParams(window.location.search);
 const initialViewParam = initialQuery.get("view");
@@ -251,10 +230,6 @@ let caseSlideObserver = null;
 let caseSlideWheelCleanup = null;
 let caseVideoObserverCleanup = null;
 let galleryLazyObserver = null;
-let galleryRevealObserver = null;
-let galleryMobileInfoObserver = null;
-let galleryFocusCleanup = null;
-let lastGalleryInfoKey = "";
 const detailResolvePromises = new Map();
 const imageWarmupCache = new Set();
 
@@ -270,7 +245,6 @@ const els = {
   caseStudyView: document.getElementById("caseStudyView"),
   galleryList: document.getElementById("galleryList"),
   projectList: document.getElementById("projectList"),
-  indexPreview: document.getElementById("indexPreview"),
   caseBackBtn: document.getElementById("caseBackBtn"),
   caseInfoToggleBtn: document.getElementById("caseInfoToggleBtn"),
   caseInfoBody: document.getElementById("caseInfoBody"),
@@ -292,59 +266,7 @@ const els = {
   themeToggleBtn: document.getElementById("themeToggleBtn"),
   viewGalleryBtn: document.getElementById("viewGalleryBtn"),
   viewIndexBtn: document.getElementById("viewIndexBtn"),
-  galleryProjectInfo: document.getElementById("galleryProjectInfo"),
-  galleryInfoTitle: document.getElementById("galleryInfoTitle"),
-  galleryInfoYear: document.getElementById("galleryInfoYear"),
-  galleryInfoClient: document.getElementById("galleryInfoClient"),
-  galleryInfoObjective: document.getElementById("galleryInfoObjective"),
-  galleryInfoScope: document.getElementById("galleryInfoScope"),
-  galleryInfoYearLabel: document.getElementById("galleryInfoYearLabel"),
-  galleryInfoClientLabel: document.getElementById("galleryInfoClientLabel"),
-  galleryInfoObjectiveLabel: document.getElementById("galleryInfoObjectiveLabel"),
-  galleryInfoScopeLabel: document.getElementById("galleryInfoScopeLabel"),
 };
-
-let locationStripHeaderSyncWired = false;
-
-/**
- * Orients the MOTO column with the main nav: .header-nav is typically wider than the MOTO
- * text, so a naive `auto` mid column is narrower, extra space goes to the first `1fr`, and the
- * MOTO block drifts right relative to "Feature". The mid column's min is set to the nav width
- * (same as the header's center track).
- */
-function syncLocationStripToHeaderNav() {
-  const nav = document.querySelector(".header-nav");
-  const hasStrip = document.querySelector(".location-strip");
-  if (!nav || !hasStrip) {
-    document.documentElement.style.removeProperty("--location-strip-mid");
-    return;
-  }
-  if (window.innerWidth <= 950) {
-    document.documentElement.style.removeProperty("--location-strip-mid");
-    return;
-  }
-  const w = Math.round(nav.getBoundingClientRect().width);
-  if (w < 1) {
-    requestAnimationFrame(syncLocationStripToHeaderNav);
-    return;
-  }
-  document.documentElement.style.setProperty("--location-strip-mid", `${w}px`);
-}
-
-function initLocationStripHeaderSync() {
-  if (locationStripHeaderSyncWired) return;
-  const nav = document.querySelector(".header-nav");
-  if (!nav || !document.querySelector(".location-strip")) return;
-  locationStripHeaderSyncWired = true;
-  const run = () => syncLocationStripToHeaderNav();
-  window.addEventListener("resize", run, { passive: true });
-  if (typeof ResizeObserver !== "undefined") {
-    new ResizeObserver(run).observe(nav);
-  }
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(run);
-  }
-}
 
 function updateThemeToggleUi() {
   if (!els.themeToggleBtn || !window.VANLAB_THEME) return;
@@ -1001,10 +923,6 @@ function renderStaticText() {
   setText("addressLabel", t("addressLabel"));
   setText("linkedinLabel", t("linkedinLabel"));
   setText("linkedinValue", t("linkedinValue"));
-  setText("galleryInfoYearLabel", t("galleryInfoYear"));
-  setText("galleryInfoClientLabel", t("galleryInfoClient"));
-  setText("galleryInfoObjectiveLabel", t("galleryInfoObjective"));
-  setText("galleryInfoScopeLabel", t("galleryInfoRole"));
   els.caseBackBtn.textContent = t("caseBack");
   applyMobileInfoState();
   els.caseSlidePrevBtn.setAttribute("aria-label", t("slidePrev"));
@@ -1022,7 +940,6 @@ function renderStaticText() {
   els.viewIndexBtn.classList.toggle("active", state.viewMode === "index");
   updateThemeToggleUi();
   window.VANLAB_REFRESH_FOOTER_BAR?.();
-  syncLocationStripToHeaderNav();
 }
 
 function renderListItems(target, items) {
@@ -1036,265 +953,71 @@ function getCompactRole(project) {
   return `${roles.slice(0, 2).join(", ")} +${roles.length - 2}`;
 }
 
-function animateGalleryInfoText() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  if (!els.galleryProjectInfo) return;
-  els.galleryProjectInfo.classList.remove("is-text-animating");
-  // Force reflow so animation can replay on each project hover.
-  void els.galleryProjectInfo.offsetWidth;
-  els.galleryProjectInfo.classList.add("is-text-animating");
-}
-
-function updateGalleryInfoPanel(project, visible = true) {
-  if (!els.galleryProjectInfo) return;
-  if (!project) {
-    els.galleryProjectInfo.classList.remove("is-visible");
-    els.galleryProjectInfo.classList.remove("is-left", "is-right");
-    lastGalleryInfoKey = "";
-    return;
-  }
-  const objective = getLocalizedValue(project.objective) || getLocalizedValue(project.category);
-  const role = getLocalizedValue(project.role);
-  const nextInfoKey = `${project.name || ""}|${project.year || ""}|${project.client || ""}|${objective || ""}|${role}`;
-  els.galleryInfoTitle.textContent = project.name || "";
-  els.galleryInfoYear.textContent = String(project.year || "");
-  els.galleryInfoClient.textContent = project.client || "";
-  els.galleryInfoObjective.textContent = objective || "";
-  els.galleryInfoScope.textContent = role;
-  els.galleryProjectInfo.classList.toggle("is-visible", visible);
-  if (visible && nextInfoKey !== lastGalleryInfoKey) animateGalleryInfoText();
-  lastGalleryInfoKey = nextInfoKey;
-}
-
-function positionGalleryInfoPanel(targetItem) {
-  if (!els.galleryProjectInfo || !targetItem) return;
-  if (window.matchMedia("(max-width: 1024px)").matches) return;
-  const focusLayout = els.galleryList?.closest(".gallery-focus-layout");
-  if (!focusLayout) return;
-  const panel = els.galleryProjectInfo;
-  const mediaRect = targetItem.querySelector(".gallery-media")?.getBoundingClientRect();
-  const rect = mediaRect || targetItem.getBoundingClientRect();
-  const layoutRect = focusLayout.getBoundingClientRect();
-  const prefersLeft = targetItem.matches(".gallery-item:nth-child(even)");
-  const gap = 14;
-  const panelWidth = panel.offsetWidth || 220;
-  const panelHeight = panel.offsetHeight || 200;
-  const minLeft = 0;
-  const maxLeft = Math.max(0, layoutRect.width - panelWidth);
-  const rectLeft = rect.left - layoutRect.left;
-  const rectRight = rect.right - layoutRect.left;
-  const leftCandidate = rectLeft - panelWidth - gap;
-  const rightCandidate = rectRight + gap;
-  const canPlaceLeft = leftCandidate >= minLeft;
-  const canPlaceRight = rightCandidate <= maxLeft;
-  const availableLeft = Math.max(0, rectLeft - gap);
-  const availableRight = Math.max(0, layoutRect.width - rectRight - gap);
-
-  let placeOnLeft = prefersLeft;
-  if (prefersLeft && !canPlaceLeft && canPlaceRight) placeOnLeft = false;
-  if (!prefersLeft && !canPlaceRight && canPlaceLeft) placeOnLeft = true;
-  if (!canPlaceLeft && !canPlaceRight) placeOnLeft = availableLeft >= availableRight;
-
-  panel.classList.toggle("is-left", placeOnLeft);
-  panel.classList.toggle("is-right", !placeOnLeft);
-
-  const preferredLeft = placeOnLeft ? leftCandidate : rightCandidate;
-  const left = Math.max(minLeft, Math.min(preferredLeft, maxLeft));
-
-  const preferredTop = rect.top - layoutRect.top + rect.height * 0.5 - panelHeight * 0.5;
-  const minTop = 0;
-  const maxTop = Math.max(0, focusLayout.offsetHeight - panelHeight);
-  const top = Math.max(minTop, Math.min(preferredTop, maxTop));
-  panel.style.left = `${left}px`;
-  panel.style.top = `${top}px`;
-}
-
-function wireGalleryFocusEffects(galleryItems) {
-  if (!els.galleryList || !galleryItems.length) return;
-  const fallbackProject = galleryItems[0]?.projectData || null;
-  const focusLayout = els.galleryList.closest(".gallery-focus-layout");
-  if (typeof galleryFocusCleanup === "function") {
-    galleryFocusCleanup();
-    galleryFocusCleanup = null;
-  }
-  let activeHoverItem = null;
-
-  const clearHover = () => {
-    els.galleryList.classList.remove("is-focus-mode");
-    if (focusLayout) focusLayout.classList.remove("is-focus-mode");
-    galleryItems.forEach(({ node }) => node.classList.remove("is-hovered"));
-    activeHoverItem = null;
-    updateGalleryInfoPanel(fallbackProject, false);
-    if (els.galleryProjectInfo) {
-      els.galleryProjectInfo.style.left = "";
-      els.galleryProjectInfo.style.top = "";
+// Keep native horizontal gestures and map a vertical mouse wheel to the filmstrip.
+function wireFeatureScroll() {
+  const list = els.galleryList;
+  if (!list) return;
+  window.addEventListener("wheel", event => {
+    if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)
+        || document.documentElement.scrollHeight > innerHeight || state.inCaseStudy) return;
+    const step = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? list.clientWidth : 1;
+    event.preventDefault();
+    list.scrollLeft += event.deltaY * step;
+  }, { passive: false });
+  list.addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    const item = event.target.closest(".gallery-item");
+    const next = event.key === "ArrowLeft" ? item?.previousElementSibling : item?.nextElementSibling;
+    if (next) {
+      event.preventDefault();
+      next.focus();
     }
-  };
-
-  galleryItems.forEach(({ node, projectData }) => {
-    node.addEventListener("mouseenter", () => {
-      els.galleryList.classList.add("is-focus-mode");
-      if (focusLayout) focusLayout.classList.add("is-focus-mode");
-      galleryItems.forEach(({ node: otherNode }) => otherNode.classList.remove("is-hovered"));
-      node.classList.add("is-hovered");
-      activeHoverItem = node;
-      updateGalleryInfoPanel(projectData, true);
-      positionGalleryInfoPanel(node);
-    });
   });
-
-  const syncPanelPosition = () => {
-    if (!activeHoverItem) return;
-    positionGalleryInfoPanel(activeHoverItem);
-  };
-  window.addEventListener("scroll", syncPanelPosition, { passive: true });
-  window.addEventListener("resize", syncPanelPosition);
-  els.galleryList.onmouseleave = clearHover;
-  galleryFocusCleanup = () => {
-    window.removeEventListener("scroll", syncPanelPosition);
-    window.removeEventListener("resize", syncPanelPosition);
-    els.galleryList.onmouseleave = null;
-  };
-  updateGalleryInfoPanel(fallbackProject, false);
-}
-
-function attachGalleryMediaParallax(media) {
-  if (!media) return;
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const img = media.querySelector("img");
-  const overlayLabel = media.querySelector(".gallery-media-overlay-label");
-  if (!img) return;
-
-  const setOverlayCursorPosition = (event, rect) => {
-    if (!overlayLabel) return;
-    rect ??= media.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-    overlayLabel.style.setProperty("--overlay-x", `${x}px`);
-    overlayLabel.style.setProperty("--overlay-y", `${y}px`);
-  };
-
-  const onMove = (event) => {
-    let rect;
-    if (!prefersReducedMotion) {
-      rect = media.getBoundingClientRect();
-      const nx = (event.clientX - rect.left) / rect.width - 0.5;
-      const ny = (event.clientY - rect.top) / rect.height - 0.5;
-      const max = 11;
-      img.style.setProperty("--img-px", `${-nx * max * 2}px`);
-      img.style.setProperty("--img-py", `${-ny * max * 2}px`);
-    }
-    setOverlayCursorPosition(event, rect);
-  };
-
-  const onEnter = (event) => {
-    setOverlayCursorPosition(event);
-  };
-
-  const onLeave = () => {
-    if (!prefersReducedMotion) {
-      img.style.setProperty("--img-px", "0px");
-      img.style.setProperty("--img-py", "0px");
-    }
-    if (overlayLabel) {
-      overlayLabel.style.removeProperty("--overlay-x");
-      overlayLabel.style.removeProperty("--overlay-y");
-    }
-  };
-
-  media.addEventListener("pointerenter", onEnter);
-  media.addEventListener("pointermove", onMove);
-  media.addEventListener("pointerleave", onLeave);
 }
 
 function renderGallery() {
   if (!els.galleryList) return;
-  cleanupGalleryObservers();
-  els.galleryList.innerHTML = "";
-  const featuredSlugs = new Set(featuredProjects.map((project) => project.slug));
-  const remainingProjects = state.items.filter((project) => !featuredSlugs.has(project.slug));
-  const galleryItems = featuredProjects.length ? featuredProjects : state.items;
-  const wiredItems = [];
-  galleryItems.forEach((project, itemIndex) => {
-    const objective = getLocalizedValue(project.objective) || getLocalizedValue(project.category) || "";
-    const item = document.createElement("article");
+  galleryLazyObserver?.disconnect();
+  const offset = els.galleryList.scrollLeft;
+  els.galleryList.replaceChildren();
+  featuredProjects.forEach((project, itemIndex) => {
+    const item = document.createElement("button");
+    item.type = "button";
     item.className = "gallery-item";
-    if (itemIndex >= 3) item.classList.add("reveal-pending");
     item.dataset.slug = project.slug;
-    item.classList.toggle("active", project.slug === state.selectedSlug);
     const eagerCover = itemIndex === 0;
     const coverSources = getProjectCoverSources(project);
     const coverPath = coverSources.fallback;
     const ratio = project.frameRatios?.[coverPath.split("/").pop()] || "1600 / 1000";
     const [width, height] = ratio.split("/").map(Number);
+    item.classList.toggle("landscape", width > height);
+    item.style.aspectRatio = ratio;
     const coverSourceAttr = eagerCover ? "srcset" : "data-srcset";
     const coverAttrs = eagerCover
       ? `src="${coverPath}" loading="eager" fetchpriority="high"`
       : `data-src="${coverPath}" loading="lazy"`;
     item.innerHTML = `
-      <div class="gallery-media media-skeleton">
+      <span class="gallery-media media-skeleton">
         <picture class="gallery-picture">
           ${window.vanlabMobileSource(project, coverPath, "(max-width: 520px) 100vw, 50vw", coverSourceAttr)}
           ${coverSources.avif ? `<source type="image/avif" ${coverSourceAttr}="${coverSources.avif}" />` : ""}
           ${coverSources.webp ? `<source type="image/webp" ${coverSourceAttr}="${coverSources.webp}" />` : ""}
-          <img ${coverAttrs} width="${width}" height="${height}" style="aspect-ratio: ${ratio}" alt="${escapeHtmlAttr(project.name)} cover" decoding="async" />
+          <img ${coverAttrs} width="${width}" height="${height}" alt="" decoding="async" />
         </picture>
-        <div class="gallery-media-overlay" aria-hidden="true">
-          <span class="gallery-media-overlay-label">
-            <span class="gallery-media-overlay-icon">&#8599;</span>
-          </span>
-          <div class="gallery-mobile-info">
-            <p class="gallery-mobile-info-title">${escapeHtmlAttr(project.name || "")}</p>
-            <dl class="gallery-mobile-info-meta">
-              <div>
-                <dt>${escapeHtmlAttr(t("galleryInfoYear"))}</dt>
-                <dd>${escapeHtmlAttr(String(project.year || ""))}</dd>
-              </div>
-              <div>
-                <dt>${escapeHtmlAttr(t("galleryInfoClient"))}</dt>
-                <dd>${escapeHtmlAttr(project.client || "")}</dd>
-              </div>
-              <div>
-                <dt>${escapeHtmlAttr(t("galleryInfoObjective"))}</dt>
-                <dd>${escapeHtmlAttr(objective)}</dd>
-              </div>
-              <div>
-                <dt>${escapeHtmlAttr(t("galleryInfoRole"))}</dt>
-                <dd>${escapeHtmlAttr(getCompactRole(project))}</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </div>
-      <p class="gallery-title heading-display">${escapeHtmlAttr(project.name || "")}</p>
+        <span class="gallery-caption">
+          <strong>${escapeHtmlAttr(project.name)}</strong>
+          <span>${escapeHtmlAttr(project.year)} · ${escapeHtmlAttr(getCompactRole(project))}</span>
+        </span>
+      </span>
     `;
     item.addEventListener("click", () => {
       setSelectedProject(project.slug);
       openCaseStudy(project.slug);
     });
     els.galleryList.appendChild(item);
-    attachGalleryMediaParallax(item.querySelector(".gallery-media"));
-    wiredItems.push({ node: item, projectData: project });
   });
-  wireGalleryFocusEffects(wiredItems);
+  els.galleryList.scrollLeft = offset;
   wireGalleryLazyLoad();
-  wireGalleryReveal();
-  wireGalleryMobileInfoFocus();
-}
-
-function cleanupGalleryObservers() {
-  if (galleryLazyObserver) {
-    galleryLazyObserver.disconnect();
-    galleryLazyObserver = null;
-  }
-  if (galleryRevealObserver) {
-    galleryRevealObserver.disconnect();
-    galleryRevealObserver = null;
-  }
-  if (galleryMobileInfoObserver) {
-    galleryMobileInfoObserver.disconnect();
-    galleryMobileInfoObserver = null;
-  }
 }
 
 function wireGalleryLazyLoad() {
@@ -1339,81 +1062,13 @@ function wireGalleryLazyLoad() {
         observer.unobserve(image);
       });
     },
-    { root: null, rootMargin: "400px 0px", threshold: 0.01 },
+    { root: els.galleryList, rootMargin: "0px 480px", threshold: 0.01 },
   );
   lazyImages.forEach((image) => galleryLazyObserver.observe(image));
 }
 
-function wireGalleryReveal() {
-  const cards = Array.from(els.galleryList.querySelectorAll(".gallery-item.reveal-pending"));
-  if (!cards.length) return;
-  if (window.matchMedia("(hover: none), (pointer: coarse)").matches) {
-    cards.forEach((card) => card.classList.add("in-view"));
-    return;
-  }
-  galleryRevealObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("in-view");
-        observer.unobserve(entry.target);
-      });
-    },
-    { root: null, rootMargin: "0px 0px -6% 0px", threshold: 0.08 },
-  );
-  cards.forEach((card) => galleryRevealObserver.observe(card));
-}
-
-function wireGalleryMobileInfoFocus() {
-  const cards = Array.from(els.galleryList.querySelectorAll(".gallery-item"));
-  if (!cards.length) return;
-
-  const isMobilePointer = window.matchMedia("(hover: none), (pointer: coarse)").matches;
-  if (!isMobilePointer) {
-    cards.forEach((card) => card.classList.remove("is-mobile-active"));
-    return;
-  }
-
-  const visibilityRatios = new Map();
-  const setActiveCard = (target) => {
-    els.galleryList.classList.toggle("is-mobile-focus-mode", Boolean(target));
-    cards.forEach((card) => card.classList.toggle("is-mobile-active", card === target));
-  };
-
-  setActiveCard(cards[0] || null);
-
-  galleryMobileInfoObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        visibilityRatios.set(entry.target, entry.isIntersecting ? entry.intersectionRatio : 0);
-      });
-      let activeCard = null;
-      let bestRatio = 0;
-      cards.forEach((card) => {
-        const ratio = visibilityRatios.get(card) || 0;
-        if (ratio > bestRatio) {
-          bestRatio = ratio;
-          activeCard = card;
-        }
-      });
-      setActiveCard(bestRatio >= 0.2 ? activeCard : null);
-    },
-    {
-      root: null,
-      rootMargin: "-16% 0px -20% 0px",
-      threshold: [0.2, 0.34, 0.5, 0.66, 0.82],
-    },
-  );
-
-  cards.forEach((card) => {
-    visibilityRatios.set(card, 0);
-    galleryMobileInfoObserver.observe(card);
-  });
-}
-
 const indexFields = [
   ["category", "thType"],
-  ["year", "thYear"],
   ["service", "servicesLabel"],
   ["industry", "thIndustry"],
   ["role", "thPosition"],
@@ -1432,42 +1087,26 @@ function renderIndexList() {
   if (!els.projectList) return;
   const filters = document.getElementById("indexFilters");
   const toggle = document.getElementById("toggleFilters");
-  toggle.setAttribute("aria-expanded", new URLSearchParams(location.search).get("filtersOpen") === "1" ? "true" : "false");
-  const previews = document.getElementById("togglePreviews");
-  const previewMedia = window.matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine)");
-  const previewsEnabled = () => previewMedia.matches && !previews.hasAttribute("data-off");
-  function updatePreviewLabel() {
-    previews.textContent = t(previews.hasAttribute("data-off") ? "showPreviews" : "hidePreviews");
-  }
-  previews.onclick = () => {
-    previews.toggleAttribute("data-off");
-    hideIndexPreview();
-    updatePreviewLabel();
-  };
-  updatePreviewLabel();
-
   document.getElementById("indexTitle").textContent = t("indexTitle");
-  function updateFilterToggle() {
-    const expanded = toggle.getAttribute("aria-expanded") === "true";
-    filters.classList.toggle("is-expanded", expanded);
-    toggle.innerHTML = `<span>${t(expanded ? "indexLess" : "indexMore")}</span>
-      <span>${t("indexFilters")}</span> ${expanded ? "−" : "+"}`;
+  toggle.querySelector("span").textContent = t("indexFilters");
+  function setFilterMenu(open) {
+    toggle.setAttribute("aria-expanded", String(open));
+    filters.hidden = !open;
   }
   toggle.onclick = () => {
-    toggle.setAttribute("aria-expanded", toggle.getAttribute("aria-expanded") !== "true");
-    updateFilterToggle();
+    setFilterMenu(filters.hidden);
     const url = new URL(window.location.href);
-    if (filters.classList.contains("is-expanded")) url.searchParams.set("filtersOpen", "1");
+    if (!filters.hidden) url.searchParams.set("filtersOpen", "1");
     else url.searchParams.delete("filtersOpen");
     history.replaceState(history.state, "", url);
   };
-  updateFilterToggle();
 
   const search = document.getElementById("projectSearch");
   const reset = document.getElementById("resetFilters");
   const active = document.getElementById("activeFilters");
   const empty = document.getElementById("indexEmpty");
   const query = new URLSearchParams(window.location.search);
+  setFilterMenu(query.get("filtersOpen") === "1");
   const selected = new Set(query.getAll("filter"));
   search.value = query.get("q") || "";
   search.placeholder = t("indexSearch");
@@ -1481,7 +1120,10 @@ function renderIndexList() {
     "Ads Management": "Quản lý quảng cáo",
     Designer: "Nhà thiết kế",
   };
-  const groups = indexFields.map(([field, title]) => {
+  // Keep year filters in older shared links. Year is searchable in the new layout.
+  const fields = [...indexFields];
+  if ([...selected].some(value => value.startsWith("year:"))) fields.push(["year", "thYear"]);
+  const groups = fields.map(([field, title]) => {
     const keys = new Set();
     for (const project of state.items) {
       const translated = indexValues(project[field]?.vi);
@@ -1499,22 +1141,40 @@ function renderIndexList() {
       return `<label><input type="checkbox" value="${escapeHtmlAttr(value)}" ${selected.has(value) ? "checked" : ""} />
         <span>${escapeHtmlAttr(label)}</span></label>`;
     }).join("");
-    return `<fieldset data-field="${field}"><legend>${escapeHtmlAttr(title)}</legend>${options}</fieldset>`;
+    return `<div data-field="${field}">
+      <button type="button" aria-controls="options-${field}" aria-expanded="false">${escapeHtmlAttr(title)}</button>
+      <div class="filter-options" id="options-${field}" role="group" aria-label="${escapeHtmlAttr(title)}" hidden>${options}</div>
+    </div>`;
   }).join("");
 
+  function showOptions(group) {
+    for (const item of filters.children) {
+      item.querySelector("button").setAttribute("aria-expanded", String(item === group));
+      item.querySelector(".filter-options").hidden = item !== group;
+    }
+  }
+  for (const group of filters.children) {
+    const button = group.querySelector("button");
+    button.onclick = () => showOptions(group);
+    button.onpointerenter = event => {
+      if (event.pointerType === "mouse" && !filters.querySelector("input:focus-visible")) showOptions(group);
+    };
+  }
+  showOptions(filters.querySelector("input:checked")?.closest("[data-field]") || filters.firstElementChild);
+
   const records = state.items.map(project => {
-    const keywords = [project.name, project.client, project.agency, project.concept];
+    const keywords = [project.name, project.client, project.agency, getLocalizedValue(project.concept), project.year];
     const tags = [];
     for (const { field, labels } of groups) {
       const values = indexValues(project[field]);
       for (const key of values) {
         keywords.push(key, translations[key]);
-        if (field === "role" || (field === "category" && key === values[0])) {
+        if (["industry", "category", "service"].includes(field)) {
           tags.push(labels.get(key));
         }
       }
     }
-    const row = createIndexRow(project, tags, previewsEnabled);
+    const row = createIndexRow(project, [...new Set(tags)]);
     return { project, row, text: indexSearchText(keywords.join(" ")) };
   });
 
@@ -1569,102 +1229,81 @@ function renderIndexList() {
   applyFilters(false);
 }
 
-function createIndexRow(project, tags, previewsEnabled) {
+function createIndexRow(project, tags) {
   const row = document.createElement("li");
   row.className = "index-row";
   row.dataset.slug = project.slug;
-  const concept = getLocalizedValue(project.concept);
-  // Keep existing subtitles intact and reserve long concepts for the detail page.
-  const fullTitle = `${project.name} — ${concept}`;
-  const title = concept && !project.name.includes("—") && fullTitle.length <= 50 ? fullTitle : project.name;
   row.innerHTML = `
     <button type="button" class="index-project">
       <time class="index-year">${escapeHtmlAttr(project.year)}</time>
-      <span class="index-short-name" aria-hidden="true">${escapeHtmlAttr(project.name)}</span>
-      <span class="index-project-name">${escapeHtmlAttr(title)}</span>
-      <span class="index-tags">${tags.map(label => `<span>${escapeHtmlAttr(label)}</span>`).join("")}</span>
+      <span class="index-info">
+        <span class="index-project-name">${escapeHtmlAttr(project.name)}</span>
+        <span class="index-tags">${tags.map(label => `<span>${escapeHtmlAttr(label)}</span>`).join("")}</span>
+      </span>
+      <span class="index-preview">
+        <span class="index-preview-link">${t("previewViewDetail")} ↗</span>
+      </span>
     </button>`;
-  function showPreview() {
-    if (previewsEnabled()) showIndexPreview(row, project);
+
+  function expand() {
+    if (row.classList.contains("is-current")) return;
+    hideIndexPreview();
+    const preview = row.querySelector(".index-preview");
+    if (!preview.querySelector("img")) {
+      const image = new Image();
+      image.alt = "";
+      image.decoding = "async";
+      image.src = getProjectPrimaryCover(project);
+      preview.prepend(image);
+    }
+    row.classList.add("is-current");
   }
-  row.addEventListener("mouseenter", showPreview);
-  row.addEventListener("focusin", event => {
-    if (event.target.matches(":focus-visible")) showPreview();
-  });
-  row.addEventListener("click", () => {
+
+  // Only deliberate pointer movement should switch rows as the layout expands.
+  row.onpointermove = event => {
+    if (event.pointerType === "mouse") expand();
+  };
+  const button = row.querySelector("button");
+  button.onfocus = () => {
+    if (button.matches(":focus-visible")) expand();
+  };
+  button.onclick = event => {
+    if (event.detail && !row.classList.contains("is-current") &&
+        (event.pointerType === "touch" || matchMedia("(hover: none)").matches)) {
+      expand();
+      return;
+    }
     setSelectedProject(project.slug);
     openCaseStudy(project.slug);
-  });
+  };
   return row;
 }
 
 function hideIndexPreview() {
-  els.indexPreview.classList.remove("is-visible");
-  els.indexPreview.onclick = null;
-  els.projectList.querySelectorAll(".has-preview").forEach(row => {
-    row.classList.remove("has-preview", "is-current");
-  });
-}
-
-function positionIndexPreview(row) {
-  // Span whole rows without changing their height or moving the pointer target.
-  const rows = [...els.projectList.children];
-  const index = rows.indexOf(row);
-  const headerBottom = Math.max(0, els.siteHeader.getBoundingClientRect().bottom);
-  const bounds = rows.map(item => item.getBoundingClientRect());
-  const visibleStart = bounds.findIndex(rect => rect.top >= headerBottom);
-  const visibleEnd = bounds.filter(rect => rect.bottom <= window.innerHeight).length;
-  const start = visibleStart < 0 ? index : Math.min(index, visibleStart);
-  const end = Math.max(index + 1, visibleEnd);
-  const count = Math.max(5, Math.min(10, end - start));
-  const first = Math.max(0, Math.min(Math.max(start, index - Math.floor(count / 2)), end - count));
-  const group = rows.slice(first, first + count);
-  const top = group[0].offsetTop;
-  const last = group[group.length - 1];
-  const height = last.offsetTop + last.offsetHeight - top;
-  els.indexPreview.style.top = top + "px";
-  els.indexPreview.style.height = Math.max(height, rows[0].offsetHeight * 5) + "px";
-  rows.forEach(item => item.classList.toggle("has-preview", group.includes(item)));
-}
-
-function showIndexPreview(row, project) {
-  const preview = els.indexPreview;
-  const current = els.projectList.querySelector(".is-current");
-  if (current === row) return;
-  const bounds = preview.getBoundingClientRect();
-  if (!row.classList.contains("has-preview") || bounds.bottom > window.innerHeight || bounds.top < 0) {
-    positionIndexPreview(row);
-  }
-  current?.classList.remove("is-current");
-  row.classList.add("is-current");
-  preview.querySelector(".index-preview-title").textContent = project.name;
-  preview.querySelector(".index-preview-link").textContent = t("previewViewDetail");
-  preview.onclick = () => row.querySelector("button").click();
-  preview.classList.add("is-visible");
-
-  const image = new Image();
-  image.alt = "";
-  image.decoding = "async";
-  image.onerror = () => {
-    if (image.isConnected) hideIndexPreview();
-  };
-  image.src = getProjectPrimaryCover(project);
-  preview.querySelector("img")?.remove();
-  preview.prepend(image);
+  els.projectList.querySelector(".is-current")?.classList.remove("is-current");
 }
 
 function wireIndexPreview() {
-  if (!els.indexPreview) return;
-  const results = els.indexPreview.parentElement;
-  results.addEventListener("mouseleave", hideIndexPreview);
-  results.addEventListener("focusout", event => {
-    if (!results.contains(event.relatedTarget)) hideIndexPreview();
+  const list = els.projectList;
+  if (!list) return;
+  list.addEventListener("pointerleave", event => {
+    if (event.pointerType === "mouse") hideIndexPreview();
+  });
+  list.addEventListener("focusout", event => {
+    if (!list.contains(event.relatedTarget)) hideIndexPreview();
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!list.contains(event.target)) hideIndexPreview();
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") hideIndexPreview();
+    if (event.key !== "Escape") return;
+    hideIndexPreview();
+    const toggle = document.getElementById("toggleFilters");
+    if (toggle.getAttribute("aria-expanded") === "true") {
+      toggle.click();
+      toggle.focus();
+    }
   });
-  window.addEventListener("resize", hideIndexPreview);
-  window.addEventListener("blur", hideIndexPreview);
 }
 
 function formatCaseSlideCounter(current, total) {
@@ -1986,6 +1625,10 @@ function restoreListPosition() {
   const slug = touch ? initialSelectedParam : initialSelectedParam && state.selectedSlug;
   const list = state.viewMode === "index" ? els.projectList : els.galleryList;
   const target = slug && list?.querySelector(`[data-slug="${CSS.escape(slug)}"]`);
+  if (list === els.galleryList) {
+    if (target) target.scrollIntoView({ block: "nearest", inline: "center" });
+    return;
+  }
   if (initialScrollY !== null && (touch || !target)) {
     if (lenisInstance) lenisInstance.scrollTo(initialScrollY, { immediate: true });
     else window.scrollTo(0, initialScrollY);
@@ -2402,7 +2045,7 @@ function initProjectCursor() {
   document.body.appendChild(cursor);
   document.documentElement.classList.add("has-custom-pointer");
 
-  const projectSelector = ".gallery-item, .index-row";
+  const projectSelector = ".gallery-item";
   let targetX = window.innerWidth * 0.5;
   let targetY = window.innerHeight * 0.5;
   let currentX = targetX;
@@ -2569,31 +2212,15 @@ async function initializeApp() {
   applyViewMode();
   applyCaseStudyMode();
   syncListStateToUrl();
-  initLenisSmoothScroll();
+  if (els.galleryList) wireFeatureScroll();
+  else initLenisSmoothScroll();
   wireHeaderGlassEffect();
   initAnchorNavigation();
   initScrollReveal();
   initCaseImageParallax();
   initProjectCursor();
-  initLocationStripHeaderSync();
   window.addEventListener("resize", handleCaseLayoutResize);
   restoreListPosition();
-  if (els.galleryList && window.matchMedia("(hover: none), (pointer: coarse)").matches) {
-    // Keep the visible cover in view when the grid switches between one and two columns.
-    let singleColumnCard;
-    window.matchMedia("(max-width: 520px)").addEventListener("change", ({ matches: singleColumn }) => {
-      let card = els.galleryList.querySelector(".is-mobile-active");
-      if (!card || !window.scrollY) return;
-      if (!singleColumn) {
-        singleColumnCard = card;
-      } else if (singleColumnCard?.isConnected) {
-        // The shorter cover in the same row can win the visibility threshold in landscape.
-        const neighbor = card.matches(":nth-child(odd)") ? card.nextElementSibling : card.previousElementSibling;
-        if (neighbor === singleColumnCard) card = singleColumnCard;
-      }
-      card.scrollIntoView({ block: "center", behavior: "instant" });
-    });
-  }
 }
 
 initializeApp();

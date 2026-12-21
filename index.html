@@ -28,32 +28,32 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="preload" as="image" type="image/avif" fetchpriority="high"
-      imagesrcset="./assets/projects/invisible-space-studio/cover-480.avif 480w, ./assets/projects/invisible-space-studio/cover-864.avif 864w, ./assets/projects/invisible-space-studio/cover.avif 1699w"
-      imagesizes="(max-width: 520px) 100vw, (max-width: 1024px) 50vw, 1699px" />
-    <link rel="stylesheet" href="./base.css" />
-    <link rel="stylesheet" href="./feature.css" />
+    <link rel="preload" as="image" type="image/avif" fetchpriority="high" href="./assets/projects/vina-design-storexmoidien/cover.avif" />
+    <link rel="stylesheet" href="./base.css?v=design-1221" />
+    <link rel="stylesheet" href="./feature.css?v=design-1221" />
     <link rel="preload" href="./case-study.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript>
       <link rel="stylesheet" href="./case-study.css" />
     </noscript>
     <script src="./theme.js" defer></script>
-    <script src="./vendor/lenis-1.1.14.min.js" defer></script>
     <script src="./projects-data.js" defer></script>
-    <script src="./portfolio.js" defer></script>
+    <script src="./portfolio.js?v=design-1221" defer></script>
   </head>
   <body data-page="feature">
     <header class="site-header" id="siteHeader">
       <a class="brand" id="brandHomeLink" href="./index.html">
         <p class="brand-logo">VAN.LAB</p>
       </a>
+      <p class="brand-roles">Art Director<br />Creative Planner<br />Designer</p>
       <nav class="header-nav">
         <div class="view-toggle" role="tablist" aria-label="View mode">
           <a id="viewGalleryBtn" class="view-btn active" href="./index.html" role="tab" aria-selected="true">Feature</a>
           <a id="viewIndexBtn" class="view-btn" href="./projects.html" role="tab" aria-selected="false">Index</a>
         </div>
         <a href="./about.html" id="navMeet" class="view-btn"></a>
+        <a href="mailto:ngv.vian@gmail.com" id="navContact" class="view-btn">Contact</a>
       </nav>
+      <p class="brand-ethos"><span>Ethos</span>The idea leads.<br />The craft makes it felt.</p>
       <div class="header-utility">
         <div class="lang-toggle" role="group" aria-label="Language switcher">
           <button id="langToggleBtn" class="lang-toggle-btn" type="button" aria-label="Switch language">EN</button>
@@ -63,55 +63,8 @@
     </header>
 
     <main class="main-layout">
-      <section class="location-strip" aria-label="Location and profile snapshot">
-        <div class="location-strip__col location-strip__col--stack">
-          <div>
-            <p class="location-strip__label">Hanoi</p>
-            <p id="hanoiTime" class="location-strip__time">00:00</p>
-          </div>
-         
-        </div>
-        <div class="location-strip__col location-strip__col--content location-strip__col--moto">
-          <p class="location-strip__label">MOTO:</p>
-          <p class="location-strip__text">
-            Precision in Design.<br />
-            Human in Narrative.
-          </p>
-        </div>
-        <div class="location-strip__col location-strip__col--content location-strip__col--role">
-          <p class="location-strip__text">
-            Art Director /<br />
-            Creative Planner /<br />
-            Designer
-          </p>
-        </div>
-      </section>
-
-      <section id="galleryView" class="content-view reveal">
-        <div class="gallery-focus-layout">
-          <div id="galleryList" class="gallery-list"></div>
-          <aside id="galleryProjectInfo" class="gallery-project-info" aria-live="polite">
-            <h3 id="galleryInfoTitle" class="gallery-project-title"></h3>
-            <dl class="gallery-project-meta">
-              <div>
-                <dt id="galleryInfoYearLabel">Year</dt>
-                <dd id="galleryInfoYear"></dd>
-              </div>
-              <div>
-                <dt id="galleryInfoClientLabel">Client</dt>
-                <dd id="galleryInfoClient"></dd>
-              </div>
-              <div>
-                <dt id="galleryInfoObjectiveLabel">Objective</dt>
-                <dd id="galleryInfoObjective"></dd>
-              </div>
-              <div>
-                <dt id="galleryInfoScopeLabel">Role</dt>
-                <dd id="galleryInfoScope"></dd>
-              </div>
-            </dl>
-          </aside>
-        </div>
+      <section id="galleryView" aria-labelledby="viewGalleryBtn">
+        <div id="galleryList" class="gallery-list"></div>
       </section>
 
       <section id="caseStudyView" class="case-study hidden">
@@ -192,28 +145,5 @@
         </div>
       </div>
     </footer>
-
-    <script>
-      (function setupVietnamClocks() {
-        const hanoiEl = document.getElementById("hanoiTime");
-    
-        if (!hanoiEl) return;
-
-        const formatTime = new Intl.DateTimeFormat("en-GB", {
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false,
-          timeZone: "Asia/Ho_Chi_Minh",
-        });
-
-        const updateClock = () => {
-          const now = formatTime.format(new Date());
-          hanoiEl.textContent = now;
-        };
-
-        updateClock();
-        setInterval(updateClock, 30000);
-      })();
-    </script>
   </body>
 </html>
