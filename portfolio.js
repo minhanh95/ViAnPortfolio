@@ -183,6 +183,7 @@ const FEATURED_PROJECT_SLUGS = [
 const initialQuery = new URLSearchParams(window.location.search);
 const initialViewParam = initialQuery.get("view");
 const pageMode = document.body?.dataset?.page;
+const glassMode = pageMode === "feature" && typeof initGlass === "function";
 const initialViewMode =
   pageMode === "projects" ? "index" : pageMode === "feature" ? "feature" : initialViewParam === "index" ? "index" : "feature";
 const initialScrollParam = initialQuery.has("scroll") ? Number(initialQuery.get("scroll")) : NaN;
@@ -281,15 +282,16 @@ function getCurrentTheme() {
 function updateHeaderOutboundLinks() {
   const theme = getCurrentTheme();
   const lang = state.language;
+  const home = `./index.html?lang=${lang}&theme=${theme}`;
   if (els.brandHomeLink) {
-    els.brandHomeLink.href = `./index.html?lang=${lang}&theme=${theme}`;
+    els.brandHomeLink.href = home;
   }
   const navMeet = document.getElementById("navMeet");
   if (navMeet && navMeet.tagName === "A") {
     navMeet.href = `./about.html?lang=${lang}&theme=${theme}`;
   }
   if (els.viewGalleryBtn && els.viewGalleryBtn.tagName === "A") {
-    els.viewGalleryBtn.href = `./index.html?lang=${lang}&theme=${theme}`;
+    els.viewGalleryBtn.href = home;
   }
   if (els.viewIndexBtn && els.viewIndexBtn.tagName === "A") {
     els.viewIndexBtn.href = `./projects.html?lang=${lang}&theme=${theme}`;
@@ -1037,7 +1039,8 @@ function wireFeatureScroll() {
       return;
     }
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? list.clientWidth : 1;
-    const delta = event.deltaY * unit;
+    // A typical 100px mouse-wheel notch moves one cover in the snapping gallery.
+    const delta = event.deltaY * unit * (glassMode ? period / featuredProjects.length / 100 : 1);
     event.preventDefault();
     if (reduced.matches) {
       list.scrollLeft = wrap(list.scrollLeft + delta);
@@ -1131,7 +1134,7 @@ function renderGallery() {
     copies.appendChild(copy);
   }
   els.galleryList.append(copies.cloneNode(true), copies.cloneNode(true), originals, copies.cloneNode(true), copies);
-  els.galleryList.addEventListener("click", event => {
+  if (!glassMode) els.galleryList.addEventListener("click", event => {
     const item = event.target.closest(".gallery-item");
     if (!item) return;
     setSelectedProject(item.dataset.slug);
@@ -1975,6 +1978,7 @@ function switchLanguage(language) {
   localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
   renderStaticText();
   renderGallery();
+  refreshGlassLabels?.();
   renderIndexList();
   if (state.inCaseStudy) renderCaseStudy();
   syncListStateToUrl();
@@ -2164,7 +2168,7 @@ function initCaseImageParallax() {
 }
 
 function initProjectCursor() {
-  if (pageMode !== "feature") return;
+  if (pageMode !== "feature" || glassMode) return;
   const supportsFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (!supportsFinePointer) return;
   if (document.querySelector(".custom-pointer")) return;
@@ -2327,6 +2331,7 @@ function warmupInitialProjectDetails() {
   window.setTimeout(run, 240);
 }
 
+let refreshGlassLabels;
 async function initializeApp() {
   localStorage.setItem(LANGUAGE_STORAGE_KEY, state.language);
   updateThemeToggleUi();
@@ -2352,6 +2357,9 @@ async function initializeApp() {
   initProjectCursor();
   window.addEventListener("resize", handleCaseLayoutResize);
   restoreListPosition();
+  if (glassMode && featuredProjects.length) {
+    refreshGlassLabels = initGlass(els.galleryList, initialSelectedParam, openCaseStudy);
+  }
 }
 
 initializeApp();
