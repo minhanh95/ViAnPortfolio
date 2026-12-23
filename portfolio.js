@@ -217,9 +217,9 @@ const state = {
   selectedSlug:
     pageMode === "projects"
       ? ""
-      : sortedProjects.some((project) => project.slug === initialSelectedParam)
+      : featuredProjects.some((project) => project.slug === initialSelectedParam)
         ? initialSelectedParam
-        : sortedProjects[0]?.slug || "",
+        : featuredProjects[0]?.slug || "",
   caseSlideIndex: 0,
   caseAnimating: false,
 };
@@ -1094,7 +1094,7 @@ function renderGallery() {
     item.className = "gallery-item";
     item.dataset.slug = project.slug;
     item.classList.toggle("loop-end", itemIndex === featuredProjects.length - 1);
-    const eagerCover = itemIndex === 0;
+    const eagerCover = project.slug === state.selectedSlug;
     const coverSources = getProjectCoverSources(project);
     const coverPath = coverSources.fallback;
     const ratio = project.frameRatios?.[coverPath.split("/").pop()] || "1600 / 1000";
@@ -2358,7 +2358,11 @@ async function initializeApp() {
   window.addEventListener("resize", handleCaseLayoutResize);
   restoreListPosition();
   if (glassMode && featuredProjects.length) {
-    refreshGlassLabels = initGlass(els.galleryList, initialSelectedParam, openCaseStudy);
+    refreshGlassLabels = initGlass(els.galleryList, state.selectedSlug, openCaseStudy, slug => {
+      if (slug === state.selectedSlug) return;
+      setSelectedProject(slug);
+      syncListStateToUrl();
+    });
   }
 }
 

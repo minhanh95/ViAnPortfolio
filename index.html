@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#050505" />
+    <meta name="theme-color" content="#ffffff" />
     <title>VAN.LAB Portfolio</title>
     <link
       rel="icon"
@@ -22,31 +22,30 @@
         } catch (e) {
           /* ignore */
         }
-        document.documentElement.dataset.theme = fromQuery || fromStorage || "dark";
+        document.documentElement.dataset.theme = fromQuery || fromStorage || "light";
       })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="preload" as="image" type="image/avif" fetchpriority="high" href="./assets/projects/vina-design-storexmoidien/cover.avif" />
+    <link rel="preload" as="image" type="image/avif" media="(min-width: 1025px)" fetchpriority="high" href="./assets/projects/vina-design-storexmoidien/cover.avif" />
     <link rel="stylesheet" href="./base.css?v=design-1221" />
-    <link rel="stylesheet" href="./feature.css?v=loop-1" />
-    <link rel="stylesheet" href="./glass.css?v=lab-1" />
+    <link rel="stylesheet" href="./feature.css?v=lens-2" />
+    <link rel="stylesheet" href="./glass.css?v=lens-2" />
     <link rel="preload" href="./case-study.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript>
       <link rel="stylesheet" href="./case-study.css" />
     </noscript>
-    <script src="./theme.js" defer></script>
+    <script src="./theme.js?v=lens-2" defer></script>
     <script src="./projects-data.js" defer></script>
-    <script src="./glass.js?v=lab-1" defer></script>
-    <script src="./portfolio.js?v=lab-1" defer></script>
+    <script src="./glass.js?v=lens-2" defer></script>
+    <script src="./portfolio.js?v=lens-2" defer></script>
   </head>
   <body data-page="feature">
     <header class="site-header" id="siteHeader">
       <a class="brand" id="brandHomeLink" href="./index.html">
         <p class="brand-logo">VAN<span>.</span>LAB</p>
       </a>
-      <p class="brand-roles">Art Director<br />Creative Planner<br />Designer</p>
       <nav class="header-nav">
         <div class="view-toggle" role="tablist" aria-label="View mode">
           <a id="viewGalleryBtn" class="view-btn active" href="./index.html" role="tab" aria-selected="true">Feature</a>
@@ -55,7 +54,6 @@
         <a href="./about.html" id="navMeet" class="view-btn"></a>
         <a href="mailto:ngv.vian@gmail.com" id="navContact" class="view-btn">Contact</a>
       </nav>
-      <p class="brand-ethos"><span>Ethos</span>The idea leads.<br /> The craft makes it felt.</p>
       <div class="header-utility">
         <div class="lang-toggle" role="group" aria-label="Language switcher">
           <button id="langToggleBtn" class="lang-toggle-btn" type="button" aria-label="Switch language">EN</button>
@@ -110,8 +108,7 @@
     <footer class="site-footer site-footer--contactbar" role="contentinfo">
       <div class="site-footer__contact-row">
         <div class="site-footer__brandmark">
-          
-          <span class="site-footer__brandtext">© van.lab</span>
+          <span class="site-footer__brandtext">The idea leads. The craft makes it felt.</span>
         </div>
         <div class="site-footer__end">
           <nav class="site-footer__extnav" aria-label="Social links">
@@ -144,6 +141,10 @@
           </nav>
           <span class="site-footer__pipe site-footer__pipe--dim" aria-hidden="true">|</span>
           <time id="siteFooterYear" class="site-footer__year" datetime="2026">2026</time>
+        </div>
+        <div class="gallery-controls">
+          <button type="button" id="galleryPrev">←</button>
+          <button type="button" id="galleryNext"><span></span> →</button>
         </div>
       </div>
     </footer>

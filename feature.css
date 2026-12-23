@@ -1,253 +1,151 @@
-/* One viewport, with a bottom-aligned strip of covers. */
+/* Home fills the viewport. The covers stay centred independently of the masthead. */
+html[data-theme="light"] {
+  --bg: #fff;
+  --text: #050505;
+  --muted: #505050;
+}
+
 body[data-page="feature"] {
-  --page-inline: max(1rem, 2.2vw);
+  --page-inline: clamp(10px, 0.8vw, 22px);
+  --small-type: clamp(.78rem, .8vw, 1.1rem);
   display: grid;
-  grid-template-rows: auto minmax(min(12rem, 48dvh), 1fr) auto;
-  grid-template-columns: minmax(0, 1fr);
-  height: 100vh;
-  height: 100dvh;
+  grid-template: auto 1fr auto / minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg);
 }
 
 .site-header {
-  display: grid;
+  grid-area: 1 / 1;
   position: static;
-  grid-template-columns: 45.3% 19% 1fr auto;
-  grid-template-areas:
-    "logo roles nav actions"
-    "logo roles ethos ethos";
-  align-items: end;
-  gap: 0;
-  padding: 1.55vw var(--page-inline) 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: start;
+  gap: 2.2vw;
   border: 0;
+  padding: .55rem var(--page-inline) 0;
+  pointer-events: none;
 }
-
-.brand { grid-area: logo; }
+.site-header > * { pointer-events: auto; }
+.brand { display: block; width: fit-content; margin-top: 2rem; }
 .brand-logo {
-  font-size: 9.35vw;
-  line-height: 0.88;
-  letter-spacing: -0.029em;
+  margin-left: -.045em;
+  font: 700 min(8.4vw, 15dvh)/.78 Arial, Helvetica, sans-serif;
+  letter-spacing: .006em;
   white-space: nowrap;
 }
-
-.brand-roles, .brand-ethos {
-  margin: 0 0 0.36vw;
-  font-size: clamp(0.78rem, 1.07vw, 1.5rem);
-  line-height: 1.25;
+.brand-logo span {
+  display: inline-block;
+  overflow: hidden;
+  width: .165em;
+  height: .165em;
+  margin: 0 .075em;
+  border-radius: 50%;
+  background: var(--text);
+  color: transparent;
+  line-height: 0;
 }
-.brand-roles { grid-area: roles; color: var(--muted); }
-.brand-ethos { grid-area: ethos; margin-left: 7vw; font-weight: 700; }
-.brand-ethos span {
-  display: block;
-  font-size: 0.78em;
-  font-weight: 400;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.35em;
-}
-
 .header-nav, .view-toggle {
-  gap: 2.1vw;
-  flex-wrap: nowrap;
+  gap: 1.65vw;
   white-space: nowrap;
 }
-.header-nav {
-  grid-area: nav;
-  justify-self: start;
-  align-self: start;
+.header-nav .view-btn, .lang-toggle-btn {
+  padding: 0;
+  min-height: 2rem;
+  font: 500 var(--small-type)/1 var(--font-sans);
+  text-transform: none;
+  letter-spacing: 0;
 }
-.header-nav .view-btn {
-  font-size: clamp(0.65rem, 0.8vw, 1rem);
-  padding: 0.5rem 0;
-}
-.header-utility {
-  grid-area: actions;
-  align-self: start;
-}
+.header-nav .view-btn.active { text-underline-offset: .25em; }
+.header-utility { gap: .25rem; }
+.theme-toggle-btn::before { font-size: 1.1rem; }
 
 .main-layout {
+  grid-area: 1 / 1 / -1;
   padding: 0;
-  align-self: end;
-  height: min(100%, 63dvh);
+  align-self: center;
 }
-#galleryView, .gallery-list, .gallery-item, .gallery-media, .gallery-picture, .gallery-picture img {
-  height: 100%;
+.site-footer.site-footer--contactbar {
+  grid-area: 3 / 1;
+  z-index: 1;
+  font-size: var(--small-type);
+  padding: 0 var(--page-inline) .35rem;
+  letter-spacing: 0;
+  text-transform: none;
 }
-.gallery-list {
-  --gallery-gap: max(0.75rem, 1.35vw);
+.site-footer__contact-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: .4rem;
+  padding: 0;
+}
+.site-footer__brandtext { letter-spacing: -.02em; }
+.site-footer__end {
+  font-size: .8em;
+  letter-spacing: .035em;
+}
+.gallery-controls {
   display: flex;
-  align-items: end;
-  gap: var(--gallery-gap);
-  padding-inline: var(--page-inline);
-  overflow: auto hidden;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  scroll-padding-inline: var(--page-inline);
+  align-items: center;
+  justify-self: end;
 }
-
-.gallery-item {
-  flex: none;
-  display: block;
-  position: relative;
-  min-width: 0;
+.gallery-controls button {
   border: 0;
   padding: 0;
-  text-align: left;
+  min-width: 40px;
+  min-height: 40px;
+  color: inherit;
   background: none;
   font: inherit;
   cursor: pointer;
 }
-.gallery-item.loop-end { margin-inline-end: calc(var(--page-inline) - var(--gallery-gap) + 1px); }
-.gallery-item.landscape { height: 70%; max-width: min(92vw, 78.4dvh); }
-.gallery-item:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; color: var(--text); }
-.gallery-media, .gallery-picture, .gallery-picture img {
-  display: block;
-  width: 100%;
-  overflow: hidden;
-  object-fit: cover;
-}
+.gallery-controls button:hover { opacity: .6; }
 
-.gallery-caption {
-  position: absolute;
-  inset: auto 0 0;
-  display: grid;
-  gap: 0.3rem;
-  padding: 3.5rem 1rem 1rem;
-  color: white;
-  background: linear-gradient(transparent, rgb(0 0 0 / 76%));
-  opacity: 0;
-  font-size: 0.8rem;
-  transition: opacity 200ms ease;
-}
-.gallery-caption strong { font-size: 1rem; }
-.gallery-item:is(:hover, :focus-visible) .gallery-caption { opacity: 1; }
-
-.site-footer.site-footer--contactbar {
-  padding: 0.75rem var(--page-inline);
-  font-size: clamp(0.62rem, 0.7vw, 0.9rem);
-}
-
-@media (max-width: 1100px) {
-  .site-header {
-    grid-template-areas:
-      "nav nav nav actions"
-      "logo roles ethos ethos";
-    grid-template-columns: 45% 25% 1fr auto;
-    row-gap: 1.6rem;
+@media (max-width: 960px) {
+  .site-footer__contact-row { grid-template-columns: 1fr auto; }
+  .site-footer__end {
+    display: flex;
+    grid-area: 2 / 1 / 3 / -1;
+    justify-content: space-between;
+    flex-wrap: nowrap;
   }
-  .brand-ethos { margin-left: 0; justify-self: end; }
+  .site-footer__extnav { width: auto; gap: .5rem; }
+  .site-footer__brandmark { grid-area: 1 / 1; }
+  .site-footer__pipe--dim { display: none; }
 }
 
 @media (max-width: 760px) {
+  .site-header { grid-template-columns: 1fr auto; row-gap: 1rem; }
+  .header-nav, .view-toggle { gap: 3.4vw; }
+  .header-nav { grid-area: 1 / 1; }
+  .header-utility { grid-area: 1 / 2; }
+  .brand { grid-area: 2 / 1 / 3 / -1; margin-top: calc(1.6 * var(--small-type)); }
+  .brand-logo { font-size: min(17vw, 11dvh); }
+  .site-footer.site-footer--contactbar { padding-bottom: max(.8rem, env(safe-area-inset-bottom)); }
+  .site-footer__contact-row { gap: 0; }
+  .site-footer__extnav { gap: 1.45vw; }
+  .site-footer__end { font-size: clamp(.53rem, 2.5vw, .68rem); }
+}
+
+@media (max-width: 480px) {
+  body[data-page="feature"] { --small-type: clamp(.67rem, 3vw, .8rem); }
+  .site-footer__extarrow, .site-footer__pipe { display: none; }
+  .site-footer__extnav { gap: 3vw; }
+}
+
+@media (max-height: 540px) and (min-width: 480px) {
   .site-header {
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "nav actions"
-      "logo logo"
-      "roles ethos";
-    row-gap: 1.2rem;
-    padding-top: 0.7rem;
+    grid-template-columns: 1fr auto auto;
+    padding-top: .1rem;
+    gap: 1vw;
   }
-  .brand-logo { font-size: 19.6vw; }
-  .brand-roles, .brand-ethos { font-size: clamp(0.7rem, 3.4vw, 1rem); }
-  .header-nav .view-btn { font-size: clamp(0.54rem, 2.5vw, 0.72rem); letter-spacing: 0.03em; }
-  .header-utility { gap: 0; }
-  .main-layout { height: min(100%, 108vw); }
-  .gallery-item.landscape { height: min(70%, 49vw); max-width: 88vw; }
-  .site-footer__contact-row { padding: 0; }
-  .site-footer__extnav { gap: 0.4rem; flex-wrap: wrap; }
-  .site-footer.site-footer--contactbar { font-size: clamp(0.53rem, 2.55vw, 0.68rem); }
-}
-
-@media (max-width: 760px) and (pointer: coarse) {
-  .gallery-list { scroll-snap-type: x proximity; }
-  .gallery-item { scroll-snap-align: start; }
-}
-
-@media (max-height: 540px) and (min-width: 480px) and (max-width: 650px) {
-  .site-header {
-    grid-template-columns: 41% 27% 1fr auto;
-    grid-template-areas: "nav nav nav actions" "logo roles ethos ethos";
-    padding-block: 0.35rem 0.75rem;
-    row-gap: 0.45rem;
-  }
-  .brand-logo { font-size: 8vw; }
-  .brand-roles, .brand-ethos { font-size: 0.69rem; }
-  .site-footer.site-footer--contactbar { padding-block: 0.4rem; }
-}
-
-@media (max-height: 540px) and (min-width: 651px) {
-  .site-header {
-    grid-template-columns: 35% 24% 1fr auto;
-    grid-template-areas: "logo roles nav actions" "logo roles ethos ethos";
-    padding-block: 0.5rem;
-    row-gap: 0;
-  }
-  .brand-logo { font-size: 7vw; }
-  .brand-roles, .brand-ethos { font-size: 0.7rem; }
-  .brand-ethos { justify-self: start; margin-left: 0; }
-  .header-nav .view-btn { font-size: 0.57rem; }
-  .header-nav, .view-toggle { gap: 1vw; }
-  .site-footer.site-footer--contactbar { padding-block: 0.4rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gallery-caption { transition: none; }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  html.has-custom-pointer body,
-  html.has-custom-pointer body * {
-    cursor: none !important;
-  }
-
-  .custom-pointer {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--text);
-    color: #111;
-    pointer-events: none;
-    z-index: 200;
-    opacity: 0;
-    transform: translate3d(-50%, -50%, 0) scale(1);
-    transform-origin: center;
-    will-change: transform, width, height, opacity, background-color, color;
-    transition:
-      width 0.26s var(--ease-reveal),
-      height 0.26s var(--ease-reveal),
-      background-color 0.22s ease,
-      color 0.22s ease,
-      opacity 0.2s ease;
-  }
-
-  .custom-pointer.is-visible {
-    opacity: 1;
-  }
-
-  .custom-pointer.is-project {
-    width: 50px;
-    height: 50px;
-    background: rgba(255, 255, 255, 0.60);
-    color: #111;
-  }
-
-  .custom-pointer__icon {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    font-size: 1.55rem;
-    line-height: 1;
-    transform: translate(-50%, -50%) scale(0.72);
-    opacity: 0;
-    transition: opacity 0.2s ease, transform 0.26s var(--ease-reveal);
-  }
-
-  .custom-pointer.is-project .custom-pointer__icon {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
+  .brand { grid-area: 1 / 1; margin-top: 2rem; }
+  .header-nav { grid-area: 1 / 2; }
+  .header-utility { grid-area: 1 / 3; }
+  .header-nav, .view-toggle { gap: 1.5vw; }
+  .brand-logo { font-size: min(8vw, 12dvh); }
+  .site-footer.site-footer--contactbar { padding-bottom: 0; }
+  .site-footer__brandmark { display: none; }
+  .site-footer__end { grid-area: 1 / 1; justify-content: start; }
+  .site-footer__year, .site-footer__pipe { display: none; }
 }
