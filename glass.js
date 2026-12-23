@@ -1,3 +1,72 @@
+// Build a radial sampling map once per lens size. The middle keeps the
+// normal zoom. Near the rim the rays bend outward and RGB separate slightly.
+function createGlassRenderer(canvas) {
+  const output = canvas.getContext("2d");
+  const patch = document.createElement("canvas");
+  const input = patch.getContext("2d", { willReadFrequently: true });
+  const curvature = .64;
+  const dispersion = .075;
+  let pixels, offsets;
+  let canRead = true;
+
+  function resize(size) {
+    canvas.width = canvas.height = size;
+    const side = 2 * Math.ceil(size / 2 * (1 + curvature + dispersion));
+    patch.width = patch.height = side;
+    pixels = output.createImageData(size, size);
+    offsets = new Uint32Array(size * size * 3);
+    const radius = size / 2;
+    let k = 0;
+    for (let y = .5 - radius; y < radius; y++) {
+      for (let x = .5 - radius; x < radius; x++) {
+        const r2 = (x * x + y * y) / (radius * radius);
+        if (r2 > 1) { k += 3; continue; }
+        const bend = r2 ** 4;
+        for (let channel = -1; channel <= 1; channel++) {
+          const scale = 1 + (curvature + channel * dispersion) * bend;
+          const u = Math.floor(side / 2 + x * scale);
+          const v = Math.floor(side / 2 + y * scale);
+          offsets[k++] = (v * side + u) * 4;
+        }
+      }
+    }
+  }
+
+  return (image, sx, sy, crop, size) => {
+    if (!pixels || size !== canvas.width) resize(size);
+    const side = patch.width;
+    const span = crop * side / size;
+    input.clearRect(0, 0, side, side);
+    input.drawImage(image, sx - span / 2, sy - span / 2, span, span, 0, 0, side, side);
+    // Local file previews and browsers with canvas privacy protection may
+    // allow drawing an image while blocking pixel readback.
+    let src;
+    if (canRead) {
+      try {
+        src = input.getImageData(0, 0, side, side).data;
+      } catch (error) {
+        if (error.name !== "SecurityError") throw error;
+        canRead = false;
+      }
+    }
+    if (!canRead) {
+      output.clearRect(0, 0, size, size);
+      output.drawImage(patch, (size - side) / 2, (size - side) / 2);
+      return;
+    }
+    const dest = pixels.data;
+    for (let i = 0, k = 0; i < dest.length; i += 4, k += 3) {
+      const green = offsets[k + 1];
+      if (!green) continue;
+      dest[i] = src[offsets[k]];
+      dest[i + 1] = src[green + 1];
+      dest[i + 2] = src[offsets[k + 2] + 2];
+      dest[i + 3] = src[green + 3];
+    }
+    output.putImageData(pixels, 0, 0);
+  };
+}
+
 function initGlass(list, selected, openProject, onSelect) {
   const items = [...list.children];
   const covers = items.map(item => item.querySelector(".gallery-media"));
@@ -7,14 +76,15 @@ function initGlass(list, selected, openProject, onSelect) {
   const next = document.getElementById("galleryNext");
   list.insertAdjacentHTML("afterend", `
     <button class="glass-open" type="button" aria-live="polite"></button>
+    <span class="glass-hint"></span>
     <div class="loupe" aria-hidden="true"><canvas></canvas></div>`);
   const open = list.parentElement.querySelector(".glass-open");
   const lens = list.parentElement.querySelector(".loupe");
   const canvas = lens.querySelector("canvas");
-  const context = canvas.getContext("2d");
+  const render = createGlassRenderer(canvas);
   const magnification = 1.9;
   let active = items.indexOf(originals.find(item => item.dataset.slug === selected) || originals[0]);
-  let step, drag, snapTimer, pointer, zoomed;
+  let step, drag, snapTimer, pointer, zoomed, press, frame;
   let settled = false;
 
   function updateLabels() {
@@ -22,12 +92,16 @@ function initGlass(list, selected, openProject, onSelect) {
     prev.setAttribute("aria-label", vi ? "Dự án trước" : "Previous project");
     next.setAttribute("aria-label", vi ? "Dự án tiếp theo" : "Next project");
     const touch = matchMedia("(hover: none)").matches;
+    list.parentElement.querySelector(".glass-hint").textContent =
+      vi ? "Nhấn giữ và rê để phóng to" : "Hold and drag to zoom";
     next.firstElementChild.textContent = touch
       ? (vi ? "Vuốt để xem" : "Swipe to explore")
       : (vi ? "Cuộn để xem" : "Scroll to explore");
   }
 
   function hideLens() {
+    cancelAnimationFrame(frame);
+    frame = 0;
     zoomed?.classList.remove("is-zoomed");
     zoomed = null;
     lens.classList.remove("is-visible");
@@ -48,14 +122,23 @@ function initGlass(list, selected, openProject, onSelect) {
     const scale = Math.max(rect.width / image.naturalWidth, rect.height / image.naturalHeight);
     const sx = image.naturalWidth / 2 + (x - rect.width / 2) / scale;
     const sy = image.naturalHeight / 2 + (y - rect.height / 2) / scale;
-    const crop = lens.offsetWidth / (magnification * scale);
-    const size = canvas.width;
-    context.clearRect(0, 0, size, size);
-    context.drawImage(image, sx - crop / 2, sy - crop / 2, crop, crop, 0, 0, size, size);
-    lens.style.translate = `calc(${pointer.x}px - 50%) calc(${pointer.y}px - 50%)`;
+    const diameter = lens.offsetWidth;
+    const crop = diameter / (magnification * scale);
+    render(image, sx, sy, crop, Math.min(520, diameter * 2));
+    // Keep the sampled detail visible above the fingertip.
+    const top = press?.held ? Math.max(diameter / 2 + 6, pointer.y - diameter / 2 - 30) : pointer.y;
+    lens.style.translate = `calc(${pointer.x}px - 50%) calc(${top}px - 50%)`;
     lens.classList.add("is-visible");
     cover.classList.add("is-zoomed");
     zoomed = cover;
+  }
+
+  function moveLens(x, y) {
+    pointer = { x, y };
+    if (!frame) frame = requestAnimationFrame(() => {
+      frame = 0;
+      magnify();
+    });
   }
 
   function layout() {
@@ -88,7 +171,6 @@ function initGlass(list, selected, openProject, onSelect) {
   function measure() {
     step = items[0].getBoundingClientRect().width;
     if (!step) return;
-    canvas.width = canvas.height = Math.round(lens.offsetWidth * Math.min(devicePixelRatio, 2));
     center(active, false);
     layout();
   }
@@ -112,12 +194,46 @@ function initGlass(list, selected, openProject, onSelect) {
     if (event.target.matches(".gallery-item:focus-visible")) center(items.indexOf(event.target), false);
   });
 
-  // Native touch scrolling and taps stay available across the entire cover.
   function leave() {
+    clearTimeout(press?.timer);
+    press = null;
     pointer = null;
     hideLens();
   }
-  list.addEventListener("pointerleave", leave);
+  // Reserve a stationary hold for inspecting the cover. Until it activates,
+  // leave taps, horizontal swipes and multi-touch gestures to the browser.
+  list.addEventListener("touchstart", event => {
+    leave();
+    if (event.touches.length !== 1 || !settled || !covers[active].contains(event.target)) return;
+    const { clientX: x, clientY: y } = event.touches[0];
+    press = { x, y, timer: setTimeout(() => {
+      if (!settled || !covers[active].contains(event.target)) return leave();
+      press.held = true;
+      moveLens(x, y);
+    }, 280) };
+  }, { passive: true });
+  list.addEventListener("touchmove", event => {
+    if (!press) return;
+    if (event.touches.length !== 1 || !event.cancelable) return leave();
+    const { clientX: x, clientY: y } = event.touches[0];
+    if (!press.held) {
+      if (Math.hypot(x - press.x, y - press.y) > 8) leave();
+      return;
+    }
+    event.preventDefault();
+    moveLens(x, y);
+  }, { passive: false });
+  list.addEventListener("touchend", event => {
+    if (press?.held && event.cancelable) event.preventDefault();
+    leave();
+  }, { passive: false });
+  list.addEventListener("touchcancel", leave);
+  list.addEventListener("contextmenu", event => {
+    if (press) event.preventDefault();
+  });
+  list.addEventListener("pointerleave", event => {
+    if (event.pointerType !== "touch") leave();
+  });
   list.addEventListener("pointerdown", event => {
     leave();
     if (event.pointerType !== "mouse" || event.button !== 0) return;
@@ -137,8 +253,7 @@ function initGlass(list, selected, openProject, onSelect) {
       list.scrollLeft = drag.left - delta;
       return;
     }
-    pointer = { x: event.clientX, y: event.clientY };
-    magnify();
+    moveLens(event.clientX, event.clientY);
   });
   function release() {
     if (drag?.moved) {

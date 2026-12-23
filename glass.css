@@ -35,6 +35,7 @@
 
 .gallery-media {
   --tilt: 1;
+  -webkit-touch-callout: none;
   display: block;
   width: 200%;
   height: 100%;
@@ -90,6 +91,19 @@
   text-wrap: balance;
 }
 .glass-open:hover { text-decoration: underline; text-underline-offset: .22em; }
+.glass-hint { display: none; }
+@media (hover: none) and (min-height: 540px) {
+  .glass-hint {
+    display: block;
+    position: absolute;
+    top: calc(100% + 2.25rem);
+    width: 100%;
+    text-align: center;
+    font-size: .7rem;
+    color: var(--muted);
+    pointer-events: none;
+  }
+}
 
 /* Outside the scroll mask so the rim can extend past the edge of a cover. */
 .loupe {
@@ -103,22 +117,25 @@
   overflow: hidden;
   pointer-events: none;
   background: var(--bg);
-  box-shadow: 0 7px 14px -6px #0005, 0 1px 3px #0003;
+  box-shadow: 0 8px 15px -7px #09102166, 0 1px 3px #0004;
   opacity: 0;
   scale: .78;
   transition: opacity .13s ease, scale .2s var(--ease-reveal);
 }
 .loupe.is-visible { opacity: 1; scale: 1; }
+@media (pointer: coarse) {
+  .loupe { width: clamp(98px, calc(var(--cover) * .52), 190px); }
+}
 .loupe canvas { display: block; width: 100%; height: 100%; }
 .loupe::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(130deg, #fff6, transparent 39% 68%, #def4),
-    radial-gradient(circle closest-side, transparent 84%, #ffffff24 95%, #ffffff90);
-  box-shadow: inset 0 -1px 1px #fff, inset 2px 3px 4px #ffb954ab,
-    inset -3px 2px 4px #1acbffba, inset 0 6px 8px #3254af66, inset 0 0 1px #171717;
+  background: linear-gradient(130deg, #fff6, transparent 39% 68%, #def3),
+    radial-gradient(circle closest-side, transparent 79%, #13162518 92%, #ffffff42 98%, #fff9);
+  box-shadow: inset 0 -1px 1px #fffe, inset 2px 3px 3px #ffb954a6,
+    inset -3px 2px 3px #1acbffad, inset 0 6px 7px #3254af66, inset 0 0 1px #171717;
 }
 .gallery-media.is-zoomed { cursor: none; }
 
