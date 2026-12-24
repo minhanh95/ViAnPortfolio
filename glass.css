@@ -134,7 +134,7 @@
   width: 100%;
   height: 100%;
   fill: #000;
-  font: 400 11.5px var(--font-sans);
+  font: 400 10px var(--font-sans);
   letter-spacing: .08em;
   text-transform: uppercase;
   text-anchor: middle;
@@ -144,8 +144,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(ellipse 43% 20% at 50% 94%, #ffffffb3 12%, #ffffff99 50%, transparent),
-    linear-gradient(130deg, #fff6, transparent 39% 68%, #def3),
+  background: linear-gradient(130deg, #fff6, transparent 39% 68%, #def3),
     radial-gradient(circle closest-side, transparent 79%, #13162518 92%, #ffffff42 98%, #fff9);
   box-shadow: inset 0 -1px 1px #fffe, inset 2px 3px 3px #ffb954a6,
     inset -3px 2px 3px #1acbffad, inset 0 6px 7px #3254af66, inset 0 0 1px #171717;

@@ -1,6 +1,6 @@
 (function initVanlabTheme() {
   const STORAGE_KEY = "vanlab-theme";
-  const DEFAULT_THEME = "dark";
+  const DEFAULT_THEME = "light";
   const META_LIGHT = "#ffffff";
   const META_DARK = "#050505";
 
@@ -19,7 +19,7 @@
     STORAGE_KEY,
     DEFAULT_THEME,
     get() {
-      return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+      return document.documentElement.dataset.theme === "dark" ? "dark" : DEFAULT_THEME;
     },
     commit(theme, options = {}) {
       if (theme !== "light" && theme !== "dark") return;
