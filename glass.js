@@ -72,15 +72,21 @@ function initGlass(list, selected, openProject, onSelect) {
   const covers = items.map(item => item.querySelector(".gallery-media"));
   const originals = [...list.querySelectorAll("button")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const prev = document.getElementById("galleryPrev");
   const next = document.getElementById("galleryNext");
   list.insertAdjacentHTML("afterend", `
     <button class="glass-open" type="button" aria-live="polite"></button>
     <span class="glass-hint"></span>
-    <div class="loupe" aria-hidden="true"><canvas></canvas></div>`);
+    <div class="loupe" aria-hidden="true">
+      <canvas></canvas>
+      <svg class="loupe-rim" viewBox="0 0 200 200">
+        <defs><path id="loupe-arc" d="M10 100a90 90 0 0 0 180 0"/></defs>
+        <text><textPath href="#loupe-arc" startOffset="50%"></textPath></text>
+      </svg>
+    </div>`);
   const open = list.parentElement.querySelector(".glass-open");
   const lens = list.parentElement.querySelector(".loupe");
   const canvas = lens.querySelector("canvas");
+  const action = lens.querySelector("textPath");
   const render = createGlassRenderer(canvas);
   const magnification = 1.9;
   let active = items.indexOf(originals.find(item => item.dataset.slug === selected) || originals[0]);
@@ -89,14 +95,13 @@ function initGlass(list, selected, openProject, onSelect) {
 
   function updateLabels() {
     const vi = document.documentElement.lang === "vi";
-    prev.setAttribute("aria-label", vi ? "Dự án trước" : "Previous project");
-    next.setAttribute("aria-label", vi ? "Dự án tiếp theo" : "Next project");
+    next.setAttribute("aria-label", vi ? "Scroll – Dự án tiếp theo" : "Scroll to next project");
     const touch = matchMedia("(hover: none)").matches;
     list.parentElement.querySelector(".glass-hint").textContent =
       vi ? "Nhấn giữ và rê để phóng to" : "Hold and drag to zoom";
-    next.firstElementChild.textContent = touch
-      ? (vi ? "Vuốt để xem" : "Swipe to explore")
-      : (vi ? "Cuộn để xem" : "Scroll to explore");
+    action.textContent = touch
+      ? (vi ? "Chạm để xem" : "Tap to view")
+      : (vi ? "Bấm để xem" : "Click to view");
   }
 
   function hideLens() {
@@ -187,7 +192,6 @@ function initGlass(list, selected, openProject, onSelect) {
     if (!drag && !settled) snapTimer = setTimeout(() => center(active), 120);
   }, { passive: true });
 
-  prev.onclick = () => center(active - 1);
   next.onclick = () => center(active + 1);
   open.onclick = () => openProject(items[active].dataset.slug);
   list.addEventListener("focusin", event => {
