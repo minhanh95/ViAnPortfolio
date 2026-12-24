@@ -1,7 +1,7 @@
 (function initVanlabTheme() {
   const STORAGE_KEY = "vanlab-theme";
-  const DEFAULT_THEME = document.body.dataset.page === "feature" ? "light" : "dark";
-  const META_LIGHT = "#FFFCF5";
+  const DEFAULT_THEME = "dark";
+  const META_LIGHT = "#ffffff";
   const META_DARK = "#050505";
 
   function updateMeta(theme) {
@@ -80,11 +80,11 @@
 })();
 
 function initSiteFooterYear() {
-  const el = document.getElementById("siteFooterYear");
-  if (!el) return;
-  const y = String(new Date().getFullYear());
-  el.textContent = y;
-  if (el.tagName === "TIME") el.setAttribute("datetime", y);
+  const year = String(new Date().getFullYear());
+  document.querySelectorAll("[data-footer-year]").forEach(el => {
+    el.textContent = year;
+    el.dateTime = year;
+  });
 }
 
 const FOOTER_BAR_I18N = {
@@ -119,8 +119,7 @@ function getFooterBarLang() {
 function refreshFooterContactBar() {
   const dict = FOOTER_BAR_I18N[getFooterBarLang()] || FOOTER_BAR_I18N.en;
   const setLabel = (sel, text) => {
-    const el = document.querySelector(sel);
-    if (el) el.textContent = text;
+    document.querySelectorAll(sel).forEach(el => { el.textContent = text; });
   };
   setLabel("[data-footer-i18n='email']", dict.email);
   setLabel("[data-footer-i18n='phone']", dict.phone);

@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#050505" />
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <title>VAN.LAB - About</title>
     <link
       rel="icon"
@@ -27,34 +28,34 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="preload" href="./base.css?v=design-1221" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-    <link rel="preload" href="./about.css?v=design-1221" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript>
-      <link rel="stylesheet" href="./base.css?v=design-1221" />
-      <link rel="stylesheet" href="./about.css?v=design-1221" />
-    </noscript>
-    <script src="./theme.js" defer></script>
-    <script src="./about.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./base.css?v=panels-1" />
+    <link rel="stylesheet" href="./feature.css?v=panels-1" />
+    <link rel="stylesheet" href="./glass.css?v=lens-5" />
+    <link rel="stylesheet" href="./projects.css?v=panels-1" />
+    <link rel="stylesheet" href="./about.css?v=design-1224" />
+    <link rel="stylesheet" href="./navigation.css?v=panels-1" />
+    <script src="./theme.js?v=panels-1" defer></script>
+    <script src="./navigation.js?v=panels-1" defer></script>
+    <script src="./vendor/lenis-1.1.14.min.js" defer></script>
+    <script src="./projects-data.js" defer></script>
+    <script src="./glass.js?v=lens-4" defer></script>
+    <script src="./about.js?v=panels-1" defer></script>
+    <script src="./portfolio.js?v=panels-1" defer></script>
   </head>
-  <body>
-    <header class="site-header scrolled" id="siteHeader">
+  <body data-page="about">
+    <header class="site-header" id="siteHeader">
       <a class="brand" id="brandHomeLink" href="./index.html">
-        <p class="brand-logo">VAN.LAB</p>
+        <p class="brand-logo">VAN<span>.</span>LAB</p>
+        <span class="brand-roles">Art Director<br />Visual Explorer<br />Designer</span>
       </a>
       <nav class="header-nav">
         <div class="view-toggle" role="tablist" aria-label="View mode">
-          <a
-            href="./index.html"
-            id="viewGalleryBtn"
-            class="view-btn"
-            role="tab"
-            aria-selected="false"
-            >Feature</a
-          >
-          <a href="./projects.html" id="viewIndexBtn" class="view-btn" role="tab" aria-selected="false">Index</a>
+          <a id="viewGalleryBtn" class="view-btn" href="./index.html" role="tab" aria-selected="false">Feature</a>
+          <a id="viewIndexBtn" class="view-btn" href="./projects.html" role="tab" aria-selected="false">Index</a>
         </div>
-        <a href="./about.html" id="navAbout" class="view-btn active-link">About</a>
+        <a href="./about.html" id="navMeet" class="view-btn active" aria-current="page">About</a>
+        <button type="button" id="navContact" class="view-btn" aria-haspopup="dialog" aria-controls="contactCard">Contact</button>
       </nav>
       <div class="header-utility">
         <div class="lang-toggle" role="group" aria-label="Language switcher">
@@ -64,70 +65,51 @@
       </div>
     </header>
 
-    <main class="main-layout">
-      <section class="about-page reveal in-view">
-        <div class="about-page-lead" id="aboutIntro">
-          <div class="about-hero" role="group" aria-label="Profile">
-            <div class="about-hero-photo">
-              <img
-                id="aboutHeroPhoto"
-                class="about-hero-photo-img"
-                src="./assets/profile/about-profile-dark.png"
-                data-dark-src="./assets/profile/about-profile-dark.png"
-                data-light-src="./assets/profile/about-profile-light.png"
-                width="900"
-                height="1200"
-                alt="Vian Nguyen portrait"
-                loading="eager"
-                decoding="async"
-                fetchpriority="high"
-              />
-            </div>
-            <div class="about-hero-main">
-              <div class="about-hero-top">
-                <div class="about-hero-side">
-                  <h2 class="about-hero-name" id="aboutIntroName">Vian Nguyen</h2>
-                </div>
-                <div class="about-hero-bio-col">
-                  <div class="about-hero-bio-lead" id="aboutIntroP1">
-                    <strong>a multidisciplinary Art Director</strong> with a creative lineage rooted in Design with minors in
-                    spatial design and illustration. This foundation allows me to approach every
-                    project with a unique dual perspective: the technical rigor of an architect and the expressive soul of
-                    an artist. My work exists at the intersection of commercial precision and raw human emotion, bridging
-                    the gap between brand objectives and visceral storytelling.
-                  </div>
-                  <p class="about-hero-bio-continued" id="aboutIntroP2">
-                    As a creative developer, I navigate a diverse spectrum of scales-from high-impact commercial sets for
-                    major Vietnamese brands to avant-garde runway narratives and community-driven editorials. I specialize
-                    in translating complex concepts into immersive physical worlds, ensuring that whether the output is a
-                    global campaign or an intimate portrait, the result is a balanced, intentional, and evocative
-                    experience.
-                  </p>
-                </div>
-              </div>
-              <div class="about-featured-in" id="aboutFeaturedIn" role="region" aria-labelledby="aboutFeaturedInLabel">
-                <p class="about-featured-in-label" id="aboutFeaturedInLabel">feature works:</p>
-                <ul class="about-featured-in-list" id="aboutFeaturedInList">
-                  <li>
-                    <a href="https://www.itsnicethat.com/" target="_blank" rel="noopener noreferrer">It's Nice That</a>
-                  </li>
-                  <li>
-                    <a href="https://lofficielvietnam.com/" target="_blank" rel="noopener noreferrer">L'Officiel</a>
-                  </li>
-                  <li>
-                    <a href="https://rgb.vn/" target="_blank" rel="noopener noreferrer">RGB.vn</a>
-                  </li>
-                </ul>
-              </div>
-            </div>
+    <div class="view-panel" data-view="about">
+      <main class="main-layout">
+        <section class="about-page">
+          <div class="about-hero" id="aboutIntro">
+            <h1 id="aboutIntroName">Art Director</h1>
+            <p id="aboutIntroP1">I’m Vian, an Art Director working across brand identity, visual campaigns and experiential design.</p>
+            <img
+              id="aboutHeroPhoto"
+              class="about-hero-photo-img"
+              src="./assets/profile/about-profile-dark.png"
+              data-dark-src="./assets/profile/about-profile-dark.png"
+              data-light-src="./assets/profile/about-profile-light.png"
+              width="900"
+              height="1200"
+              alt="Vian Nguyen portrait"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+            />
+            <p id="aboutIntroP2">My approach connects strategic thinking with visual storytelling — understanding what a brand stands for, finding the right creative expression and building a visual world around it.</p>
           </div>
-        </div>
-        <div class="about-line"></div>
-        <div class="about-skills">
-          <p class="section-label" id="aboutSkillsSectionLabel">Skills</p>
-          <div class="skills-grid">
-            <article class="skill-card">
-              <h3 id="aboutToolsHeading">Tools</h3>
+          <section class="about-skills" aria-labelledby="aboutSkillsSectionLabel">
+            <h2 id="aboutSkillsSectionLabel">Skills</h2>
+            <details class="skill-card">
+              <summary id="aboutDigitalHeading">Digital Skill</summary>
+              <ul id="aboutDigitalList">
+                <li>Concept Development</li>
+                <li>Visual Development &amp; Design</li>
+                <li>Spatial &amp; Set design</li>
+                <li>Interface Design</li>
+                <li>Layout Design</li>
+                <li>Animation &amp; 2D production</li>
+              </ul>
+            </details>
+            <details class="skill-card">
+              <summary id="aboutAnalogHeading">Analog Skill</summary>
+              <ul id="aboutAnalogList">
+                <li>Model making</li>
+                <li>Set design</li>
+                <li>Food styling</li>
+                <li>Bookbinding</li>
+              </ul>
+            </details>
+            <details class="skill-card">
+              <summary id="aboutToolsHeading">Tool</summary>
               <ul id="aboutToolsList">
                 <li>Adobe Illustrator</li>
                 <li>Adobe Photoshop</li>
@@ -138,137 +120,127 @@
                 <li>Slack</li>
                 <li>Microsoft Office</li>
               </ul>
-            </article>
-            <article class="skill-card">
-              <h3 id="aboutDigitalHeading">Digital Skill</h3>
-              <ul id="aboutDigitalList">
-                <li>Concept Development</li>
-                <li>Visual Development &amp; Design</li>
-                <li>Spatial &amp; Set design</li>
-                <li>Interface Design</li>
-                <li>Layout Design</li>
-                <li>Animation &amp; 2D production</li>
-              </ul>
-            </article>
-            <article class="skill-card">
-              <h3 id="aboutAnalogHeading">Analog Skill</h3>
-              <ul id="aboutAnalogList">
-                <li>Model making</li>
-                <li>Set design</li>
-                <li>Food styling</li>
-                <li>Bookbinding</li>
-              </ul>
-            </article>
-            <article class="skill-card">
-              <h3 id="aboutLangHeading">Language</h3>
+            </details>
+            <details class="skill-card">
+              <summary id="aboutLangHeading">Language</summary>
               <ul id="aboutLangList">
                 <li>Vietnamese: native</li>
                 <li>English: fluent</li>
               </ul>
+            </details>
+          </section>
+          <div class="about-si-grid">
+            <article>
+              <p class="section-label" id="aboutServicesSectionLabel">Service</p>
+              <ul id="aboutServicesList">
+                <li>Campaign Collateral</li>
+                <li>Art Direction</li>
+                <li>UI Direction</li>
+                <li>Set Design</li>
+                <li>Production Design</li>
+                <li>Food Styling</li>
+              </ul>
+            </article>
+            <article>
+              <p class="section-label" id="aboutIndustrySectionLabel">INDUSTRY</p>
+              <ul id="aboutIndustryList">
+                <li>Food &amp; Beverage</li>
+                <li>Beauty</li>
+                <li>Home care</li>
+                <li>Film</li>
+                <li>Technology</li>
+                <li>Art &amp; Culture</li>
+                <li>Fashion</li>
+              </ul>
             </article>
           </div>
-        </div>
-        <div class="about-line"></div>
-        <div class="about-si-grid">
-          <article>
-            <p class="section-label" id="aboutServicesSectionLabel">Service</p>
-            <ul id="aboutServicesList">
-              <li>Campaign Collateral</li>
-              <li>Art Direction</li>
-              <li>UI Direction</li>
-              <li>Set Design</li>
-              <li>Production Design</li>
-              <li>Food Styling</li>
+          <div class="about-main-grid">
+            <article>
+              <p class="section-label" id="aboutClientsSectionLabel">Clients</p>
+              <ul id="aboutStudioBody">
+                <li>Vinamilk</li>
+                <li>Highland</li>
+                <li>Pizza Hut</li>
+                <li>KFC</li>
+                <li>Cheese Coffee</li>
+                <li>An Miên</li>
+                <li>Táo Tào</li>
+                <li>Vesou</li>
+                <li>Ép Phê</li>
+                <li>OnePlus</li>
+                <li>PS</li>
+                <li>Hazeline</li>
+                <li>Color Key</li>
+                <li>Nimai</li>
+                <li>G.G.G</li>
+                <li>Downy</li>
+                <li>No-one Magazine</li>
+                <li>L'Officiel</li>
+                <li>Life Center Vietnam</li>
+                <li>Elink English</li>
+                <li>Invisible Space Studio</li>
+                <li>X3D Studio</li>
+                <li>Refinery Media</li>
+              </ul>
+            </article>
+          </div>
+          <div class="about-featured-in" id="aboutFeaturedIn" role="region" aria-labelledby="aboutFeaturedInLabel">
+            <p class="about-featured-in-label" id="aboutFeaturedInLabel">feature works:</p>
+            <ul class="about-featured-in-list" id="aboutFeaturedInList">
+              <li>
+                <a href="https://www.itsnicethat.com/" target="_blank" rel="noopener noreferrer">It's Nice That</a>
+              </li>
+              <li>
+                <a href="https://lofficielvietnam.com/" target="_blank" rel="noopener noreferrer">L'Officiel</a>
+              </li>
+              <li>
+                <a href="https://rgb.vn/" target="_blank" rel="noopener noreferrer">RGB.vn</a>
+              </li>
             </ul>
-          </article>
-          <article>
-            <p class="section-label" id="aboutIndustrySectionLabel">INDUSTRY</p>
-            <ul id="aboutIndustryList">
-              <li>Food &amp; Beverage</li>
-              <li>Beauty</li>
-              <li>Home care</li>
-              <li>Film</li>
-              <li>Technology</li>
-              <li>Art &amp; Culture</li>
-              <li>Fashion</li>
-            </ul>
-          </article>
-        </div>
-        <div class="about-line"></div>
-        <div class="about-main-grid">
-          <article>
-            <p class="section-label" id="aboutClientsSectionLabel">Clients</p>
-            <ul id="aboutStudioBody">
-              <li>Vinamilk</li>
-              <li>Highland</li>
-              <li>Pizza Hut</li>
-              <li>KFC</li>
-              <li>Cheese Coffee</li>
-              <li>An Miên</li>
-              <li>Táo Tào</li>
-              <li>Vesou</li>
-              <li>Ép Phê</li>
-              <li>OnePlus</li>
-              <li>PS</li>
-              <li>Hazeline</li>
-              <li>Color Key</li>
-              <li>Nimai</li>
-              <li>G.G.G</li>
-              <li>Downy</li>
-              <li>No-one Magazine</li>
-              <li>L'Officiel</li>
-              <li>Life Center Vietnam</li>
-              <li>Elink English</li>
-              <li>Invisible Space Studio</li>
-              <li>X3D Studio</li>
-              <li>Refinery Media</li>
-            </ul>
-          </article>
-        </div>
-        <div class="about-line"></div>
-      </section>
-    </main>
+          </div>
+        </section>
+      </main>
 
-    <footer class="site-footer site-footer--contactbar" role="contentinfo">
-      <div class="site-footer__contact-row">
-        <div class="site-footer__brandmark">
-        
-          <span class="site-footer__brandtext">@v.anlab</span>
-        </div>
-        <div class="site-footer__end">
-          <nav class="site-footer__extnav" aria-label="Social links">
-            <a class="site-footer__extlink" href="mailto:ngv.vian@gmail.com">
-              <span class="site-footer__extlabel" data-footer-i18n="email">EMAIL</span>
-              <span class="site-footer__extarrow" aria-hidden="true">&#8599;</span>
-            </a>
-            <span class="site-footer__pipe" aria-hidden="true">|</span>
-            <details class="site-footer__phone-details">
-              <summary class="site-footer__phone-summary">
-                <span class="site-footer__extlabel" data-footer-i18n="phone">PHONE</span>
-              </summary>
-              <a class="site-footer__phone-number" href="tel:+84941017048">+84941017048</a>
-            </details>
-            <span class="site-footer__pipe" aria-hidden="true">|</span>
-            <a
-              class="site-footer__extlink"
-              href="https://www.linkedin.com/in/vian-nguyen-3695b2195/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="site-footer__extlabel" data-footer-i18n="linkedin">LINKEDIN</span>
-              <span class="site-footer__extarrow" aria-hidden="true">&#8599;</span>
-            </a>
-            <span class="site-footer__pipe" aria-hidden="true">|</span>
-            <a class="site-footer__extlink" href="https://www.instagram.com/v.anlab/" target="_blank" rel="noopener noreferrer">
-              <span class="site-footer__extlabel" data-footer-i18n="instagram">INSTAGRAM</span>
-              <span class="site-footer__extarrow" aria-hidden="true">&#8599;</span>
-            </a>
-          </nav>
-          <span class="site-footer__pipe site-footer__pipe--dim" aria-hidden="true">|</span>
-          <time id="siteFooterYear" class="site-footer__year" datetime="2026">2026</time>
-        </div>
-      </div>
-    </footer>
+      <footer class="site-footer site-footer--contactbar" role="contentinfo">
+        <div class="site-footer__contact-row">
+          <div class="site-footer__brandmark">
 
+            <span class="site-footer__brandtext">@v.anlab</span>
+          </div>
+          <div class="site-footer__end">
+            <nav class="site-footer__extnav" aria-label="Social links">
+              <a class="site-footer__extlink" href="mailto:ngv.vian@gmail.com">
+                <span class="site-footer__extlabel" data-footer-i18n="email">EMAIL</span>
+                <span class="site-footer__extarrow" aria-hidden="true">&#8599;</span>
+              </a>
+              <span class="site-footer__pipe" aria-hidden="true">|</span>
+              <details class="site-footer__phone-details">
+                <summary class="site-footer__phone-summary">
+                  <span class="site-footer__extlabel" data-footer-i18n="phone">PHONE</span>
+                </summary>
+                <a class="site-footer__phone-number" href="tel:+84941017048">+84941017048</a>
+              </details>
+              <span class="site-footer__pipe" aria-hidden="true">|</span>
+              <a
+                class="site-footer__extlink"
+                href="https://www.linkedin.com/in/vian-nguyen-3695b2195/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="site-footer__extlabel" data-footer-i18n="linkedin">LINKEDIN</span>
+                <span class="site-footer__extarrow" aria-hidden="true">&#8599;</span>
+              </a>
+              <span class="site-footer__pipe" aria-hidden="true">|</span>
+              <a class="site-footer__extlink" href="https://www.instagram.com/v.anlab/" target="_blank" rel="noopener noreferrer">
+                <span class="site-footer__extlabel" data-footer-i18n="instagram">INSTAGRAM</span>
+                <span class="site-footer__extarrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </nav>
+            <span class="site-footer__pipe site-footer__pipe--dim" aria-hidden="true">|</span>
+            <time data-footer-year class="site-footer__year" datetime="2026">2026</time>
+          </div>
+        </div>
+      </footer>
+    </div>
   </body>
 </html>

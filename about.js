@@ -1,17 +1,9 @@
-const LANGUAGE_STORAGE_KEY = "vanlab-language";
-
 const aboutI18n = {
   vi: {
     pageTitle: "VAN.LAB - Giới thiệu",
-    viewGallery: "Feature",
-    viewIndex: "Danh mục",
-    navAbout: "Giới thiệu",
-    heroTitle: "Hồ sơ năng lực",
-    aboutName: "Vian Nguyen",
-    aboutIntroP1:
-      "<strong>Art Director đa lĩnh vực</strong> với nguồn cảm hứng từ Design, chuyên sâu về thiết kế không gian và minh họa. Nền tảng này giúp tôi tiếp cận từng dự án bằng góc nhìn kép: tính kỹ thuật như kiến trúc sư và cảm xúc nghệ sĩ. Công việc của tôi nằm ở giao điểm giữa độ chính xác thương mại và cảm xúc thật, nối mục tiêu thương hiệu với câu chuyện chạm tới con người.",
-    aboutIntroP2:
-      "Là creative developer, tôi làm việc trên nhiều quy mô: từ bối cảnh thương mại cho thương hiệu lớn tại Việt Nam, sàn diễn thử nghiệm đến ảnh tạp chí cộng đồng. Tôi chuyển tải khái niệm phức tạp thành thế giới vật lý sống động, để dù output là chiến dịch toàn cầu hay chân dung cá nhân, kết quả vẫn cân bằng, có chủ đích và gợi cảm.",
+    aboutName: "Giám đốc nghệ thuật",
+    aboutIntroP1: "Mình là Vian, giám đốc nghệ thuật làm việc trong các lĩnh vực nhận diện thương hiệu, chiến dịch hình ảnh và thiết kế trải nghiệm.",
+    aboutIntroP2: "Mình kết hợp tư duy chiến lược với cách kể chuyện bằng hình ảnh để hiểu giá trị của thương hiệu, tìm cách thể hiện phù hợp và xây dựng thế giới hình ảnh xoay quanh những giá trị ấy.",
     featureWorkInLabel: "featured works:",
     featureWorkInItems: [
       {
@@ -27,9 +19,6 @@ const aboutI18n = {
         href: "https://www.facebook.com/watch/?v=1436520963676439&rdid=mWcg8bHbI9H7RZJF",
       },
     ],
-    themeToggleLabel: "Đổi giao diện",
-    themeDarkShort: "Tối",
-    themeLightShort: "Sáng",
     skillsSectionLabel: "Kỹ năng",
     toolsHeading: "Công cụ",
     digitalHeading: "Kỹ năng số",
@@ -103,15 +92,9 @@ const aboutI18n = {
   },
   en: {
     pageTitle: "VAN.LAB - About",
-    viewGallery: "Feature",
-    viewIndex: "Index",
-    navAbout: "About",
-    heroTitle: "Professional Profile",
-    aboutName: "Vian Nguyen",
-    aboutIntroP1:
-      "<strong>a multidisciplinary Art Director</strong> with a creative lineage rooted in Design with minors in spatial design and illustration. This foundation allows me to approach every project with a unique dual perspective: the technical rigor of an architect and the expressive soul of an artist. My work exists at the intersection of commercial precision and raw human emotion, bridging the gap between brand objectives and visceral storytelling.",
-    aboutIntroP2:
-      "As a creative developer, I navigate a diverse spectrum of scales-from high-impact commercial sets for major Vietnamese brands to avant-garde runway narratives and community-driven editorials. I specialize in translating complex concepts into immersive physical worlds, ensuring that whether the output is a global campaign or an intimate portrait, the result is a balanced, intentional, and evocative experience.",
+    aboutName: "Art Director",
+    aboutIntroP1: "I’m Vian, an Art Director working across brand identity, visual campaigns and experiential design.",
+    aboutIntroP2: "My approach connects strategic thinking with visual storytelling — understanding what a brand stands for, finding the right creative expression and building a visual world around it.",
     featureWorkInLabel: "featured works:",
     featureWorkInItems: [
       {
@@ -127,11 +110,8 @@ const aboutI18n = {
         href: "https://www.facebook.com/watch/?v=1436520963676439&rdid=mWcg8bHbI9H7RZJF",
       },
     ],
-    themeToggleLabel: "Switch theme",
-    themeDarkShort: "Dark",
-    themeLightShort: "Light",
     skillsSectionLabel: "Skills",
-    toolsHeading: "Tools",
+    toolsHeading: "Tool",
     digitalHeading: "Digital Skill",
     analogHeading: "Analog Skill",
     langHeading: "Language",
@@ -203,147 +183,19 @@ const aboutI18n = {
   },
 };
 
-const aboutEls = {
-  siteHeader: document.getElementById("siteHeader"),
-  brandHomeLink: document.getElementById("brandHomeLink"),
-  viewGalleryBtn: document.getElementById("viewGalleryBtn"),
-  viewIndexBtn: document.getElementById("viewIndexBtn"),
-  navAbout: document.getElementById("navAbout"),
-  heroTitle: document.getElementById("heroTitle"),
-  heroPhoto: document.getElementById("aboutHeroPhoto"),
-  langToggleBtn: document.getElementById("langToggleBtn"),
-  themeToggleBtn: document.getElementById("themeToggleBtn"),
-};
-
-function syncAboutHeroPhotoToTheme() {
-  const node = aboutEls.heroPhoto;
-  if (!(node instanceof HTMLImageElement) || !window.VANLAB_THEME) return;
-  const theme = window.VANLAB_THEME.get();
-  const darkSrc = node.dataset.darkSrc || node.getAttribute("src") || "";
-  const lightSrc = node.dataset.lightSrc || darkSrc;
-  const nextSrc = theme === "light" ? lightSrc : darkSrc;
-  if (nextSrc && node.getAttribute("src") !== nextSrc) {
-    node.src = nextSrc;
-  }
-}
-
-function getCurrentTheme() {
-  return window.VANLAB_THEME?.get() || (document.documentElement.dataset.theme === "light" ? "light" : "dark");
-}
-
-function wireHeaderGlassEffect() {
-  if (!aboutEls.siteHeader) return;
-  const threshold = 12;
-  const hideThreshold = 110;
-  let lastScroll = Math.max(0, window.scrollY || 0);
-
-  const setHeaderState = (scroll) => {
-    const safeScroll = Math.max(0, Number(scroll) || 0);
-    const delta = safeScroll - lastScroll;
-    const isNearTop = safeScroll < hideThreshold;
-    aboutEls.siteHeader.classList.toggle("scrolled", safeScroll > threshold);
-    if (isNearTop) {
-      aboutEls.siteHeader.classList.remove("is-hidden");
-    } else if (delta > 2) {
-      aboutEls.siteHeader.classList.add("is-hidden");
-    } else if (delta < -2) {
-      aboutEls.siteHeader.classList.remove("is-hidden");
-    }
-    lastScroll = safeScroll;
+function renderAbout(language) {
+  const dict = aboutI18n[language];
+  const setText = (element, value) => { element.textContent = value; };
+  const renderListItems = (element, items) => {
+    element.innerHTML = items.map(item => `<li>${item}</li>`).join("");
   };
-
-  const onScroll = () => setHeaderState(window.scrollY);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-}
-
-function getInitialLanguage() {
-  const query = new URLSearchParams(window.location.search);
-  const queryLang = query.get("lang");
-  if (queryLang === "vi" || queryLang === "en") return queryLang;
-  const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-  if (stored === "vi" || stored === "en") return stored;
-  return "en";
-}
-
-function setText(node, value) {
-  if (node) node.textContent = value;
-}
-
-function setHtml(node, value) {
-  if (node) node.innerHTML = value;
-}
-
-function renderListItems(target, items) {
-  if (!target || !Array.isArray(items)) return;
-  target.innerHTML = items.map((item) => `<li>${item}</li>`).join("");
-}
-
-function updateHeaderLinks(language) {
-  const theme = getCurrentTheme();
-  if (aboutEls.brandHomeLink) {
-    aboutEls.brandHomeLink.href = `./index.html?lang=${language}&theme=${theme}`;
-  }
-  if (aboutEls.viewGalleryBtn) {
-    aboutEls.viewGalleryBtn.href = `./index.html?lang=${language}&theme=${theme}`;
-  }
-  if (aboutEls.viewIndexBtn) {
-    aboutEls.viewIndexBtn.href = `./projects.html?lang=${language}&theme=${theme}`;
-  }
-  if (aboutEls.navAbout) {
-    aboutEls.navAbout.href = `./about.html?lang=${language}&theme=${theme}`;
-  }
-}
-
-function buildAboutProjectUrl(slug, language) {
-  const url = new URL("./project.html", window.location.href);
-  const theme = getCurrentTheme();
-  url.searchParams.set("slug", slug);
-  url.searchParams.set("selected", slug);
-  url.searchParams.set("lang", language);
-  url.searchParams.set("theme", theme);
-  url.searchParams.set("fromView", "about");
-  url.searchParams.set("fromScroll", String(Math.round(window.scrollY || 0)));
-  return url.toString();
-}
-
-function syncAboutPrefsToUrl(language) {
-  try {
-    const url = new URL(window.location.href);
-    url.searchParams.set("lang", language);
-    url.searchParams.set("theme", getCurrentTheme());
-    window.history.replaceState(window.history.state, "", url.toString());
-  } catch (e) {
-    /* ignore */
-  }
-}
-
-function updateThemeToggleUi(language) {
-  if (!aboutEls.themeToggleBtn || !window.VANLAB_THEME) return;
-  const dict = aboutI18n[language] || aboutI18n.en;
-  aboutEls.themeToggleBtn.textContent = "";
-  aboutEls.themeToggleBtn.title = dict.themeToggleLabel;
-  aboutEls.themeToggleBtn.setAttribute("aria-label", dict.themeToggleLabel);
-}
-
-function renderFeaturedInLinks(ul, items, language) {
-  if (!ul || !Array.isArray(items)) return;
-  ul.innerHTML = items
-    .map((item) => {
-      const href = item.href || buildAboutProjectUrl(item.slug, language);
-      const isExternal = /^https?:\/\//i.test(href);
-      const attrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
-      return `<li><a href="${href}"${attrs}>${item.text}</a></li>`;
-    })
-    .join("");
-}
-
-function applyAboutBody(dict, language) {
   setText(document.getElementById("aboutIntroName"), dict.aboutName);
-  setHtml(document.getElementById("aboutIntroP1"), dict.aboutIntroP1);
+  setText(document.getElementById("aboutIntroP1"), dict.aboutIntroP1);
   setText(document.getElementById("aboutIntroP2"), dict.aboutIntroP2);
   setText(document.getElementById("aboutFeaturedInLabel"), dict.featureWorkInLabel);
-  renderFeaturedInLinks(document.getElementById("aboutFeaturedInList"), dict.featureWorkInItems, language);
+  document.getElementById("aboutFeaturedInList").innerHTML = dict.featureWorkInItems
+    .map(item => `<li><a href="${item.href}" target="_blank" rel="noopener noreferrer">${item.text}</a></li>`)
+    .join("");
 
   setText(document.getElementById("aboutSkillsSectionLabel"), dict.skillsSectionLabel);
   setText(document.getElementById("aboutToolsHeading"), dict.toolsHeading);
@@ -363,63 +215,9 @@ function applyAboutBody(dict, language) {
   renderListItems(document.getElementById("aboutStudioBody"), dict.clientsListItems);
 }
 
-function applyLanguage(language) {
-  const dict = aboutI18n[language] || aboutI18n.en;
-  document.documentElement.lang = language;
-  document.title = dict.pageTitle;
-  setText(aboutEls.viewGalleryBtn, dict.viewGallery);
-  setText(aboutEls.viewIndexBtn, dict.viewIndex);
-  setText(aboutEls.navAbout, dict.navAbout);
-  setText(aboutEls.heroTitle, dict.heroTitle);
-
-  if (aboutEls.langToggleBtn) {
-    aboutEls.langToggleBtn.textContent = language.toUpperCase();
-    aboutEls.langToggleBtn.setAttribute("aria-label", "Switch language");
-    aboutEls.langToggleBtn.title = "Switch language";
-  }
-  applyAboutBody(dict, language);
-  window.VANLAB_REFRESH_FOOTER_BAR?.();
-  updateHeaderLinks(language);
-  updateThemeToggleUi(language);
-  syncAboutHeroPhotoToTheme();
+function syncAboutHeroPhotoToTheme() {
+  const photo = document.getElementById("aboutHeroPhoto");
+  if (!photo) return;
+  const src = getCurrentTheme() === "light" ? photo.dataset.lightSrc : photo.dataset.darkSrc;
+  if (photo.getAttribute("src") !== src) photo.src = src;
 }
-
-function initializeAboutPage() {
-  let currentLanguage = getInitialLanguage();
-
-  function switchLanguage(language) {
-    currentLanguage = language;
-    try {
-      localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
-    } catch (e) {
-      /* ignore private mode / blocked storage */
-    }
-    applyLanguage(language);
-    syncAboutPrefsToUrl(language);
-  }
-
-  try {
-    localStorage.setItem(LANGUAGE_STORAGE_KEY, currentLanguage);
-  } catch (e) {
-    /* ignore */
-  }
-  applyLanguage(currentLanguage);
-  syncAboutPrefsToUrl(currentLanguage);
-  wireHeaderGlassEffect();
-
-  aboutEls.langToggleBtn?.addEventListener("click", () => {
-    const nextLanguage = currentLanguage === "vi" ? "en" : "vi";
-    switchLanguage(nextLanguage);
-  });
-  aboutEls.themeToggleBtn?.addEventListener("click", () => {
-    if (!window.VANLAB_THEME) return;
-    window.VANLAB_THEME.toggle({ syncUrl: true });
-  });
-  window.addEventListener("vanlab-themechange", () => {
-    syncAboutHeroPhotoToTheme();
-    applyLanguage(currentLanguage);
-    syncAboutPrefsToUrl(currentLanguage);
-  });
-}
-
-initializeAboutPage();

@@ -1,0 +1,234 @@
+/* Shared masthead, gutter and page transitions. */
+body[data-page] {
+  --page-inline: clamp(1rem, 3.2vw, 40px);
+  --page-bg: var(--bg);
+  --nav-size: clamp(.73rem, .8vw, 1.25rem);
+  --logo-size: clamp(1.4rem, 2vw, 3.5rem);
+  --motion-time: 480ms;
+  --slide: var(--motion-time) cubic-bezier(.32, .02, .18, 1);
+  --header-height: calc(var(--page-inline) + .78 * var(--logo-size) + 1rem);
+  overflow: hidden;
+  min-height: 100dvh;
+}
+html:has(body[data-page]) { overflow: hidden; }
+html[data-theme="light"] body[data-page] {
+  --bg: #fff;
+  --text: #050505;
+  --muted: #555;
+  --line: #bdbdbd;
+  --header-bg-scrolled: rgb(255 255 255 / 90%);
+}
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--header-height);
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: start;
+  gap: 2.2vw;
+  padding: var(--page-inline) var(--page-inline) 1rem;
+  border: 0;
+}
+.site-header > * { pointer-events: auto; }
+.site-header.scrolled { border: 0; }
+.brand {
+  width: max-content;
+  position: relative;
+  transform-origin: left top;
+  font-size: var(--logo-size);
+  transform: scale(var(--compact-scale, 1));
+}
+body[data-page="feature"]:not(:has(#contactCard[open])) .brand { transform: none; }
+.site-header .brand-logo { font-size: min(9.45vw, 15dvh); color: inherit; }
+/* Direct links start compact even before the deferred scripts are ready. */
+body:not([data-page="feature"]) .brand:not(.measured) .brand-logo { font-size: inherit; }
+html[data-theme="dark"] .site-header .brand { color: white; }
+.brand-logo {
+  margin: 0 0 0 -.045em;
+  font: 700 var(--logo-size)/.78 Arial, Helvetica, sans-serif;
+  letter-spacing: .006em;
+  white-space: nowrap;
+}
+.brand-logo span {
+  display: inline-block;
+  overflow: hidden;
+  width: .165em;
+  height: .165em;
+  margin: 0 .075em;
+  border-radius: 50%;
+  background: currentColor;
+  line-height: 0;
+}
+.header-nav, .view-toggle {
+  flex-wrap: nowrap;
+  gap: 1.65vw;
+  white-space: nowrap;
+}
+.header-nav, .header-utility { margin-top: calc(.45 * var(--nav-size) - 1rem); }
+.header-nav .view-btn, .lang-toggle-btn {
+  padding: 0;
+  min-height: 2rem;
+  font: 300 var(--nav-size)/1 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: .025em;
+}
+.header-nav .view-btn:is(:hover, :focus-visible) { color: var(--text); }
+.header-utility { gap: .4rem; }
+.theme-toggle-btn { width: 1.4rem; flex-basis: 1.4rem; }
+.theme-toggle-btn::before { font-size: 1.15rem; }
+.site-footer.site-footer--contactbar { padding-inline: var(--page-inline); }
+
+@media (min-width: 761px) and (max-width: 960px) {
+  body[data-page] { --nav-size: .67rem; }
+  .site-header .brand-logo { font-size: min(8.5vw, 15dvh); }
+  .header-nav, .view-toggle { gap: 1.2vw; }
+}
+@media (max-width: 760px) {
+  body[data-page] {
+    --nav-size: clamp(.6rem, 2.7vw, .8rem);
+    --header-height: calc(4.65rem + .78 * var(--logo-size));
+  }
+  .site-header .brand-logo { font-size: min(14.2vw, 11dvh); }
+  .site-header {
+    grid-template-columns: 1fr auto;
+    row-gap: .65rem;
+    padding-top: 1rem;
+  }
+  .header-nav, .header-utility { margin: 0; }
+  .header-nav { grid-area: 1 / 1; justify-self: start; }
+  .header-nav, .view-toggle { gap: 3vw; }
+  .header-utility { grid-area: 1 / 2; gap: 0; }
+  .brand { grid-area: 2 / 1 / 3 / -1; }
+  .site-footer__contact-row { padding-inline: 0; }
+}
+@media (max-width: 420px) {
+  .header-nav, .view-toggle { gap: 2.25vw; }
+  .lang-toggle-btn { width: 24px; flex-basis: 24px; }
+}
+
+@media (max-height: 540px) and (min-width: 540px) {
+  body[data-page] { --header-height: 3.4rem; --nav-size: .6rem; }
+  .site-header { grid-template-columns: 1fr auto auto; padding-top: .4rem; gap: 1vw; }
+  .site-header .brand { grid-area: 1 / 1; }
+  .site-header .brand-logo { font-size: min(8vw, 10dvh); }
+  .header-nav { grid-area: 1 / 2; }
+  .header-utility { grid-area: 1 / 3; }
+  .header-nav, .header-utility { margin: 0; }
+  .header-nav, .view-toggle { gap: 1.35vw; }
+}
+@media (max-height: 450px) and (max-width: 539px) {
+  .site-header { padding-block: .25rem; }
+  .site-header .brand-logo { font-size: 9dvh; }
+}
+
+/* Feature stays under Index and About. Each sheet keeps its own scroll
+   position. Reversing a transition continues from its current transform. */
+.view-panel {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  overflow: hidden;
+}
+.view-panel:not([data-view="feature"]) {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--header-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--line) var(--bg);
+  scrollbar-width: thin;
+  transform: translate3d(0, 100%, 0);
+}
+.view-panel:not([data-view="feature"]) .main-layout { flex: 1 0 auto; }
+.view-panel[data-view="index"] { z-index: 1; }
+.view-panel[data-view="about"] { z-index: 2; }
+body:not([data-page="feature"]) .view-panel[data-view="index"],
+body[data-page="about"] .view-panel[data-view="about"] {
+  transform: translate3d(0, 0, 0);
+}
+body:not([data-page="feature"]) .view-panel[data-view="feature"] {
+  transform: translate3d(0, -4%, 0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready .brand, .motion-ready .view-panel { transition: transform var(--slide); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition: none; }
+}
+
+/* 740 × 980 visiting card, with a 40-unit inset. */
+#contactCard {
+  container-type: inline-size;
+  padding: 0;
+  border: 0;
+  width: min(740px, 91vw, 69dvh);
+  max-height: 94dvh;
+  background: #fff;
+  color: #050505;
+  box-shadow: 0 12px 64px #0003;
+}
+html[data-theme="light"] #contactCard { background: #050505; color: #fff; }
+#contactCard::backdrop { background: rgb(0 0 0 / 48%); }
+.contact-content {
+  display: grid;
+  aspect-ratio: 740 / 980;
+  grid-template-rows: auto 1fr 21% repeat(3, 10.9%);
+  padding: 5.405%;
+  font: 300 4.32cqw/1.2 var(--font-sans);
+}
+.contact-row, .contact-roles {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.contact-content .brand-logo {
+  place-self: center;
+  color: inherit;
+  font-size: 18.5cqw;
+}
+.contact-roles {
+  text-transform: uppercase;
+  align-items: start;
+  padding-top: 3cqw;
+  font-size: 4.18cqw;
+  border-top: 1.5px solid;
+}
+.contact-roles ~ .contact-row {
+  border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+.contact-row strong { font-weight: 700; }
+.contact-row button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: 400 max(12px, 3.25cqw)/1.4 var(--font-sans);
+  cursor: pointer;
+}
+.contact-row a { text-decoration: none; }
+.contact-row a:is(:hover, :focus-visible) { color: #125bff; }
+.contact-row button:is(:hover, :focus-visible) { color: #ee2424; }
+.contact-row [aria-disabled] { opacity: .55; cursor: default; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #contactCard {
+    transform: translate3d(0, calc(50dvh + 50%), 0);
+    transition: transform var(--slide);
+  }
+  #contactCard[open] { transform: translate3d(0, 0, 0); }
+  #contactCard::backdrop {
+    opacity: 0;
+    transition: opacity var(--slide);
+  }
+  #contactCard[open]::backdrop { opacity: 1; }
+  /* Keep the top layer until the slide ends, without animating display each frame. */
+  #contactCard:not([open]), #contactCard:not([open])::backdrop {
+    --hide: 0s var(--motion-time) allow-discrete;
+    transition: transform var(--slide), opacity var(--slide), display var(--hide), overlay var(--hide);
+  }
+  @starting-style {
+    #contactCard[open] { transform: translate3d(0, calc(50dvh + 50%), 0); }
+    #contactCard[open]::backdrop { opacity: 0; }
+  }
+}
