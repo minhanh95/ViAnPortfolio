@@ -31,7 +31,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="preload" as="image" type="image/avif" media="(min-width: 1025px)" fetchpriority="high" href="./assets/projects/kfc-2025/cover.avif" />
     <link rel="stylesheet" href="./base.css?v=panels-1" />
-    <link rel="stylesheet" href="./feature.css?v=panels-1" />
+    <link rel="stylesheet" href="./feature.css?v=panels-2" />
     <link rel="stylesheet" href="./glass.css?v=lens-7" />
     <link rel="stylesheet" href="./projects.css?v=panels-1" />
     <link rel="stylesheet" href="./about.css?v=design-1224" />
@@ -40,7 +40,7 @@
     <script src="./navigation.js?v=panels-1" defer></script>
     <script src="./vendor/lenis-1.1.14.min.js" defer></script>
     <script src="./projects-data.js" defer></script>
-    <script src="./glass.js?v=lens-4" defer></script>
+    <script src="./glass.js?v=lens-5" defer></script>
     <script src="./about.js?v=panels-1" defer></script>
     <script src="./portfolio.js?v=panels-1" defer></script>
   </head>
@@ -77,7 +77,13 @@
         <div class="site-footer__contact-row">
           <strong class="site-footer__brandtext">Where exploration takes form.</strong>
           <div class="gallery-controls">
-            <button type="button" id="galleryNext">Scroll</button>
+            <button type="button" id="galleryPrev" aria-label="Previous project">
+              <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M18 8H2m6-6L2 8l6 6" /></svg>
+            </button>
+            <button type="button" id="galleryNext" aria-label="Scroll to next project">
+              Scroll
+              <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8h16m-6-6 6 6-6 6" /></svg>
+            </button>
           </div>
         </div>
       </footer>

@@ -72,6 +72,7 @@ function initGlass(list, selected, openProject, onSelect) {
   const covers = items.map(item => item.querySelector(".gallery-media"));
   const originals = [...list.querySelectorAll("button")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const prev = document.getElementById("galleryPrev");
   const next = document.getElementById("galleryNext");
   list.insertAdjacentHTML("afterend", `
     <button class="glass-open" type="button" aria-live="polite"></button>
@@ -95,6 +96,7 @@ function initGlass(list, selected, openProject, onSelect) {
 
   function updateLabels() {
     const vi = document.documentElement.lang === "vi";
+    prev.setAttribute("aria-label", vi ? "Dự án trước" : "Previous project");
     next.setAttribute("aria-label", vi ? "Scroll – Dự án tiếp theo" : "Scroll to next project");
     const touch = matchMedia("(hover: none)").matches;
     list.parentElement.querySelector(".glass-hint").textContent =
@@ -192,6 +194,7 @@ function initGlass(list, selected, openProject, onSelect) {
     if (!drag && !settled) snapTimer = setTimeout(() => center(active), 120);
   }, { passive: true });
 
+  prev.onclick = () => center(active - 1);
   next.onclick = () => center(active + 1);
   open.onclick = () => openProject(items[active].dataset.slug);
   list.addEventListener("focusin", event => {

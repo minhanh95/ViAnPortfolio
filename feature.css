@@ -52,19 +52,35 @@ body[data-page="feature"] .brand:is(:hover, :focus-visible) .brand-roles {
 [data-view="feature"] .site-footer__brandtext { grid-column: 2; text-align: center; letter-spacing: 0; }
 .gallery-controls {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-self: end;
-  font-size: clamp(.72rem, .82vw, 1.35rem);
 }
 .gallery-controls button {
+  display: flex;
+  align-items: center;
+  gap: .45em;
   border: 0;
   padding: 0;
-  min-width: 40px;
+  min-width: 32px;
   min-height: 40px;
   color: inherit;
   background: none;
   font: inherit;
   cursor: pointer;
+}
+.gallery-controls #galleryPrev {
+  justify-content: flex-end;
+  padding-right: .45em;
+}
+.gallery-controls svg {
+  width: 1.25em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .gallery-controls button:hover { opacity: .6; }
 
@@ -74,18 +90,14 @@ body:not([data-page="feature"]) .brand-roles { visibility: hidden; }
   [data-view="feature"] .site-footer__contact-row { display: flex; }
   [data-view="feature"] .site-footer__brandtext { text-align: left; }
 }
-@media (max-width: 520px) {
-  [data-view="feature"] .site-footer__contact-row { flex-direction: column; gap: 0; }
+@media (max-width: 345px) {
+  [data-view="feature"] .site-footer__contact-row { font-size: 3.7vw; }
 }
 @media (max-height: 540px) and (min-width: 540px) {
   .brand-roles { font-size: .55rem; }
   [data-view="feature"] .site-footer.site-footer--contactbar { padding-bottom: 0; }
-  [data-view="feature"] .site-footer__contact-row { flex-direction: row; }
 }
 @media (max-height: 450px) and (max-width: 539px) {
   .brand-roles { font-size: .5rem; }
-  [data-view="feature"] .site-footer__contact-row { flex-direction: row; }
-  [data-view="feature"] .site-footer__brandtext { font-size: .67rem; }
-  .gallery-controls { flex-shrink: 0; font-size: .65rem; }
-  .gallery-controls button { min-width: 1.7rem; }
+  [data-view="feature"] .site-footer__contact-row { font-size: .67rem; }
 }
