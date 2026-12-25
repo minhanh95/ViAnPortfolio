@@ -1,0 +1,97 @@
+/* Keep the source row still until the return snapshot has been taken. */
+body:not(.motion-ready) .index-preview,
+html[data-project-motion] .index-preview { transition: none; }
+html[data-project-motion] .loupe { visibility: hidden; }
+html[data-project-motion] .index-preview { background: transparent; }
+html[data-project-motion] .index-preview::after,
+html[data-project-motion] .index-preview-link { visibility: hidden; }
+html[data-project-motion] .project-slide--image.media-skeleton > .project-slide-picture {
+  opacity: 1;
+  transition: none;
+}
+.index-row:has(> .work-rule), .project-meta-card h1:has(> .work-rule) {
+  position: relative;
+  border-bottom-color: transparent;
+}
+.work-rule {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--index-rule, var(--meta-rule));
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-project-motion]::view-transition {
+    background: var(--bg);
+    pointer-events: none;
+  }
+  html[data-project-motion]::view-transition-group(*) {
+    animation-duration: 480ms;
+    animation-timing-function: cubic-bezier(.32, .02, .18, 1);
+  }
+  html[data-project-motion]::view-transition-old(root) {
+    animation: work-fade 145ms ease-out both;
+  }
+  html[data-project-motion]::view-transition-new(root) {
+    animation: work-enter 260ms 195ms cubic-bezier(.32, .02, .18, 1) both;
+  }
+  html[data-project-motion="back"]::view-transition-new(root) {
+    animation: work-fade 185ms 260ms ease-out reverse both;
+  }
+  ::view-transition-group(work-cover) { z-index: 2; }
+  ::view-transition-old(work-cover), ::view-transition-new(work-cover) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(work-cover) { animation: work-fade 135ms 345ms both; }
+  ::view-transition-new(work-cover) { animation: work-fade 165ms 195ms reverse both; }
+  ::view-transition-old(work-title), ::view-transition-new(work-title) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: left top;
+  }
+  /* Keep a single crisp heading while its position and size interpolate.
+     The list and project can wrap the text at different words. */
+  html[data-project-motion="open"]::view-transition-new(work-title),
+  html[data-project-motion="back"]::view-transition-old(work-title) {
+    animation: none;
+  }
+  html[data-project-motion="open"]::view-transition-old(work-title),
+  html[data-project-motion="back"]::view-transition-new(work-title) {
+    animation: none;
+    opacity: 0;
+  }
+  html[data-project-motion="back"]::view-transition-new(work-title):only-child {
+    opacity: 1;
+    animation: work-fade 185ms 260ms ease-out reverse both;
+  }
+  ::view-transition-old(work-left), ::view-transition-old(work-right) {
+    animation: work-wing 200ms ease-out both;
+  }
+  ::view-transition-new(work-left), ::view-transition-new(work-right) {
+    animation: work-wing 210ms 245ms ease-in reverse both;
+  }
+  ::view-transition-group(work-left) { --wing: -8vw; }
+  ::view-transition-group(work-right) { --wing: 8vw; }
+  /* On small screens the intro takes up the viewport. The first image is
+     beyond the right edge. Also use this path when returning mid-gallery. */
+  ::view-transition-old(work-cover):only-child {
+    animation: work-edge 350ms cubic-bezier(.32, .02, .18, 1) both;
+  }
+  ::view-transition-new(work-cover):only-child {
+    animation: work-edge 390ms 50ms cubic-bezier(.65, 0, .68, .98) reverse both;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 768px) {
+  html[data-project-motion="open"]::view-transition-new(root) {
+    animation-delay: 115ms;
+  }
+}
+@keyframes work-fade { to { opacity: 0; } }
+@keyframes work-enter { from { opacity: 0; translate: 0 12px; } }
+@keyframes work-wing { to { opacity: 0; translate: var(--wing) 0; } }
+@keyframes work-edge { to { opacity: 0; translate: 55vw 0; } }

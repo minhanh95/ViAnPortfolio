@@ -585,19 +585,7 @@ function createIndexRow(project, tags) {
       </span>
     </button>`;
 
-  function expand() {
-    if (row.classList.contains("is-current")) return;
-    hideIndexPreview();
-    const preview = row.querySelector(".index-preview");
-    if (!preview.querySelector("img")) {
-      const image = new Image();
-      image.alt = "";
-      image.decoding = "async";
-      image.src = getProjectPrimaryCover(project);
-      preview.prepend(image);
-    }
-    row.classList.add("is-current");
-  }
+  const expand = () => showIndexPreview(row, project);
 
   // Only deliberate pointer movement should switch rows as the layout expands.
   row.onpointermove = event => {
@@ -616,6 +604,20 @@ function createIndexRow(project, tags) {
     openCaseStudy(project.slug);
   };
   return row;
+}
+
+function showIndexPreview(row, project) {
+  if (row.classList.contains("is-current")) return;
+  hideIndexPreview();
+  const preview = row.querySelector(".index-preview");
+  if (!preview.querySelector("img")) {
+    const image = new Image();
+    image.alt = "";
+    image.decoding = "async";
+    image.src = getProjectPrimaryCover(project);
+    preview.prepend(image);
+  }
+  row.classList.add("is-current");
 }
 
 function hideIndexPreview() {
@@ -672,18 +674,20 @@ function openCaseStudy(slug) {
 
 function restoreListPosition() {
   if (state.viewMode !== "index") return;
-  const touch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
-  const slug = touch ? initialSelectedParam : null;
-  const list = els.projectList;
-  const target = slug && list?.querySelector(`[data-slug="${CSS.escape(slug)}"]:not([aria-hidden="true"])`);
-  if (initialScrollY !== null && (touch || !target)) {
+  const target = initialSelectedParam && els.projectList.querySelector(`[data-slug="${CSS.escape(initialSelectedParam)}"]`);
+  // Restore the full row before measuring scroll or capturing the return frame.
+  if (target) {
+    showIndexPreview(target, projects.find(project => project.slug === initialSelectedParam));
+    lenisInstance?.resize();
+  }
+  if (initialScrollY !== null) {
     if (lenisInstance) lenisInstance.scrollTo(initialScrollY, { immediate: true });
     else panels.index.scrollTop = initialScrollY;
   }
   if (!target) return;
   // After a rotation, the saved offset can point to a different row.
   const rect = target.getBoundingClientRect();
-  if (touch && initialScrollY !== null && rect.bottom > 0 && rect.top < innerHeight) return;
+  if (initialScrollY !== null && rect.bottom > els.siteHeader.offsetHeight && rect.top < innerHeight) return;
   target.scrollIntoView({ block: "center", behavior: "auto" });
 }
 

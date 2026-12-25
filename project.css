@@ -105,11 +105,6 @@ html[data-theme="dark"] .project-minimal {
   }
 }
 
-.project-gallery.is-initializing {
-  opacity: 0;
-  pointer-events: none;
-}
-
 .project-gallery::-webkit-scrollbar {
   width: 0;
   height: 0;
@@ -232,6 +227,8 @@ html[data-theme="dark"] .project-minimal {
   border-bottom: 1px solid var(--meta-rule);
   font: 700 clamp(1.7rem, 2.45vw, 3rem) / 1.12 var(--font-display);
 }
+
+.project-meta-card h1 > span { display: inline-block; }
 
 .project-meta-layout {
   display: grid;

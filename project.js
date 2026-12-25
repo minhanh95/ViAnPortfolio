@@ -569,7 +569,7 @@ function buildMetaMarkup(project) {
   const description = pickLocalizedField(project.description, lang);
   return `
     <div class="project-meta-card">
-      <h1>${escapeHtml(project.name)}</h1>
+      <h1><span>${escapeHtml(project.name)}</span></h1>
       <div class="project-meta-layout">
         <div>
           <dl class="project-meta-facts">${facts}</dl>
@@ -1016,7 +1016,6 @@ function renderNotFound() {
     cancelAnimationFrame(pageState.scaleAnimRaf);
     pageState.scaleAnimRaf = null;
   }
-  pageEls.gallery.classList.remove("is-initializing");
   pageState.slides = [];
   pageEls.gallery.innerHTML = `<article class="project-empty">${pageI18n[pageState.language].notFound}</article>`;
   updateCounter(0);
@@ -1035,7 +1034,6 @@ function renderSequence() {
     cancelAnimationFrame(pageState.scaleAnimRaf);
     pageState.scaleAnimRaf = null;
   }
-  pageEls.gallery.classList.add("is-initializing");
   pageState.slides = [];
   pageEls.gallery.innerHTML = "";
   [-1, 0, 1].forEach((cloneSet) => {
@@ -1050,20 +1048,13 @@ function renderSequence() {
   });
   wireMediaSkeletons(pageEls.gallery);
 
-  requestAnimationFrame(() => {
-    const middleSlides = Array.from(pageEls.gallery.querySelectorAll('.project-slide[data-clone-set="0"]'));
-    if (!middleSlides.length) return;
-    pageState.hasUserInteracted = false;
-    updateLoopMetrics();
-    // Open on intro frame: metadata + first image visible
-    pageEls.gallery.scrollLeft = pageState.setStart;
-    updateCounter(0);
-    wireGalleryScroll();
-    wireProjectVideoAutoplay();
-    requestAnimationFrame(() => {
-      pageEls.gallery.classList.remove("is-initializing");
-    });
-  });
+  // The transition captures the opening frame before the first animation frame.
+  pageState.hasUserInteracted = false;
+  updateLoopMetrics();
+  pageEls.gallery.scrollLeft = pageState.setStart;
+  updateCounter(0);
+  wireGalleryScroll();
+  wireProjectVideoAutoplay();
 }
 
 function updateOutboundNavLinks() {
