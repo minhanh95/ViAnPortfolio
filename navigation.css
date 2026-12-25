@@ -12,11 +12,10 @@ body[data-page] {
 }
 html:has(body[data-page]) { overflow: hidden; }
 html[data-theme="light"] body[data-page] {
-  --bg: #fff;
   --text: #050505;
   --muted: #555;
   --line: #bdbdbd;
-  --header-bg-scrolled: rgb(255 255 255 / 90%);
+  --header-bg-scrolled: color-mix(in srgb, var(--bg) 90%, transparent);
 }
 .site-header {
   position: fixed;
