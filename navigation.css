@@ -162,7 +162,8 @@ body:not([data-page="feature"]) .view-panel[data-view="feature"] {
   container-type: inline-size;
   padding: 0;
   border: 0;
-  width: min(740px, 91vw, 69dvh);
+  /* Match the desktop mockup (~25% wide, 57% tall) while keeping small screens readable. */
+  width: min(740px, 91vw, 69dvh, clamp(300px, 25vw, 43dvh));
   max-height: 94dvh;
   background: #fff;
   color: #050505;
@@ -173,7 +174,7 @@ html[data-theme="light"] #contactCard { background: #050505; color: #fff; }
 .contact-content {
   display: grid;
   aspect-ratio: 740 / 980;
-  grid-template-rows: auto 1fr 21% repeat(3, 10.9%);
+  grid-template-rows: auto 1fr 17% repeat(3, 10.9%);
   padding: 5.405%;
   font: 300 4.32cqw/1.2 var(--font-sans);
 }
@@ -185,7 +186,7 @@ html[data-theme="light"] #contactCard { background: #050505; color: #fff; }
 .contact-content .brand-logo {
   place-self: center;
   color: inherit;
-  font-size: 18.5cqw;
+  font-size: 16.7cqw;
 }
 .contact-roles {
   text-transform: uppercase;
