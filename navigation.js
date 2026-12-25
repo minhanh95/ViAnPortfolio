@@ -25,7 +25,7 @@
       </div>
       <div class="contact-row">
         <a href="https://www.instagram.com/v.anlab/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <span aria-disabled="true">Facebook</span>
+        <a href="https://www.facebook.com/vian.nguyenviet" target="_blank" rel="noopener noreferrer">Facebook</a>
       </div>
     </div>`;
   document.body.append(card);
@@ -36,7 +36,6 @@
     const vi = document.documentElement.lang === "vi";
     card.querySelector("strong").textContent = vi ? "Cùng kết nối" : "Let’s cross paths";
     card.querySelector('[href^="tel:"]').textContent = vi ? "Điện thoại" : "Phone";
-    card.querySelector("[aria-disabled]").title = vi ? "Sắp cập nhật" : "Coming soon";
     close.textContent = vi ? "Đóng X" : "Close X";
     pausedScroll = window.__vanlabLenis;
     pausedScroll?.stop();

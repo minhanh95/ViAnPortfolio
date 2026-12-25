@@ -210,7 +210,6 @@ html[data-theme="light"] #contactCard { background: #050505; color: #fff; }
 .contact-row a { text-decoration: none; }
 .contact-row a:is(:hover, :focus-visible) { color: #125bff; }
 .contact-row button:is(:hover, :focus-visible) { color: #ee2424; }
-.contact-row [aria-disabled] { opacity: .55; cursor: default; }
 
 @media (prefers-reduced-motion: no-preference) {
   #contactCard {

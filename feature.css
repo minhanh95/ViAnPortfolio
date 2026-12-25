@@ -50,6 +50,21 @@ body[data-page="feature"] .brand:is(:hover, :focus-visible) .brand-roles {
   padding: 0;
 }
 [data-view="feature"] .site-footer__brandtext { grid-column: 2; text-align: center; letter-spacing: 0; }
+.home-contacts {
+  --target: clamp(32px, 4.5vw, 2.5em);
+  --icon: clamp(18px, 1.3em, 32px);
+  display: flex;
+  justify-self: start;
+  margin-left: calc((var(--icon) - var(--target)) / 2);
+}
+.home-contacts a {
+  display: grid;
+  place-items: center;
+  width: var(--target);
+  min-height: 40px;
+}
+.home-contacts svg { height: var(--icon); }
+.home-contacts a:is(:hover, :focus-visible) { opacity: .6; }
 .gallery-controls {
   display: flex;
   flex-shrink: 0;
@@ -90,14 +105,33 @@ body:not([data-page="feature"]) .brand-roles { visibility: hidden; }
   [data-view="feature"] .site-footer__contact-row { display: flex; }
   [data-view="feature"] .site-footer__brandtext { text-align: left; }
 }
+@media (max-width: 539px) and (min-height: 541px), (max-width: 479px) {
+  [data-view="feature"] .site-footer__contact-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0;
+  }
+  [data-view="feature"] .site-footer__brandtext { grid-column: 1; }
+  .home-contacts { grid-area: 2 / 1 / 3 / -1; --target: 40px; }
+}
 @media (max-width: 345px) {
   [data-view="feature"] .site-footer__contact-row { font-size: 3.7vw; }
 }
 @media (max-height: 540px) and (min-width: 540px) {
   .brand-roles { font-size: .55rem; }
-  [data-view="feature"] .site-footer.site-footer--contactbar { padding-bottom: 0; }
+}
+@media (max-height: 540px) {
+  [data-view="feature"] .site-footer.site-footer--contactbar { padding-bottom: env(safe-area-inset-bottom); }
+}
+@media (max-height: 540px) and (min-width: 480px) and (max-width: 539px) {
+  [data-view="feature"] .site-footer__contact-row { font-size: .67rem; gap: .2rem; }
 }
 @media (max-height: 450px) and (max-width: 539px) {
   .brand-roles { font-size: .5rem; }
   [data-view="feature"] .site-footer__contact-row { font-size: .67rem; }
+  .gallery-controls button { min-height: 28px; }
+}
+@media (max-height: 360px) and (max-width: 479px) {
+  .home-contacts a { min-height: 32px; }
+  .gallery-controls button { min-height: 24px; }
 }
